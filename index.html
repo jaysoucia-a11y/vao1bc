@@ -94,7 +94,7 @@ nav button[aria-current=page]{background:var(--bulb);color:var(--ink)}
 @keyframes drop{from{transform:translateY(-120%)}to{transform:none}}
 .over{position:fixed;inset:0;background:var(--g);z-index:10;overflow-y:auto}.over>div{max-width:480px;margin:0 auto;min-height:100%;background:var(--g)}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.names button{min-height:58px;background:var(--raise);font-family:var(--disp);font-weight:800;font-size:25px;line-height:26px;padding:4px 8px;overflow-wrap:anywhere}
+.names button{color:#fff;min-height:58px;background:var(--raise);font-family:var(--disp);font-weight:800;font-size:25px;line-height:26px;padding:4px 8px;overflow-wrap:anywhere}
 .names button[aria-pressed=true]{background:var(--bulb);color:var(--ink)}
 .note{background:var(--score);padding:10px 16px;font-size:15px;line-height:20px}
 @media (prefers-reduced-motion:reduce){.flame,.print,.toast{animation:none}}
@@ -109,6 +109,10 @@ nav button[aria-current=page]{background:var(--bulb);color:var(--ink)}
 .rain{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden}
 .rain i{position:absolute;top:-50px;animation:fall 2.4s linear both}
 @keyframes fall{to{transform:translateY(112vh) rotate(300deg)}}
+
+.vm{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:4px;background:#fff;color:var(--ink)}.paper .vm{background:var(--ink);color:#fff}
+.pay{width:100%;background:none;text-align:left;border-radius:0;color:inherit;font-weight:inherit;min-height:52px}
+.ck{width:30px;height:30px;border:3px solid currentColor;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:20px;line-height:1}.ck.on{background:var(--bulb);border-color:var(--bulb);color:var(--ink)}
 </style></head><body>
 <main id="app"></main>
 <nav hidden aria-label="Main"><div><button data-a="tab" data-v="bet">Bet</button><button data-a="tab" data-v="board">Board</button><button data-a="tab" data-v="players">Players</button><button data-a="tab" data-v="stats">Stats</button></div></nav>
@@ -400,10 +404,12 @@ function makeEngine() {
 }
 
 
-var API = 'https://script.google.com/macros/s/AKfycbwjtN86qWPSGDaG9bKj_IuSEVWuITJCc2e_-SFEYoRR1J8ICMeID1vqvDlVQm97YpPAFw/exec', BASE = location.origin + location.pathname, START = (function () { var q = new URLSearchParams(location.search), g = function (k, r) { var v = q.get(k) || ''; return r.test(v) ? v : ''; }; return { p: g('p', /^[a-z0-9]{1,20}$/), c: g('invite', /^[A-Za-z0-9]{8}$/) }; })();
+var API = 'https://script.google.com/macros/s/AKfycbwjtN86qWPSGDaG9bKj_IuSEVWuITJCc2e_-SFEYoRR1J8ICMeID1vqvDlVQm97YpPAFw/exec', BASE = location.origin + location.pathname, START = (function () { var q = new URLSearchParams(location.search), g = function (k, r) { var v = q.get(k) || ''; return r.test(v) ? v : ''; }; return { p: g('p', /^[a-z0-9]{1,20}$/), c: g('invite', /^[A-Za-z0-9]{8}$/), j: g('join', /^[A-Za-z0-9]{8}$/) }; })();
 // The trash talk department. Lines are picked by day and player, so every phone shows the same one
 // and it changes daily. {n} is the player, {x} a number, {o} somebody else.
 var FUN = {
+  // to a guy who hasn't paid, a new one each day
+  owe: ['You owe ${e}, deadbeat.', 'Your ${e} is late. So are your picks.', 'No ${e}, no Vegas.', 'Everybody can see you haven\'t paid.', 'Bold of you to talk shit on credit.', 'The commish knows where you live. ${e}.', 'It\'s ${e}. You\'ve lost more on worse.'],
   // under a name on the board, by situation
   cold3: ['Three straight. Still has the receipt.', 'Three in a row. It happens. To him.', 'Bad week to have opinions.'],
   cold5: ['Ice cold. Beer him.', '{x} straight. The books sent a thank you card.', 'Lost {x} in a row. A coin would be up right now.', 'Somebody check his pulse. Then fade him.', '{x} straight losers. That\'s almost a skill.', 'Colder than the other side of the pillow.'],
@@ -775,10 +781,25 @@ function champion() {
   var two = st.length > 1;
   return '<div style="background:var(--bulb);color:var(--ink);padding:22px 16px 24px" class="paper"><p class="b" style="font-size:18px">' + S.season.key + (two ? ' co-champions' : ' champion') + '</p><h1 class="huge" style="font-size:' + (two ? 60 : 96) + 'px">' + esc(and(st.map(function (r) { return r.name; }))) + '</h1><p style="margin-top:12px;font-size:18px;line-height:24px" class="b">' + st[0].pts + ' points. $' + S.players.length * S.season.entry + ' on one game in Vegas. ' + (two ? 'Split it like 2024.' : 'Pick it well.') + '</p></div>';
 }
+// ---------- the money ----------
+function payBtn() { return S.venmo ? '<a class="btn vm" target="_blank" rel="noopener" href="https://venmo.com/' + encodeURIComponent(S.venmo) + '?txn=pay&amp;amount=' + S.season.entry + '&amp;note=VAO1BC">Venmo $' + S.season.entry + ' to @' + esc(S.venmo) + '</a>' : ''; }
+function owe() {
+  var p = P(S.me.id); if (!p || p.paid || S.me.admin || !S.venmo) return '';
+  return '<div class="paper" style="padding:14px 16px 16px"><b style="font-size:18px">' + FUN.owe[E.dayDiff('2026-12-01', S.today) % FUN.owe.length].split('{e}').join(S.season.entry) + '</b><div class="sm" style="margin-bottom:10px">This goes away when the commish checks you off.</div>' + payBtn() + '</div>';
+}
+function money() {
+  var n = S.players.filter(function (p) { return p.paid; }).length, e = S.season.entry;
+  return '<div class="sec" id="money"><div class="row base"><h2>Who\'s paid</h2><b class="bulb">$' + n * e + ' of $' + S.players.length * e + '</b></div>' + (S.me.admin ? '<p class="sm mute" style="margin:2px 0 6px">Tap a name to check him off. Tap again to undo it.</p>' : '')
+    + S.players.slice().sort(function (a, b) { return a.paid - b.paid; }).map(function (p) {
+      var x = '<span class="nm">' + esc(p.name) + '</span><span class="row" style="gap:10px">' + (p.paid ? '<b>Paid</b>' : '<span>Owes $' + e + '</span>') + '<i class="ck' + (p.paid ? ' on' : '') + '" aria-hidden="true">' + (p.paid ? '\u2713' : '') + '</i></span>';
+      return S.me.admin ? '<button class="li row pay" data-a="payq" data-v="' + p.id + '" data-on="' + (p.paid ? '' : 1) + '" role="checkbox" aria-checked="' + p.paid + '">' + x + '</button>' : '<div class="li row pay">' + x + '</div>';
+    }).join('') + (!S.me.admin || !P(S.me.id).paid ? '<div style="padding-top:14px;border-top:2px solid var(--line)">' + payBtn() + '</div>' : '') + '</div>';
+}
 function board() {
   var c = cur(), bets = betsOf(c), st = E.standings(S.players, bets), today = S.bets.filter(function (b) { return b.day === S.today; }), seen = !!myBet(S.today) || S.closed[S.today] || S.today > S.season.end;
   var h = rafters() + champion();
   h += '<div class="head"><div class="row end"><div><button class="d bulb" style="display:block;font-size:64px;line-height:54px;background:none" data-a="pot">$' + S.players.length * S.season.entry + '</button><div class="sm" style="margin-top:4px">on one game in Vegas</div></div>' + (S.today > S.season.end ? '<div class="r d" style="font-size:32px;line-height:32px">Vegas<br>is next</div>' : '<div class="r"><div class="d" style="font-size:40px;line-height:36px">' + (S.today < S.season.start ? E.dayDiff(S.today, S.season.start) : Math.max(0, E.dayDiff(S.today, S.season.end) + 1)) + ' days</div><div class="sm" style="margin-top:4px">' + (S.today < S.season.start ? 'to tip-off' : 'of betting left') + '</div></div>') + '</div></div>' + practice() + notes() + stale();
+  h += owe();
   h += liveGames(today);
   h += '<div class="row base" style="margin:24px 16px 6px"><h2 style="font-size:36px;line-height:36px">The board</h2><button class="btn2" data-a="shareday">Share</button></div>';
   if (!seen) h += '<div class="paper" style="padding:14px 16px"><b style="font-size:18px">Get your bet in to see everybody else\'s.</b><div class="sm">Points below are through ' + dow(E.addDays(S.today, -1)) + '.</div><button class="btn" style="margin-top:10px" data-a="tab" data-v="bet">Make my bet</button></div>';
@@ -890,6 +911,7 @@ function players() {
   var v = view(), st = E.standings(folks(v), betsOf(v));
   var h = '<div class="head"><h1 style="font-size:38px;line-height:38px">Players</h1>' + seg() + '</div>';
   h += st.map(function (r) { var ru = E.runs(betsOf(v), r.id); return '<button class="pl" data-a="card" data-v="' + r.id + '"><span class="plg"><b>' + r.rank + '</b><span><span class="nm">' + esc(r.name) + '</span><br><span class="sm mute">' + r.w + '-' + r.l + (r.p ? '-' + r.p : '') + (wonNow(v, r.id, ru) > 1 ? ', won ' + wonNow(v, r.id, ru) + ' straight' : ru.coldNow > 2 ? ', lost ' + ru.coldNow + ' straight' : '') + '</span></span><span></span><span class="num r">' + r.pts + '</span></span></button>'; }).join('');
+  if (v !== '2026') h += money();
   h += '<div style="border-top:2px solid var(--line);padding:16px;display:grid;gap:8px"><button class="btn2" data-a="rules">The rules</button><button class="btn2" data-a="rename">Change my name</button>' + (S.me.admin ? '<button class="btn2 y" data-a="admin">Commissioner page</button>' : '') + '<button class="btn2 o" data-a="out">Sign out</button></div>';
   return h;
 }
@@ -961,7 +983,7 @@ function stats() {
 }
 function commLog() { return S.log.length ? '<div class="sec" style="padding-bottom:20px"><h2 style="margin-bottom:4px">Commissioner log</h2><p class="sm mute" style="margin-bottom:8px">Everything ' + 'the commish touches shows up here, so nobody can say he cheats.</p>' + S.log.slice(0, 15).map(function (l) { return '<div class="li sm"><span class="mute">' + esc(l[0]) + '</span> ' + esc(l[1]) + ' ' + esc(l[2]) + '</div>'; }).join('') + '</div>' : ''; }
 function rules() {
-  var L = ['$' + S.season.entry + ' each, winner included. The winner puts the whole pot on one game in Vegas.', md(S.season.start) + ' to ' + md(S.season.end) + '. One bet a day. The day is the day the game is played, so you can bet tomorrow\'s games tonight.', 'Spreads and totals. A straight bet or a parlay of up to 4 legs. A spread and a total from the same game count as 2 legs.', 'Risk 1 or 2 points. A straight pays 1 to 1, a 2 Gamer 2.5, a 3 Gamer 6, a 4 Gamer 11. A loss costs what you bet.', 'You get the line showing when you put the bet in. It never changes after that, and neither does your bet. Games lock at tip.', 'On Fire: win 3 days in a row and from day 4 you can bet up to what you won on the streak, 10 at most, until you lose. One lost leg puts it out.', 'Miss a day and you don\'t lose points, but your streak is over. A push does the same.', 'If a game is called off or a leg pushes, that leg drops out and the parlay pays at the next size down.', 'You can see everyone else\'s bet for the day once yours is in.', 'If two guys tie for first, they split it.'];
+  var L = ['$' + S.season.entry + ' each, winner included. The winner puts the whole pot on one game in Vegas.' + (S.venmo ? ' Venmo @' + S.venmo + '.' : ''), md(S.season.start) + ' to ' + md(S.season.end) + '. One bet a day. The day is the day the game is played, so you can bet tomorrow\'s games tonight.', 'Spreads and totals. A straight bet or a parlay of up to 4 legs. A spread and a total from the same game count as 2 legs.', 'Risk 1 or 2 points. A straight pays 1 to 1, a 2 Gamer 2.5, a 3 Gamer 6, a 4 Gamer 11. A loss costs what you bet.', 'You get the line showing when you put the bet in. It never changes after that, and neither does your bet. Games lock at tip.', 'On Fire: win 3 days in a row and from day 4 you can bet up to what you won on the streak, 10 at most, until you lose. One lost leg puts it out.', 'Miss a day and you don\'t lose points, but your streak is over. A push does the same.', 'If a game is called off or a leg pushes, that leg drops out and the parlay pays at the next size down.', 'You can see everyone else\'s bet for the day once yours is in.', 'If two guys tie for first, they split it.'];
   over('<div class="head row"><h1 style="font-size:38px;line-height:38px">The rules</h1><button class="btn2" data-a="close">Close</button></div><ol style="padding:16px 16px 24px 38px;margin:0">' + L.map(function (x) { return '<li style="margin-bottom:12px">' + esc(x) + '</li>'; }).join('') + '</ol>');
 }
 
@@ -972,13 +994,19 @@ function signOut(expired) {
   ['token', 'last', 'hist'].forEach(function (k) { LS.set(k, null); });
   clearTimeout(timer); closeOver(); gate();
 }
+function pinForm(n) { return '<label class="field">Name on the board<input class="in" name="n" maxlength="14" required value="' + esc(n) + '" autocomplete="off"></label><label class="field">PIN, at least 4 numbers<input class="in" name="p" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="new-password"></label><label class="field">PIN again<input class="in" name="p2" type="password" inputmode="numeric" maxlength="8" required autocomplete="new-password"></label><div id="gerr" role="alert" class="b" style="min-height:22px;margin-bottom:8px"></div><button class="btn">I\'m in</button></form>'; }
 function gate(err) {
   if (!boot) { app.innerHTML = '<div style="padding:60px 16px" class="c"><h1 style="font-size:64px;line-height:60px">VAO1BC</h1><p style="margin-top:12px">' + (err ? 'Could not reach the pool.' : FUN.load[Math.floor(Math.random() * FUN.load.length)]) + '</p>' + (err ? '<button class="btn y" style="margin-top:16px" data-a="retry">Try again</button>' : '') + '</div>'; if (!err) call('apiBoot').then(function (b) { boot = b; gate(); }, function () { gate(1); }); return; }
   document.querySelector('nav').hidden = true;
   var jp = START.c && boot.players.filter(function (p) { return p.id === START.p; })[0];
   var top = rafters() + '<div class="head" style="padding-top:20px"><h1 style="font-size:88px;line-height:76px">VAO1BC</h1><p style="margin-top:6px">' + MNF(boot.start) + ' to ' + MNF(boot.end) + '. One bet a day. One trip to Vegas.</p></div>';
   if (jp && !U.known) {
-    app.innerHTML = top + '<form id="join" class="paper" style="padding:18px 16px 24px"><h2>You\'re invited, ' + esc(jp.name) + '</h2><p style="margin:4px 0 14px">Pick the name everyone will see and a PIN only you know.</p><label class="field">Name on the board<input class="in" name="n" maxlength="14" required value="' + esc(jp.name) + '" autocomplete="off"></label><label class="field">PIN, at least 4 numbers<input class="in" name="p" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="new-password"></label><label class="field">PIN again<input class="in" name="p2" type="password" inputmode="numeric" maxlength="8" required autocomplete="new-password"></label><div id="gerr" role="alert" class="b" style="min-height:22px;margin-bottom:8px"></div><button class="btn">I\'m in</button></form><div style="padding:16px"><button class="btn2 o" style="width:100%" data-a="known">I already set up my PIN</button></div>';
+    app.innerHTML = top + '<form id="join" class="paper" style="padding:18px 16px 24px"><h2>You\'re invited, ' + esc(jp.name) + '</h2><p style="margin:4px 0 14px">Pick the name everyone will see and a PIN only you know.</p>' + pinForm(jp.name) + '<div style="padding:16px"><button class="btn2 o" style="width:100%" data-a="known">I already set up my PIN</button></div>';
+  } else if (START.j && !U.known) {
+    var left = boot.players.filter(function (p) { return !p.joined; }), pk = left.filter(function (p) { return p.id === U.j; })[0], isNew = U.j === 'new' || !left.length;
+    if (!pk && !isNew) app.innerHTML = top + '<div class="paper" style="padding:18px 16px 24px"><h2>You\'re invited</h2><p style="margin:4px 0 14px">Tap your name if it\'s here. Never played? Tap the button.</p><div class="names">' + left.map(function (p) { return '<button type="button" data-a="iam" data-v="' + p.id + '">' + esc(p.name) + '</button>'; }).join('') + '</div><button class="btn" style="margin-top:16px" data-a="iam" data-v="new">I\'m the new guy</button></div>';
+    else app.innerHTML = top + '<form id="join" class="paper" style="padding:18px 16px 24px"><h2>' + (pk ? 'Welcome back, ' + esc(pk.name) : 'Fresh money') + '</h2><p style="margin:4px 0 14px">' + (pk ? 'Pick the name everyone will see and a PIN only you know.' : 'It\'s $' + boot.entry + ' to get in and the winner puts it all on one game. Pick the name everyone will see and a PIN only you know.') + '</p>' + pinForm(pk ? pk.name : '') + (left.length ? '<div style="padding:16px 16px 0"><button class="btn2 o" style="width:100%" data-a="iam" data-v="">Go back</button></div>' : '');
+    app.insertAdjacentHTML('beforeend', '<div style="padding:16px"><button class="btn2 o" style="width:100%" data-a="known">I already set up my PIN</button></div>');
   } else {
     var me = U.who || LS.get('who') || (boot.players.some(function (p) { return p.id === START.p; }) ? START.p : null);
     app.innerHTML = top + '<form id="login" style="padding:18px 16px 24px"><h2 style="margin-bottom:10px">Who are you?</h2><div class="names">' + boot.players.map(function (p) { return '<button type="button" data-a="who" data-v="' + p.id + '" aria-pressed="' + (me === p.id) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>' + (me ? '<label class="field" style="margin-top:16px">Your PIN<input class="in" id="pin" name="p" type="password" inputmode="numeric" maxlength="8" required autocomplete="current-password"></label><div id="gerr" role="alert" class="b bulb" style="min-height:22px;margin-bottom:8px"></div><button class="btn y">Let me in</button>' : '') + '</form>';
@@ -990,11 +1018,11 @@ function tag(id) { try { if (typeof API === 'string') history.replaceState(null,
 function entered(r, id) { tag(id); token = r.token; LS.set('token', token); LS.set('who', id); boot = null; U.tab = 'board'; app.innerHTML = '<div class="c" style="padding:80px 16px"><h1 style="font-size:46px;line-height:46px">' + FUN.load[Math.floor(Math.random() * FUN.load.length)] + '</h1></div>'; refresh(); }
 document.addEventListener('submit', function (ev) {
   ev.preventDefault();
-  var f = ev.target, e = document.getElementById('gerr'), bt = f.querySelector('.btn'), id = f.id === 'join' ? START.p : (U.who || LS.get('who') || START.p);
+  var f = ev.target, e = document.getElementById('gerr'), bt = f.querySelector('.btn'), id = f.id === 'join' ? (START.c ? START.p : U.j && U.j !== 'new' ? U.j : '') : (U.who || LS.get('who') || START.p);
   if (f.id === 'join' && f.p.value !== f.p2.value) { e.textContent = 'Those PINs don\'t match.'; return; }
   if (f.id !== 'join' && f.id !== 'login') return;
   bt.disabled = true; e.textContent = '';
-  (f.id === 'join' ? call('apiJoin', id, START.c, f.n.value, f.p.value) : call('apiLogin', id, f.p.value)).then(function (r) { if (r.err) { bt.disabled = false; e.textContent = r.err === 'Wrong PIN.' ? FUN.pin[Math.floor(Math.random() * FUN.pin.length)] : r.err; } else entered(r, id); }, function () { bt.disabled = false; e.textContent = 'Could not reach the pool. Try again.'; });
+  (f.id === 'join' ? call('apiJoin', id, START.c || START.j, f.n.value, f.p.value) : call('apiLogin', id, f.p.value)).then(function (r) { if (r.err) { bt.disabled = false; e.textContent = r.err === 'Wrong PIN.' ? FUN.pin[Math.floor(Math.random() * FUN.pin.length)] : r.err; } else entered(r, r.id || id); }, function () { bt.disabled = false; e.textContent = 'Could not reach the pool. Try again.'; });
 });
 
 // ---------- commissioner ----------
@@ -1070,6 +1098,8 @@ function admin(msg) {
   if (msg) h += '<div class="alert" role="alert" style="margin-bottom:12px;background:var(--score)">' + msg + '</div>';
   if (t === 'fix') h += fixPage();
   if (t === 'players') {
+    var ju = (S.link || BASE) + '?join=' + S.open;
+    h += '<div class="paper" style="padding:14px 14px 16px;margin-bottom:18px"><h2>The group link</h2>' + (S.open ? '<p class="sm" style="margin:4px 0 8px">One link for everybody. The regulars tap their name, new guys add themselves, and you get an email when a new guy gets in. It can\'t change anyone who already has a PIN.</p><textarea id="inv" readonly class="in" style="height:104px;padding:10px">' + esc('VAO1BC is back. $' + S.season.entry + ' to get in. Tap this, pick your name and set a PIN: ' + ju) + '</textarea><button class="btn" style="margin-top:8px" data-a="copy">Copy it</button><button class="btn2" style="width:100%;margin-top:8px" data-a="sure" data-f="open">Shut it off</button>' : '<p class="sm" style="margin:4px 0 10px">One link for the group chat, so guys can add themselves and pass it on.</p><button class="btn" data-a="do" data-f="open" data-on="1">Make the group link</button>') + '</div>';
     h += '<p class="sm" style="margin-bottom:10px">' + S.players.filter(function (p) { return p.paid; }).length + ' of ' + S.players.length + ' have paid.</p>';
     h += S.players.map(function (p) { return '<div class="li"><div class="row"><span class="nm">' + esc(p.name) + '</span><button class="btn2 ' + (p.paid ? 'y' : 'o') + '" data-a="do" data-f="paid" data-v="' + p.id + '" data-on="' + (p.paid ? '' : 1) + '">' + (p.paid ? 'Paid' : 'Not paid') + '</button></div><div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn2" data-a="do" data-f="invite" data-v="' + p.id + '">New invite or PIN reset</button>' + (p.id === S.me.id ? '' : '<button class="btn2 o" data-a="sure" data-f="active" data-v="' + p.id + '">Remove</button>') + '</div></div>'; }).join('');
     h += (S.off || []).map(function (p) { return '<div class="li row"><span class="mute">' + esc(p.name) + ', out of the pool</span><button class="btn2 o" data-a="do" data-f="active" data-v="' + p.id + '" data-on="1">Bring back</button></div>'; }).join('');
@@ -1083,6 +1113,7 @@ function admin(msg) {
   if (t === 'more') h += '<p class="sm" style="margin-bottom:14px">Scores last came in at ' + (S.fed ? clock(S.fed) : 'never') + '. The clock last ran at ' + (S.beat ? clock(S.beat) : 'never') + '.</p>'
     + fld('Message at the top of the board', '<input class="in" id="s_note" maxlength="160" value="' + esc(S.note || '') + '">') + '<button class="btn2 y" data-a="set" data-v="note" style="margin-bottom:22px">Post it</button>'
     + fld('Last day of betting', '<input class="in" id="s_end" type="date" value="' + S.season.end + '">') + '<button class="btn2 y" data-a="set" data-v="end" style="margin-bottom:22px">Save the last day</button>'
+    + fld('Venmo name the guys pay', '<input class="in" id="s_venmo" maxlength="40" autocapitalize="off" autocomplete="off" value="' + esc(S.venmo || '') + '">') + '<button class="btn2 y" data-a="set" data-v="venmo" style="margin-bottom:22px">Save the Venmo</button>'
     + fld('Entry, in dollars', '<input class="in" id="s_entry" inputmode="numeric" maxlength="4" value="' + S.season.entry + '">') + '<button class="btn2 y" data-a="set" data-v="entry">Save the entry</button>';
   over(h + '</div>');
   if (!msg) { box = pops.querySelector('.over'); if (box) box.scrollTop = y; }
@@ -1099,7 +1130,7 @@ function adminDo(f, a, el) {
     if (r.ok && U.adm === 'fix') F = {};
     if (r.code) {
       var u = (r.link || BASE) + '?p=' + r.id + '&invite=' + r.code, t = r.name + ', you\'re in the VAO1BC pool. Open this, pick your name and set a PIN: ' + u;
-      m = '<b>Send this to ' + esc(r.name) + '.</b> It works once, and only for him.<textarea id="inv" readonly class="in" style="height:130px;padding:10px;margin-top:8px">' + esc(t) + '</textarea><button class="btn2 y" style="width:100%;margin-top:8px" data-a="copy">Copy it</button>';
+      m = '<b>Send this to ' + esc(r.name) + '.</b> It works once, and only for him.<textarea id="inv1" readonly class="in" style="height:130px;padding:10px;margin-top:8px">' + esc(t) + '</textarea><button class="btn2 y" style="width:100%;margin-top:8px" data-a="copy" data-v="inv1">Copy it</button>';
     }
     return refresh(true).then(function () { admin(m); });
   }, function () { admin('Could not reach the pool. Try again.'); });
@@ -1192,7 +1223,8 @@ document.addEventListener('click', function (e) {
     case 'close': closeOver(); render(true); break;
     case 'out': signOut(); break;
     case 'who': U.who = v; gate(); i = document.getElementById('pin'); if (i) i.focus(); break;
-    case 'known': U.known = 1; U.who = START.p; gate(); break;
+    case 'known': U.known = 1; U.who = START.p || null; gate(); break;
+    case 'iam': U.j = v; gate(); window.scrollTo(0, 0); break;
     case 'retry': gate(); break;
     case 'rename': over('<div class="head row"><h1 style="font-size:38px;line-height:38px">Your name</h1><button class="btn2" data-a="close">Close</button></div><div style="padding:16px"><label class="field">Name on the board<input class="in" id="nn" maxlength="14" value="' + esc(S.me.name) + '"></label><div id="nerr" class="b bulb" role="alert" style="min-height:22px"></div><button class="btn y" data-a="dorename">Save</button></div>'); break;
     case 'dorename': b.disabled = true; call('apiRename', token, document.getElementById('nn').value).then(function (r) { if (r.out) return signOut(true); if (r.err) { b.disabled = false; document.getElementById('nerr').textContent = r.err; } else { closeOver(); LS.set('hist', null); H = null; refresh(); } }, function () { b.disabled = false; document.getElementById('nerr').textContent = 'Could not reach the pool. Try again.'; }); break;
@@ -1214,11 +1246,12 @@ document.addEventListener('click', function (e) {
     case 'set': adminDo('setting', { k: v, v: document.getElementById('s_' + v).value }, b); break;
     case 'do': adminDo(b.dataset.f, { id: v, bet: b.dataset.b, on: !!b.dataset.on }, b); break;
     case 'sure': if (b.dataset.y) adminDo(b.dataset.f, { id: v, bet: b.dataset.b, u: b.dataset.u, why: F.why, on: false }, b); else { b.dataset.y = 1; b.textContent = 'Tap again to be sure'; } break;
+    case 'payq': b.disabled = true; call('apiAdmin', token, 'paid', { id: v, on: !!b.dataset.on }).then(function (r) { if (r.out) return signOut(true); if (r.err) { b.disabled = false; toast(r.err); return; } return refresh(true).then(function () { render(true); }); }, function () { b.disabled = false; toast('Could not reach the pool. Try again.'); }); break;
     case 'addp': adminDo('add', { name: document.getElementById('newp').value }, b); break;
     case 'saveb': adminDo('banners', { list: [].map.call(document.querySelectorAll('#bans>div'), function (d) { var x = d.querySelectorAll('input'); return { y: x[0].value, n: x[1].value }; }) }, b); break;
     case 'setl': case 'unsetl': var d = b.closest('.li'), un = b.dataset.a === 'unsetl'; adminDo('line', { g: d.dataset.g, day: d.dataset.d, sp: un ? '' : keepNum(d.querySelector('.ls'), 'ovs'), ou: un ? '' : keepNum(d.querySelector('.lt'), 'ovt') }, b); break;
     case 'fix': adminDo('leg', { bet: b.dataset.b, i: +b.dataset.i, r: v }, b); break;
-    case 'copy': i = document.getElementById('inv'); i.select(); try { document.execCommand('copy'); b.textContent = 'Copied'; } catch (x) { } break;
+    case 'copy': i = document.getElementById(v || 'inv'); i.select(); try { document.execCommand('copy'); b.textContent = 'Copied'; } catch (x) { } break;
   }
 });
 
