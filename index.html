@@ -939,9 +939,9 @@ function money() {
 function board() {
   var c = cur(), bets = betsOf(c), st = E.standings(S.players, bets), today = S.bets.filter(function (b) { return b.day === S.today; }), seen = !!myBet(S.today) || S.closed[S.today] || S.today > S.season.end;
   var h = rafters() + champion();
-  h += '<div class="head"><div class="row end"><div><button class="d bulb" style="display:block;font-size:64px;line-height:54px;background:none" data-a="pot">$' + S.players.length * S.season.entry + '</button><div class="sm" style="margin-top:4px">on one game in Vegas</div></div>' + (S.today > S.season.end ? '<div class="r d" style="font-size:32px;line-height:32px">Vegas<br>is next</div>' : '<div class="r"><div class="d" style="font-size:40px;line-height:36px">' + (S.today < S.season.start ? E.dayDiff(S.today, S.season.start) : Math.max(0, E.dayDiff(S.today, S.season.end) + 1)) + ' days</div><div class="sm" style="margin-top:4px">' + (S.today < S.season.start ? 'to tip-off' : 'of betting left') + '</div></div>') + '</div></div>' + practice() + notes() + stale();
+  h += '<div class="head"><div class="row end"><div><button class="d bulb" style="display:block;font-size:64px;line-height:54px;background:none" data-a="pot">$' + S.players.length * S.season.entry + '</button><div class="sm" style="margin-top:4px">on one game in Vegas</div></div>' + (S.today > S.season.end ? '<div class="r d" style="font-size:32px;line-height:32px">Vegas<br>is next</div>' : '<div class="r"><div class="d" style="font-size:40px;line-height:36px">' + (S.today < S.season.start ? E.dayDiff(S.today, S.season.start) : Math.max(0, E.dayDiff(S.today, S.season.end) + 1)) + ' days</div><div class="sm" style="margin-top:4px">' + (S.today < S.season.start ? 'to tip-off' : 'of betting left') + '</div></div>') + '</div>' + myTitle(bets) + '</div>' + practice() + notes() + stale();
   h += owe() + talkBit();
-  h += liveGames(today);
+  h += liveGames(today) + gameList();
   h += '<div class="row base" style="margin:24px 16px 6px"><h2 style="font-size:36px;line-height:36px">The board</h2><button class="btn2" data-a="shareday">Share</button></div>';
   if (!seen) h += '<div class="paper" style="padding:14px 16px"><b style="font-size:18px">Get your bet in to see everybody else\'s.</b><div class="sm">Points below are through ' + dow(E.addDays(S.today, -1)) + '.</div><button class="btn" style="margin-top:10px" data-a="tab" data-v="bet">Make my bet</button></div>';
   var inn = S.inn[S.today] || [], wait = [], orc = S.today >= S.season.start && S.today <= S.season.end ? odds(bets) : null;
@@ -960,8 +960,8 @@ function board() {
     if (a.length) h += '<div class="b" style="border-top:2px solid var(--line);padding:12px 16px 4px">Bet is in, sealed</div>' + a.map(out).join('');
     if (z.length) h += '<div class="b" style="border-top:2px solid var(--line);padding:12px 16px 4px">' + (S.today > S.season.end ? 'Final' : S.closed[S.today] ? 'No bet today' : 'Still no bet today') + '</div>' + z.map(out).join('');
   }
-  h += tomorrow(bets) + recap(bets) + wall(bets);
   if (S.today <= S.season.end) h += race(bets);
+  h += tomorrow(bets) + recap(bets) + wall(bets);
   return h;
 }
 function notes() {
@@ -1001,8 +1001,40 @@ function liveGames(today) {
   var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
   ['sa', 'sh', 'ta', 'th'].forEach(function (k) { if (!by[k]) return; var w = uniq(by[k]), v = w.length > 1 ? ' want ' : ' wants '; say.push(and(w) + v + (k === 'sa' ? g.a.n : k === 'sh' ? g.h.n : k === 'ta' ? 'points' : 'bricks') + '.'); });
   var h = '<div class="big"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center"><div class="c"><div class="team">' + esc(g.a.n) + '</div><div class="led">' + g.a.s + '</div></div><div class="d c" style="font-size:20px;line-height:24px;padding:0 6px;max-width:86px;font-weight:800">' + esc(g.d) + '</div><div class="c"><div class="team">' + esc(g.h.n) + '</div><div class="led">' + g.h.s + '</div></div></div><div style="margin-top:8px;padding-top:10px;border-top:2px solid var(--line)"><b>' + (tot > 1 && n === tot ? 'Everybody is riding on this.' : n + (tot > n ? ' of ' + tot : '') + (n === 1 && tot <= 1 ? ' bet is' : ' live bets are') + ' riding on this.') + '</b> ' + esc(nb(say.join(' '))) + '</div></div>';
-  if (ids.length > 1) h += '<div style="margin:8px 16px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + ids.slice(1, 9).map(function (i) { var x = G[i]; return '<div class="mini"><div class="row"><span>' + esc(x.a.ab) + '<br>' + esc(x.h.ab) + '</span><span class="bulb r">' + x.a.s + '<br>' + x.h.s + '</span></div><div class="xs mute" style="font-family:\'Hanken Grotesk\',sans-serif;font-weight:500">' + esc(x.d) + '. ' + esc(and(ride[i].map(function (y) { return P(y.b.p).name; }).filter(function (v, j, a) { return a.indexOf(v) === j; }))) + '</div></div>'; }).join('') + '</div>';
   return h;
+}
+// Every game somebody bet on, and who has which side. Only holds bets this viewer is allowed to see.
+function gameList() {
+  var by = {};
+  S.bets.forEach(function (b) {
+    if (b.day !== S.today && !(b.day < S.today && b.st === 'open')) return;
+    b.legs.forEach(function (l) { (by[l.g] = by[l.g] || []).push({ b: b, l: l }); });
+  });
+  var L = Object.keys(by).map(function (id) {
+    var g = G[id], l = by[id][0].l, st = g ? g.st : l.r ? 'post' : 'pre';
+    return { id: id, g: g, t: g ? g.t : l.tm, st: st, o: st === 'in' ? 0 : st === 'pre' ? 1 : 2 };
+  }).sort(function (a, b) { return a.o - b.o || a.t - b.t || (a.id < b.id ? -1 : 1); });
+  if (!L.length) return '';
+  var live = L.filter(function (x) { return !x.o; }).length, cap = U.allg ? L.length : Math.max(6, live), n = L.length;
+  var h = '<div style="padding:24px 16px 0"><h2 style="font-size:36px;line-height:36px;margin-bottom:8px">Who\'s on what</h2>' + L.slice(0, cap).map(function (x) {
+    var g = x.g, R = by[x.id], l = R[0].l, side = {};
+    R.forEach(function (y) { var k = legPick(y.l); (side[k] = side[k] || []).push(y); });
+    var sc = g && (x.st === 'in' || x.st === 'post');
+    var name = g ? esc(g.a.n) + (sc ? ' <b class="bulb">' + g.a.s + '</b>' : '') + (sc ? ', ' : ' at ') + esc(g.h.n) + (sc ? ' <b class="bulb">' + g.h.s + '</b>' : '') : esc(l.ab + '/' + l.o);
+    return '<div class="li gl"><div class="row base"><b style="font-size:18px;line-height:23px">' + name + '</b><span class="sm r" style="flex:none' + (x.st === 'in' ? ';font-weight:700' : '') + '">' + esc(x.st === 'in' ? g.d : x.st === 'pre' ? clock(x.t) : x.st === 'void' ? 'Called off' : 'Final') + '</span></div>'
+      + Object.keys(side).map(function (k) {
+        var s = legState(side[k][0].l, g), c = x.st === 'in' && !s.done ? Math.round(E.legChance(side[k][0].l, g) * 100) + '%' : '';
+        return '<div class="leg">' + lamp(s.s) + '<span style="overflow-wrap:anywhere"><b>' + esc(nb(k)) + '</b> ' + esc(nb(and(side[k].map(function (y) { return P(y.b.p).name; }).filter(function (v, i, a) { return a.indexOf(v) === i; })))) + '</span><span class="sm r">' + (x.st === 'pre' ? '' : esc(s.t)) + (c ? ' <b style="font-size:18px">' + c + '</b>' : '') + '</span></div>';
+      }).join('') + '</div>';
+  }).join('');
+  if (n > cap) h += '<button class="btn2" style="margin-top:8px" data-a="allg">Show all ' + n + ' games</button>';
+  else if (U.allg && n > Math.max(6, live)) h += '<button class="btn2" style="margin-top:8px" data-a="allg">Show fewer</button>';
+  return h + '</div>';
+}
+function myTitle(bets) {
+  if (S.today < S.season.start || S.today > S.season.end || !S.players.some(function (p) { return p.id === S.me.id; })) return '';
+  var v = odds(bets)[S.me.id], a = E.american(v);
+  return '<div class="row base" style="margin-top:12px"><span>Your odds to win it all</span><span><b class="bulb" style="font-size:20px">' + (v > 0 && v < .01 ? 'under 1' : Math.round(v * 100)) + '%</b>' + (a ? ' ' + a : '') + '</span></div>';
 }
 function tomorrow(bets) {
   return openD().filter(function (t) { return t > S.today; }).map(function (t) { var L = S.bets.filter(function (b) { return b.day === t; }), inn = S.inn[t] || [];
@@ -1363,6 +1395,7 @@ document.addEventListener('click', function (e) {
     case 'card': U.back = window.scrollY; U.card = v; go(); if (view() === cur()) { i = E.runs(betsOf(cur()), v); if (i.coldNow >= 5) rain('cone', 18); else if (document.querySelector('#app .fire .d')) rain('fire', 14); } break;
     case 'back': U.card = null; render(); window.scrollTo(0, U.back || 0); break;
     case 'view': U.view = v; render(true); break;
+    case 'allg': U.allg = !U.allg; render(true); break;
     case 'more': U.more = 1; render(true); break;
     case 'rules': rules(); break;
     case 'close': closeOver(); render(true); break;
