@@ -870,7 +870,7 @@ function quote(b) {
 var raceMemo = { k: '', v: null };
 function odds(bets) {
   var from = S.today < S.season.start ? S.season.start : S.today, use = S.today < S.season.start ? [] : bets;
-  var k = from + use.map(function (b) { return b.id + b.st + b.legs.map(function (l) { var g = G[l.g]; return g && g.st === 'in' && !l.r ? g.a.s + '.' + g.h.s + '.' + g.left : l.r; }).join(); }).join('|');
+  var k = from + S.players.map(function (p) { return p.id; }).join() + use.map(function (b) { return b.id + b.st + b.legs.map(function (l) { var g = G[l.g]; return g && g.st === 'in' && !l.r ? g.a.s + '.' + g.h.s + '.' + g.left : l.r; }).join(); }).join('|');
   if (raceMemo.k !== k) raceMemo = { k: k, v: E.poolOdds(S.players, use, G, from, S.season.end, 3000) };
   return raceMemo.v;
 }
