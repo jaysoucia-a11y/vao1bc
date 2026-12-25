@@ -776,7 +776,8 @@ function ticketInner(b) {
   return '<div class="row top"><div class="d" style="font-size:30px;line-height:28px">VAO1BC<br>' + kind(b.legs.length) + '</div><div class="r sm">' + (b.s === 'practice' ? '<b>Practice</b><br>' : '') + md(b.day) + '<br>' + d.toLocaleDateString([], { weekday: 'short' }) + ' ' + clock(b.ts) + '</div></div><div style="margin-top:14px">'
     + b.legs.map(function (l) { return '<div class="dash row base" style="padding:9px 0"><span class="d" style="font-size:25px;line-height:28px;font-weight:800">' + esc(legPick(l)) + '</span><span class="sm r">' + esc(legVs(l)) + '<br>' + esc(legState(l, G[l.g]).t) + '</span></div>'; }).join('')
     + '</div><div class="row top" style="border-top:3px solid var(--ink);padding-top:12px;position:relative">' + (b.st === 'open' ? '' : '<div class="stamp ' + b.st + '" aria-hidden="true">' + pickLine(FUN.stamp[b.st], b.id) + '</div>') + '<div><b class="sm">Risking</b><div class="d" style="font-size:58px;line-height:54px">' + b.w + '</div></div><div class="r"><b class="sm">' + (b.st === 'W' ? 'Won' : b.st === 'L' ? 'Lost' : 'To win') + '</b><div class="d" style="font-size:58px;line-height:54px">' + (b.st === 'L' ? b.w : b.st === 'W' ? b.pts : E.toWin(b.w, b.legs.length)) + '</div></div></div>'
-    + (b.sm ? '<p class="dash b" style="margin-top:10px;padding-top:12px;font-size:18px;line-height:24px;overflow-wrap:anywhere">"' + esc(b.sm) + '"</p>' : '');
+    + (b.sm ? '<p class="dash b" style="margin-top:10px;padding-top:12px;font-size:18px;line-height:24px;overflow-wrap:anywhere">"' + esc(b.sm) + '"</p>' : '')
+    + '<div class="dash d c" style="margin-top:14px;padding-top:14px;font-size:28px;line-height:30px;font-weight:900">ALL BETS ARE ACTION</div>';
 }
 
 // ---------- board ----------
