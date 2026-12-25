@@ -1,2 +1,3 @@
-# vao1bc
-VAO1BC
+# VAO1BC
+
+The page for a college basketball pool. The rest of it runs in Google.

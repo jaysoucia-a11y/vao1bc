@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>VAO1BC</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b2264"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VAO1BC"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta property="og:title" content="VAO1BC"><meta property="og:description" content="One bet a day. One trip to Vegas."><meta property="og:image" content="https://jaysoucia-a11y.github.io/vao1bc/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--g:#12348c;--head:#0b2264;--deep:#071849;--score:#050f33;--raise:#1f449f;--line:#3a5cb8;--cellb:#6f8bd6;--mute:#d3def9;--bulb:#ffc83d;--ink:#14245a;--paper:#ffe37a;--paperl:#fff3bd;--dash:#a08a2a;--fire:#ff7a2e;--fireink:#1b0b00;--cold:#cfe9ff;--disp:'Big Shoulders',Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:#fff;font:400 16px/22px 'Hanken Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:6px;padding:0;touch-action:manipulation}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.paper :focus-visible,.fire :focus-visible{outline-color:var(--ink)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:900}
+h2{font-size:32px;line-height:34px}
+#app{max-width:480px;margin:0 auto;background:var(--g);min-height:100vh;padding-bottom:calc(64px + env(safe-area-inset-bottom));position:relative}
+.head{background:var(--head);padding:16px 16px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.end{align-items:flex-end}.top{align-items:flex-start}.base{align-items:baseline}
+.sm{font-size:15px;line-height:20px}.xs{font-size:13px;line-height:17px}.mute{color:var(--mute)}.b{font-weight:700}.bulb{color:var(--bulb)}.r{text-align:right}.c{text-align:center}
+.btn{height:54px;font-family:var(--disp);font-weight:800;font-size:25px;width:100%;background:var(--ink);color:#fff}
+.btn.y{background:var(--bulb);color:var(--ink)}
+.btn.o{background:none;border:2px solid currentColor}
+.btn2{min-height:44px;padding:0 14px;font-size:16px;font-weight:700;background:var(--raise);color:#fff}
+.btn2.o{background:none;border:2px solid currentColor;color:inherit}
+.huge{line-height:.96;padding-bottom:.06em;letter-spacing:-.01em;overflow-wrap:anywhere}
+.btn2.y{background:var(--bulb);color:var(--ink)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{min-height:44px;background:var(--raise);font-size:15px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--bulb);color:var(--ink)}
+.find{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:6px;background:#fff;color:var(--ink)}
+.find input{flex:1;min-width:0;border:0;background:none;outline-offset:6px;font-size:16px}
+.find input::placeholder,.in::placeholder{color:#5b5524;opacity:1}
+.in{height:46px;width:100%;border-radius:6px;border:2px solid var(--ink);background:var(--paperl);color:var(--ink);padding:0 12px;font-size:16px;font-weight:500}
+select.in{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2314245a' stroke-width='2.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.field{display:block;font-size:15px;font-weight:700;margin-bottom:12px}.field .in{margin-top:4px;display:block}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:6px;align-items:center}
+.game{padding:10px 0 12px;border-top:2px solid var(--line)}
+.team{font-family:var(--disp);font-weight:800;font-size:25px;line-height:27px;overflow-wrap:anywhere}
+.rk{font:700 13px/16px 'Hanken Grotesk',sans-serif;color:var(--bulb);margin-left:6px;white-space:nowrap}
+.cell{height:44px;border:2px solid var(--cellb);background:var(--head);font-size:17px;font-weight:700;width:100%;position:relative}
+.cell[aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.cell.off{border-style:dashed;border-color:var(--line);color:var(--mute);font-weight:500;font-size:15px}
+.paper{background:var(--paper);color:var(--ink)}
+.dash{border-top:1.5px dashed var(--dash)}
+.slip{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5}
+.slip>div{max-width:480px;margin:0 auto;padding:12px 16px;box-shadow:0 -6px 0 var(--head);max-height:72vh;overflow-y:auto}
+.w{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:4px}
+.w button{height:46px;border:2px solid var(--ink);background:none;font-family:var(--disp);font-weight:800;font-size:25px}
+.w button[aria-pressed=true]{background:var(--ink);color:#fff}
+.x{width:44px;height:36px;background:none;display:grid;place-items:center}
+.alert{background:var(--ink);color:#fff;border-radius:6px;padding:12px}
+.raf{display:flex;gap:6px;padding:0 16px;overflow-x:auto;scrollbar-width:none;border-top:10px solid var(--deep)}
+.raf::-webkit-scrollbar{display:none}
+.ban{flex:0 0 74px;height:96px;padding:10px 4px 0;background:#fff;color:var(--g);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);text-align:center;font-family:var(--disp);font-weight:800;font-size:18px;line-height:18px}
+.ban b{display:block;font-weight:900;font-size:27px;line-height:26px}
+.ban.new{background:var(--bulb);color:var(--ink)}
+.big{margin:16px 16px 0;background:var(--score);border:4px solid #fff;border-radius:4px;padding:12px 14px 14px}
+.led{font-family:var(--disp);font-weight:900;font-size:84px;line-height:78px;color:var(--bulb)}
+.mini{background:var(--score);border-radius:4px;padding:8px 12px;font-family:var(--disp);font-weight:800;font-size:21px;line-height:25px}
+.pl{padding:12px 16px 14px;border-top:2px solid var(--line);display:block;width:100%;text-align:left;border-radius:0;background:none}
+.plg{display:grid;grid-template-columns:24px minmax(0,1fr) 58px 58px;align-items:center}
+.nm{font-family:var(--disp);font-weight:900;font-size:29px;line-height:34px;overflow-wrap:anywhere}
+.num{font-family:var(--disp);font-weight:900;font-size:27px;line-height:28px;display:block}
+.fire{background:var(--fire);color:var(--fireink);border-color:var(--fire)}
+.fire .nm{font-size:38px;line-height:40px}.fire .bulb{color:var(--fireink)}
+.cold{background:var(--cold);color:var(--ink)}
+.last{box-shadow:inset 0 0 0 4px var(--bulb)}
+.leg{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;min-height:30px;column-gap:4px}
+.meter{height:6px;background:var(--head);margin-top:4px}.meter i{display:block;height:6px;background:var(--bulb)}
+.fire .meter{background:#c94f0d}.fire .meter i{background:var(--fireink)}
+.flame{transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite;flex:none}
+@keyframes flick{0%,100%{transform:scaleY(1)}40%{transform:scaleY(1.12)}70%{transform:scaleY(.96)}}
+.sec{padding:20px 16px 0}
+.spl{display:grid;grid-template-columns:104px minmax(0,1fr) 64px;align-items:center;gap:10px;min-height:40px;border-top:2px solid var(--line)}
+.bar{height:12px;background:var(--head)}.bar i{display:block;height:12px;background:var(--bulb)}
+.form{display:flex;gap:2px;margin-top:12px}.form span{flex:1;height:28px;display:grid;place-items:center;font-weight:700;background:var(--head);min-width:0}
+.form .W{background:var(--bulb);color:var(--fireink)}
+.tk{background:var(--paper);color:var(--ink);padding:24px 20px 30px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.print{animation:print .9s cubic-bezier(.2,.8,.3,1)}
+@keyframes print{from{transform:translateY(-75%)}to{transform:none}}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--head);padding:14px 16px}
+.stat b{display:block;font-family:var(--disp);font-weight:900;font-size:44px;line-height:42px}
+.li{border-top:2px solid var(--line);padding:9px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--score);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:64px}
+nav button{border-radius:0;background:none;font-size:16px;font-weight:700;height:64px}
+nav button[aria-current=page]{background:var(--bulb);color:var(--ink)}
+.toast{position:fixed;left:12px;right:12px;top:12px;z-index:20;max-width:456px;margin:0 auto;background:var(--score);border:4px solid var(--bulb);border-radius:4px;padding:12px 14px;animation:drop .3s ease-out}
+.toast .d{font-size:32px;line-height:32px;color:var(--bulb)}
+.toast.f{background:var(--fire);color:var(--fireink);border-color:var(--fireink)}.toast.f .d{color:var(--fireink)}
+@keyframes drop{from{transform:translateY(-120%)}to{transform:none}}
+.over{position:fixed;inset:0;background:var(--g);z-index:10;overflow-y:auto}.over>div{max-width:480px;margin:0 auto;min-height:100%;background:var(--g)}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.names button{min-height:58px;background:var(--raise);font-family:var(--disp);font-weight:800;font-size:25px;line-height:26px;padding:4px 8px;overflow-wrap:anywhere}
+.names button[aria-pressed=true]{background:var(--bulb);color:var(--ink)}
+.note{background:var(--score);padding:10px 16px;font-size:15px;line-height:20px}
+@media (prefers-reduced-motion:reduce){.flame,.print,.toast{animation:none}}
+.ban{border-radius:0;display:flex;flex-direction:column;align-items:center;width:84px;flex-basis:84px;padding-top:12px;white-space:nowrap}
+.say{opacity:.95}
+.hk{margin-top:8px;overflow-wrap:anywhere}.hk>div{padding:3px 0}
+.hb{min-height:40px;padding:0 12px;background:none;border:2px dashed currentColor;font-size:15px;font-weight:700;margin-top:4px}
+.hx{background:none;text-decoration:underline;font-size:13px;padding:8px 4px;opacity:.85}
+.tk{position:relative}
+.stamp{position:absolute;left:50%;top:20px;transform:translateX(-50%) rotate(-10deg);white-space:nowrap;border:5px solid;border-radius:6px;padding:2px 12px 4px;font-family:var(--disp);font-weight:900;font-size:40px;line-height:42px;color:#c22a12;opacity:.82;pointer-events:none}
+.stamp.W{color:#0d6b3f}.stamp.P{color:var(--ink)}
+.rain{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-50px;animation:fall 2.4s linear both}
+@keyframes fall{to{transform:translateY(112vh) rotate(300deg)}}
+</style></head><body>
+<main id="app"></main>
+<nav hidden aria-label="Main"><div><button data-a="tab" data-v="bet">Bet</button><button data-a="tab" data-v="board">Board</button><button data-a="tab" data-v="players">Players</button><button data-a="tab" data-v="stats">Stats</button></div></nav>
+<div id="pops"></div>
+<script>
+function makeEngine() {
+  var PAY = { 1: 1, 2: 2.5, 3: 6, 4: 11 };
+  var STREAK_DAYS = 3, HOT_CAP = 10, BASE_MAX = 2;
+
+  function addDays(day, n) {
+    var p = day.split('-');
+    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10);
+  }
+  function dayDiff(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5); }
+  function round2(x) { return Math.round(x * 100) / 100; }
+
+  // ---------- lines and legs ----------
+  // k: 's' spread, 't' total. side: 'a' away or over, 'h' home or under.
+  function lineOf(g, k, side) {
+    if (k === 't') return g.ou == null ? null : g.ou;
+    return g.sp == null ? null : (side === 'h' ? g.sp : (g.sp === 0 ? 0 : -g.sp));
+  }
+  // How far a leg is ahead of its number (positive is covering), from the score on the game.
+  function legMargin(leg, g) {
+    if (leg.k === 't') { var t = g.a.s + g.h.s - leg.ln; return leg.side === 'a' ? t : -t; }
+    var m = leg.side === 'h' ? g.h.s - g.a.s : g.a.s - g.h.s;
+    return m + leg.ln;
+  }
+  // 'W', 'L', 'P' (push, or the game never happened), or null while undecided.
+  function gradeLeg(leg, g) {
+    if (leg.fix) return leg.fix;
+    if (!g) return leg.r || null;
+    if (g.st === 'void') return 'P';
+    if (g.st !== 'post') return null;
+    var m = legMargin(leg, g);
+    return m > 0 ? 'W' : m < 0 ? 'L' : 'P';
+  }
+  // A lost leg ends the bet at once. Pushed legs drop out and the bet pays at the next size down.
+  function settle(wager, results) {
+    if (results.indexOf('L') >= 0) return { st: 'L', pts: -wager };
+    if (results.some(function (r) { return !r; })) return { st: 'open', pts: 0 };
+    var n = results.filter(function (r) { return r === 'W'; }).length;
+    return n ? { st: 'W', pts: round2(wager * PAY[n]) } : { st: 'P', pts: 0 };
+  }
+  function toWin(wager, n) { return round2(wager * (PAY[n] || 0)); }
+
+  // ---------- streaks ----------
+  function byDay(bets, pid) {
+    var o = {};
+    bets.forEach(function (b) { if (b.p === pid) o[b.day] = b; });
+    return o;
+  }
+  // The winning run of days ending the day before `day`. Any miss, push, or loss ends it.
+  // A missed day the commissioner excused is stepped over, so it neither helps nor hurts.
+  function excused(extras, pid, d) { return (extras || []).some(function (x) { return x.k === 'day' && x.p === pid && x.day === d; }); }
+  function streakInto(bets, pid, day, extras) {
+    extras = extras || bets.x;        // phones hang the list on the bets themselves
+    var m = byDay(bets, pid), d = addDays(day, -1), n = 0, sum = 0;
+    while (!m[d] && excused(extras, pid, d)) d = addDays(d, -1);
+    var pending = !!(m[d] && m[d].st === 'open');
+    while ((m[d] && m[d].st === 'W') || (!m[d] && excused(extras, pid, d))) { if (m[d]) { n++; sum += m[d].pts; } d = addDays(d, -1); }
+    return { n: n, sum: round2(sum), hot: n >= STREAK_DAYS, pending: pending };
+  }
+  // Streaks count whole points only: a 2.5 share of a win can't be wagered.
+  function maxWager(bets, pid, day, extras) {
+    var s = streakInto(bets, pid, day, extras);
+    return s.hot ? Math.max(BASE_MAX, Math.min(HOT_CAP, Math.floor(s.sum))) : BASE_MAX;
+  }
+
+  // ---------- chances ----------
+  // Spread of final results around the line, measured from all 2026 games between 2/13 and 3/15.
+  var SD = { m: 11.1, t: 16.4 };
+  // f is the share of regulation left. The halftime misses in 2026 were 8.9 (margin) and 12.3 (total),
+  // and second halves scored more than first halves, so neither shrinks evenly with the clock.
+  function sdM(f) { return SD.m * Math.sqrt(f) * (1 + 0.26 * (1 - f)); }
+  function sdT(f) { return SD.t * Math.sqrt(f) * (1 + 0.12 * (1 - f)); }
+  function ptsLeft(f) { return f + 0.15 * f * (1 - f); }
+  function cdf(z) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+  function legChance(leg, g) {
+    var r = gradeLeg(leg, g);
+    if (r) return r === 'L' ? 0 : 1;
+    if (!g) return 0.5;
+    var f = g.st === 'in' ? Math.max(0, Math.min(1, g.left)) : 1;
+    var fav = lineOf(g, leg.k, leg.side); // the market's line now, or at tip
+    if (fav == null) fav = leg.ln;
+    var mean, sd;
+    if (leg.k === 't') {
+      mean = (g.st === 'in' ? g.a.s + g.h.s : 0) + ptsLeft(f) * fav - leg.ln;
+      if (leg.side === 'h') mean = -mean;
+      sd = sdT(f);
+    } else {
+      var now = g.st === 'in' ? (leg.side === 'h' ? g.h.s - g.a.s : g.a.s - g.h.s) : 0;
+      mean = now - f * fav + leg.ln;
+      sd = sdM(f);
+    }
+    var p = cdf(mean / Math.max(sd, 0.9));
+    return Math.max(0.01, Math.min(0.99, p));
+  }
+  function betChance(bet, games) {
+    if (bet.st === 'W') return 1;
+    if (bet.st === 'L') return 0;
+    return bet.legs.reduce(function (p, l) { return p * legChance(l, games[l.g] || null); }, 1);
+  }
+  function american(p) {
+    if (p <= 0.0005 || p >= 0.9995) return '';
+    var v = p >= 0.5 ? -100 * p / (1 - p) : 100 * (1 - p) / p;
+    v = Math.abs(v) >= 1000 ? Math.round(v / 50) * 50 : Math.round(v / 5) * 5;
+    return (v > 0 ? '+' : '') + v;
+  }
+
+  // ---------- standings ----------
+  function standings(players, bets, extras) {
+    extras = extras || bets.x;
+    var rows = players.map(function (p) {
+      var r = { id: p.id, name: p.name, pts: 0, w: 0, l: 0, p: 0, n: 0 };
+      bets.forEach(function (b) {
+        if (b.p !== p.id) return;
+        r.n++;
+        if (b.st === 'open') return;
+        r.pts += b.pts;
+        if (b.st === 'W') r.w++; else if (b.st === 'L') r.l++; else r.p++;
+      });
+      (extras || []).forEach(function (x) { if (x.k === 'pts' && x.p === p.id) r.pts += x.pts; });
+      r.pts = round2(r.pts);
+      return r;
+    });
+    rows.sort(function (a, b) { return b.pts - a.pts || b.w - a.w || (a.name < b.name ? -1 : 1); });
+    rows.forEach(function (r, i) { r.rank = i && rows[i - 1].pts === r.pts ? rows[i - 1].rank : i + 1; });
+    return rows;
+  }
+
+  // Seeded so every phone looking at the same board shows the same odds.
+  function rng(seed) {
+    var s = 2166136261;
+    for (var i = 0; i < seed.length; i++) { s ^= seed.charCodeAt(i); s = Math.imul(s, 16777619); }
+    return function () {
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // Chance each player wins the pot, by playing out the rest of the season.
+  // Uses only the bets it is given, so it can never reveal one the viewer isn't allowed to see.
+  // A bet counts at its real chance once one of its games has started; before that it's just another day.
+  function poolOdds(players, bets, games, today, lastDay, sims, extras) {
+    sims = sims || 4000;
+    var st = standings(players, bets, extras), mix = {}, out = {}, seed = today;
+    players.forEach(function (p) {
+      var c = [0, 3, 3, 2, 3];            // everyone starts from the group's 2026 habits
+      bets.forEach(function (b) { if (b.p === p.id) c[b.legs.length] += 1; });
+      var tot = c[1] + c[2] + c[3] + c[4];
+      mix[p.id] = [c[1] / tot, (c[1] + c[2]) / tot, (c[1] + c[2] + c[3]) / tot];
+    });
+    var S = st.map(function (r) {
+      var open = bets.filter(function (b) { return b.p === r.id && b.st === 'open'; }).map(function (b) {
+        var started = b.legs.some(function (l) { var g = games[l.g]; return g && g.st !== 'pre'; });
+        return { day: b.day, w: b.w, win: toWin(b.w, b.legs.length), c: started ? betChance(b, games) : Math.pow(0.5, b.legs.length) };
+      });
+      var done = byDay(bets, r.id)[today];
+      var k = streakInto(bets, r.id, today, extras);
+      if (done && done.st === 'W') { k.n++; k.sum += done.pts; } else if (done && done.st !== 'open') { k.n = 0; k.sum = 0; }
+      seed += r.id + r.pts + open.map(function (o) { return o.c.toFixed(3); }).join();
+      out[r.id] = 0;
+      return { id: r.id, pts: r.pts, open: open, days: Math.max(0, dayDiff(today, lastDay) + 1 - Object.keys(byDay(bets, r.id)).filter(function (d) { return d >= today; }).length), n: k.n, sum: k.sum };
+    });
+    var R = rng(seed);
+    for (var i = 0; i < sims; i++) {
+      var best = -1e9, who = [];
+      for (var j = 0; j < S.length; j++) {
+        var x = S[j], pts = x.pts, n = x.n, sum = x.sum;
+        for (var o = 0; o < x.open.length; o++) {
+          if (R() < x.open[o].c) { pts += x.open[o].win; n++; sum += x.open[o].win; } else { pts -= x.open[o].w; n = 0; sum = 0; }
+        }
+        var m = mix[x.id], left = x.days;
+        for (var d = 0; d < left; d++) {
+          var u = R(), size = u < m[0] ? 1 : u < m[1] ? 2 : u < m[2] ? 3 : 4;
+          var w = n >= STREAK_DAYS ? Math.min(HOT_CAP, Math.max(2, Math.floor(sum * 0.6))) : 2;
+          if (R() < Math.pow(0.5, size)) { var g = w * PAY[size]; pts += g; n++; sum += g; } else { pts -= w; n = 0; sum = 0; }
+        }
+        if (pts > best + 1e-9) { best = pts; who = [x.id]; } else if (Math.abs(pts - best) < 1e-9) who.push(x.id);
+      }
+      for (var q = 0; q < who.length; q++) out[who[q]] += 1 / who.length;
+    }
+    for (var id in out) out[id] = out[id] / sims;
+    return out;
+  }
+
+  // ---------- player stats and awards ----------
+  function splits(bets) {
+    var z = function () { return { w: 0, l: 0, p: 0, pts: 0 }; };
+    var o = { size: { 1: z(), 2: z(), 3: z(), 4: z() }, fav: z(), dog: z(), over: z(), under: z(), spread: z(), total: z(), team: {} };
+    var add = function (c, r) { if (r === 'W') c.w++; else if (r === 'L') c.l++; else if (r === 'P') c.p++; };
+    bets.forEach(function (b) {
+      if (b.st !== 'open') { var s = o.size[b.legs.length] || o.size[1]; add(s, b.st); s.pts = round2(s.pts + b.pts); }
+      b.legs.forEach(function (l) {
+        if (!l.r) return;
+        if (l.k === 't') { add(o.total, l.r); add(l.side === 'a' ? o.over : o.under, l.r); return; }
+        add(o.spread, l.r); add(l.ln < 0 ? o.fav : o.dog, l.r);
+        var t = o.team[l.t] || (o.team[l.t] = z()); add(t, l.r);
+      });
+    });
+    return o;
+  }
+  function runs(bets, pid, extras) {
+    extras = extras || bets.x;
+    var mine = bets.filter(function (b) { return b.p === pid && b.st !== 'open'; }).sort(function (a, b) { return a.day < b.day ? -1 : 1; });
+    var best = 0, cold = 0, n = 0, c = 0, prev = null, hotDays = 0, hotPts = 0;
+    mine.forEach(function (b) {
+      if (b.hot) { hotDays++; hotPts = round2(hotPts + b.pts); }
+      if (prev) for (var d = addDays(prev, 1); d < b.day; d = addDays(d, 1)) if (!excused(extras, pid, d)) { n = 0; break; }
+      if (b.st === 'W') { n++; c = 0; } else { n = 0; if (b.st === 'L') c++; }
+      best = Math.max(best, n); cold = Math.max(cold, c); prev = b.day;
+    });
+    return { best: best, cold: cold, coldNow: c, now: n, hotDays: hotDays, hotPts: hotPts, last: mine };
+  }
+  // Points of value against the closing number, per leg: +1 means the bet beat the close by a point.
+  function clv(leg) {
+    if (leg.cl == null) return null;
+    return leg.k === 't' ? (leg.side === 'a' ? leg.cl - leg.ln : leg.ln - leg.cl) : leg.ln - leg.cl;
+  }
+  function awards(players, bets, extras) {
+    var done = bets.filter(function (b) { return b.st !== 'open'; }), nm = {}, A = [];
+    players.forEach(function (p) { nm[p.id] = p.name; });
+    if (!done.length) return A;
+    var top = function (list, val, min) {
+      var best = null;
+      list.forEach(function (x) { var v = val(x); if (v != null && v >= min && (best === null || v > best.v)) best = { v: v, all: [x] }; else if (best && v === best.v) best.all.push(x); });
+      return best;
+    };
+    var names = function (ids) { var u = {}; ids.forEach(function (i) { u[nm[i] || i] = 1; }); return Object.keys(u).join(' and '); };
+    var hit = top(done, function (b) { return b.st === 'W' ? b.pts : null; }, 1);
+    if (hit) A.push({ k: 'hit', t: 'Biggest hit', who: names(hit.all.map(function (b) { return b.p; })), v: '+' + hit.v, bet: hit.all[0], times: hit.all.length });
+    var R = players.map(function (p) { return { id: p.id, r: runs(bets, p.id, extras) }; });
+    var st = top(R, function (x) { return x.r.best; }, 2);
+    if (st) A.push({ k: 'streak', t: 'Longest win streak', who: names(st.all.map(function (x) { return x.id; })), v: st.v + ' days' });
+    var ice = top(R, function (x) { return x.r.cold; }, 3);
+    if (ice) A.push({ k: 'cold', t: 'Ice cold', who: names(ice.all.map(function (x) { return x.id; })), v: ice.v + ' straight L' });
+    var hd = top(R, function (x) { return x.r.hotDays ? x.r.hotPts : null; }, -1e9);
+    if (hd) A.push({ k: 'fire', t: hd.v > 0 ? 'Best while On Fire' : 'Least burned On Fire', who: names(hd.all.map(function (x) { return x.id; })), v: (hd.v > 0 ? '+' : '') + hd.v });
+    var hs = R.reduce(function (s, x) { s.d += x.r.hotDays; s.p = round2(s.p + x.r.hotPts); return s; }, { d: 0, p: 0 });
+    if (hs.d) { var hw = done.filter(function (b) { return b.hot && b.st === 'W'; }).length, hl = done.filter(function (b) { return b.hot && b.st === 'L'; }).length; A.push({ k: 'house', t: 'On Fire record, everyone', who: hw + '-' + hl, v: (hs.p > 0 ? '+' : '') + hs.p }); }
+    // Worst beat: a parlay that lost by exactly one leg, the leg that missed by the least, biggest payout first.
+    var beat = null;
+    done.forEach(function (b) {
+      if (b.st !== 'L' || b.legs.length < 2) return;
+      var lost = b.legs.filter(function (l) { return l.r === 'L'; });
+      if (lost.length !== 1 || b.legs.some(function (l) { return !l.r; }) || lost[0].m == null) return;
+      var cost = toWin(b.w, b.legs.length) / Math.abs(lost[0].m);
+      if (!beat || cost > beat.c) beat = { c: cost, b: b, l: lost[0] };
+    });
+    if (beat) A.push({ k: 'beat', t: 'Worst beat', who: nm[beat.b.p], v: Math.abs(beat.l.m) + ' pts', bet: beat.b, leg: beat.l });
+    // Lone wolf: won a day when nobody else did (3 or more others bet).
+    var wolf = {}, days = {};
+    done.forEach(function (b) { (days[b.day] = days[b.day] || []).push(b); });
+    Object.keys(days).forEach(function (d) { var w = days[d].filter(function (b) { return b.st === 'W'; }); if (w.length === 1 && days[d].length >= 4) wolf[w[0].p] = (wolf[w[0].p] || 0) + 1; });
+    var lw = top(Object.keys(wolf), function (k) { return wolf[k]; }, 1);
+    if (lw) A.push({ k: 'wolf', t: 'Lone wolf', who: names(lw.all), v: lw.v + (lw.v === 1 ? ' day' : ' days') });
+    var dt = {};
+    Object.keys(days).forEach(function (d) { var m = Math.max.apply(null, days[d].map(function (b) { return b.pts; })); if (m > 0) days[d].forEach(function (b) { if (b.pts === m) dt[b.p] = (dt[b.p] || 0) + 1; }); });
+    var tp = top(Object.keys(dt), function (k) { return dt[k]; }, 1);
+    if (tp) A.push({ k: 'day', t: 'Most daily wins', who: names(tp.all), v: tp.v + (tp.v === 1 ? ' day' : ' days') });
+    var cv = top(players, function (p) {
+      var s = 0, n = 0;
+      done.forEach(function (b) { if (b.p === p.id) b.legs.forEach(function (l) { var c = clv(l); if (c != null) { s += c; n++; } }); });
+      return n >= 5 ? Math.round(s / n * 10) / 10 : null;
+    }, -1e9);
+    if (cv) A.push({ k: 'clv', t: 'Sharpest lines', who: names(cv.all.map(function (p) { return p.id; })), v: (cv.v > 0 ? '+' : '') + cv.v + ' a leg' });
+    var cyc = players.filter(function (p) { return [1, 2, 3, 4].every(function (n) { return done.some(function (b) { return b.p === p.id && b.st === 'W' && b.legs.length === n; }); }); });
+    if (cyc.length) A.push({ k: 'cycle', t: 'Hit for the cycle', who: cyc.map(function (p) { return p.name; }).join(' and '), v: 'all 4 sizes' });
+    return A;
+  }
+
+  // ---------- who sees what ----------
+  // Yesterday and before: everyone. Today and later: once your own bet for that day is in,
+  // or once nothing is left to bet on that day.
+  function canSee(viewerId, bet, bets, today, closedDays) {
+    if (bet.p === viewerId || bet.day < today || closedDays[bet.day]) return true;
+    return bets.some(function (b) { return b.p === viewerId && b.day === bet.day; });
+  }
+
+  return { PAY: PAY, addDays: addDays, dayDiff: dayDiff, round2: round2, lineOf: lineOf, legMargin: legMargin, gradeLeg: gradeLeg, settle: settle, toWin: toWin,
+    streakInto: streakInto, maxWager: maxWager, SD: SD, legChance: legChance, betChance: betChance, american: american, standings: standings, poolOdds: poolOdds,
+    splits: splits, runs: runs, clv: clv, awards: awards, canSee: canSee, cdf: cdf };
+}
+
+
+var API = 'https://script.google.com/macros/s/AKfycbwjtN86qWPSGDaG9bKj_IuSEVWuITJCc2e_-SFEYoRR1J8ICMeID1vqvDlVQm97YpPAFw/exec', BASE = location.origin + location.pathname, START = (function () { var q = new URLSearchParams(location.search), g = function (k, r) { var v = q.get(k) || ''; return r.test(v) ? v : ''; }; return { p: g('p', /^[a-z0-9]{1,20}$/), c: g('invite', /^[A-Za-z0-9]{8}$/) }; })();
+// The trash talk department. Lines are picked by day and player, so every phone shows the same one
+// and it changes daily. {n} is the player, {x} a number, {o} somebody else.
+var FUN = {
+  // under a name on the board, by situation
+  cold3: ['Three straight. Still has the receipt.', 'Three in a row. It happens. To him.', 'Bad week to have opinions.'],
+  cold5: ['Ice cold. Beer him.', '{x} straight. The books sent a thank you card.', 'Lost {x} in a row. A coin would be up right now.', 'Somebody check his pulse. Then fade him.', '{x} straight losers. That\'s almost a skill.', 'Colder than the other side of the pillow.'],
+  cold8: ['{x} in a row. That takes commitment.', 'You could make a living betting against him.', '{x} straight. Have you tried guessing?', 'At this point just mail us the $80.', 'His dog has better picks. His dog doesn\'t watch basketball.', '{x} straight. Vegas named a chandelier after him.'],
+  last: ['Dead last. Somebody has to be.', 'In the basement. Rent\'s due.', 'Last place. The view never changes.', 'Buying the first round, and the second.', 'Can\'t see the top of this hole.', 'Holding everybody else up.', 'Lowest score wins, right?'],
+  lead: ['In first. Already insufferable.', 'Leading, and he\'ll tell you about it.', 'On top. Enjoy it, they\'re all coming.', 'First place. Check his work.', 'Picking out his Vegas shirt.', 'In first, so obviously he\'s cheating.'],
+  hot: ['Do not touch him.', 'Somebody call 911. Or Vegas.', 'He\'s heating up. He\'s past heating up.', 'Everything he looks at covers.', 'Can\'t miss. Yet.'],
+  win2: ['2 is a streak.', 'Two straight. Heat check pending.', 'Two in a row and suddenly he\'s a genius.'],
+  neg: ['Under water, still talking.', 'Working on his excuses.', 'One 4 Gamer away. Always one 4 Gamer away.', 'Due. Been due.', 'Trusting the process. There is no process.'],
+  mid: ['Quietly mediocre.', 'Neither hot nor cold. Lukewarm, like bar wings.', 'Lurking.', 'Alive. Technically.', 'Nobody\'s worried about him.'],
+  pos: ['In the money, on the couch.', 'Up, and somehow humble. Check on him.', 'Doing fine, which is suspicious.'],
+  dead: ['Under 1%. Playing for pride, and there isn\'t much.', 'Mathematically alive. Spiritually gone.', 'Needs a miracle and a new personality.'],
+  nobet: ['Still no bet. Scared money.', 'No bet yet. Probably still reading box scores.', 'Hasn\'t bet. The games are on TV, buddy.', 'No bet. Somebody text him.', 'Overthinking it.'],
+  // moments
+  win1: ['Even he\'s surprised.', 'Mark the calendar.', 'Broken clock, twice a day.', 'Screenshot it before the next one.'],
+  cash: ['Drinks are on him.', 'He will not shut up about this.', 'Save the ticket. Frame the ticket.', 'Somebody is going to have to hear about this all week.'],
+  lose: ['Thoughts and prayers.', 'And he sounded so sure.', 'Donation received.', 'The pot thanks him for his service.', 'Great pick. Wrong team.', 'What a choke.'],
+  fireout: ['Get the marshmallows.', 'That\'s not smoke, that\'s his season.', 'It was fun while it lasted. For him.'],
+  // on the slip, by what he's about to do
+  slipCold: ['You\'ve lost {x} straight. What could go wrong?', '{x} losses in a row. Maybe bet the other side of whatever this is.', 'The group thanks you in advance.'],
+  slipUnder: ['Life\'s too short to bet the under.', 'An under. Rooting for bricks like an animal.', 'You\'re going to watch two hours of missed layups. On purpose.'],
+  slip4: ['4 Gamers went 4 and 32 last year. Love the confidence.', 'Four legs. Go big or go home. Mostly go home.', '11 to 1. That\'s not a plan, that\'s a wish.'],
+  slipOne: ['One point? In this economy?', 'One whole point. Easy there, high roller.', 'Betting 1. Bold strategy for a coward.'],
+  slipDog: ['Riding with the dog. Woof.', 'Sometimes the dog bites. Usually it just gets run over.'],
+  slipBig: ['Laying {x}? They have to win by HOW much?', 'Great teams cover. Good luck finding one.'],
+  slipHot: ['You\'re On Fire. Don\'t be a coward now.', 'House money. Act like it.'],
+  // wrong pin, waiting, and the button that writes your smack for you
+  pin: ['Wrong PIN. Same luck as your picks.', 'Wrong PIN. Is this really you?', 'Nope. Sober up and try again.', 'Wrong PIN. Four numbers, and you still missed.'],
+  load: ['Hanging the banners', 'Bribing the refs', 'Checking if the commish is cheating', 'Icing the kicker', 'Pouring one out for the unders', 'Asking Vegas nicely'],
+  smack: ['{o}, get your wallet out.', 'Somebody tell {o} it\'s over.', 'I\'ve seen better picks from {o}\'s dog.', '{o} cheats.', 'Put this one on the fridge.', 'Lock of the century. Again.', 'Fade me, cowards.', 'This is for you, {o}.', 'I\'d explain it but {o} wouldn\'t get it.', 'If this loses I was hacked.', 'Vegas, book my room.', 'Even {o} could hit this one. Actually, no.', 'Heat check.', 'Loser buys. So, {o}.', 'My lawyer advised against this one.', 'I did zero research and I feel great.', 'Hold my beer and my last {o} joke.', 'Badger, badger, badger.'],
+  heck: ['Terrible.', 'Ice cold.', 'You cheat.', 'Donation.', 'Fading this.', 'Who hurt you?', 'Delete the app.', 'OK that\'s good.', 'I hate that I like it.', 'Drunk or serious?', 'My kid took the other side.', 'Vegas says thank you.', 'Frame it.', 'Lucky.'],
+  pot: ['Hands off. It isn\'t yours yet.', 'Stop touching the money.', 'Counted it. Still not yours.', 'Security has been notified.', 'You touch it more than you win it.', 'Fine. Take a good look. That\'s as close as you\'ll get.'],
+  stamp: { W: ['Cashed'], L: ['Loser', 'Donated', 'Busted', 'Trash', 'Nice try'], P: ['Push'] }
+};
+
+function pickLine(list, key, x, o) {
+  var h = 7; key = String(key); for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  return list[h % list.length].replace(/\{x\}/g, x).replace(/\{o\}/g, o || 'somebody');
+}
+// The line under a player's name on the board.
+function roast(r, st, bets, isHot, hasBet, isIn, chance) {
+  var ru = E.runs(bets, r.id), n = st.length, k = S.today + r.id, L = st[0], lo = st[n - 1];
+  if (isHot) return pickLine(FUN.hot, k);
+  if (ru.coldNow >= 8) return pickLine(FUN.cold8, k, ru.coldNow);
+  if (ru.coldNow >= 5) return pickLine(FUN.cold5, k, ru.coldNow);
+  if (r.n < 2) return '';
+  if (chance != null && chance < 0.01) return pickLine(FUN.dead, k);
+  if (r.pts === L.pts && L.pts > lo.pts) return pickLine(FUN.lead, k);
+  if (r.pts === lo.pts && L.pts > lo.pts) return pickLine(FUN.last, k);
+  if (!hasBet && !isIn && !S.closed[S.today] && S.today <= S.season.end && new Date(S.now).getHours() >= 15) return pickLine(FUN.nobet, k);
+  if (wonNow(cur(), r.id, ru) === 2) return pickLine(FUN.win2, k);
+  if (ru.coldNow >= 3) return pickLine(FUN.cold3, k);
+  return pickLine(r.pts > 0 ? FUN.pos : r.pts < -4 ? FUN.neg : FUN.mid, k);
+}
+function slipLine(legs, w, mx) {
+  var ru = E.runs(betsOf(cur()), S.me.id), k = S.today + legs.length + (legs[0] || {}).g + w, big = legs.filter(function (l) { return l.k === 's' && l.ln <= -20; })[0];
+  if (mx > 2) return pickLine(FUN.slipHot, k);
+  if (legs.some(function (l) { return l.k === 't' && l.side === 'h'; })) return pickLine(FUN.slipUnder, k);
+  if (ru.coldNow >= 4) return pickLine(FUN.slipCold, k, ru.coldNow);
+  if (legs.length === 4) return pickLine(FUN.slip4, k);
+  if (w === 1) return pickLine(FUN.slipOne, k);
+  if (big) return pickLine(FUN.slipBig, k, -big.ln);
+  if (legs.length === 1 && legs[0].k === 's' && legs[0].ln >= 7) return pickLine(FUN.slipDog, k);
+  return '';
+}
+function writeSmack() {
+  var st = E.standings(S.players, betsOf(cur())), o = st.filter(function (r) { return r.id !== S.me.id; }), who = Math.random() < .5 && o.length ? o[0] : o[Math.floor(Math.random() * o.length)];
+  return FUN.smack[Math.floor(Math.random() * FUN.smack.length)].replace(/\{o\}/g, who ? who.name : 'somebody');
+}
+// Things fall from the sky: money when a parlay cashes, cones when somebody's ice cold.
+function rain(kind, n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var d = document.createElement('div'); d.className = 'rain'; d.setAttribute('aria-hidden', 'true');
+  var art = { cone: CONE.replace(/<g[\s\S]*?<\/g>/g, function (m, i) { return i < 120 ? m : ''; }).replace('viewBox="0 0 54 24"', 'viewBox="0 0 18 24"').replace('width="54"', 'width="26"').replace('height="24"', 'height="34"'), fire: FL.replace('class="flame" width="22" height="28"', 'width="30" height="38"'), cash: '<svg width="46" height="24" viewBox="0 0 46 24"><rect x="1" y="1" width="44" height="22" rx="2" fill="#7fd6a4" stroke="#14245a" stroke-width="2"/><circle cx="23" cy="12" r="6" fill="none" stroke="#14245a" stroke-width="2"/></svg>' }[kind];
+  for (var i = 0; i < (n || 26); i++) d.innerHTML += '<i style="left:' + Math.random() * 96 + '%;animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;animation-duration:' + (1.8 + Math.random() * 1.6).toFixed(2) + 's">' + art + '</i>';
+  document.body.appendChild(d); setTimeout(function () { d.remove(); }, 5200);
+}
+// Heckles hang under a bet.
+function heckles(b) {
+  var L = (S.heckles || []).filter(function (h) { return h.b === b.id; });
+  return '<div class="hk">' + L.map(function (h) { return '<div class="sm"><b>' + esc(P(h.p).name) + ':</b> ' + esc(h.t) + (h.p === S.me.id || S.me.admin ? ' <button class="hx" data-a="unheck" data-v="' + h.id + '" aria-label="Take back: ' + esc(h.t) + '">take it back</button>' : '') + '</div>'; }).join('') + '<button class="hb" data-a="heck" data-v="' + b.id + '">' + (b.p === S.me.id ? (L.length ? 'Talk back' : 'Add more smack') : 'Heckle ' + esc(P(b.p).name)) + '</button></div>';
+}
+function heckleBox(b, err) {
+  var ls = FUN.heck.slice(), out = []; while (out.length < 6) out.push(ls.splice(Math.floor(Math.random() * ls.length), 1)[0]);
+  over('<div class="head row"><h1 style="font-size:34px;line-height:36px">' + (b.p === S.me.id ? 'Talk back' : 'Heckle ' + esc(P(b.p).name)) + '</h1><button class="btn2" data-a="close">Close</button></div><div style="padding:16px"><p style="margin-bottom:12px"><b>' + b.w + ' on ' + esc(b.legs.map(legFull).join(', ')) + '</b></p><label class="field">Say it<input class="in" id="ht" maxlength="100" autocomplete="off" placeholder="Don\'t hold back"></label><div id="herr" role="alert" class="b bulb" style="min-height:22px">' + esc(err || '') + '</div><button class="btn y" data-a="dohk" data-v="' + b.id + '">Send it</button><p class="b" style="margin:18px 0 8px">Or the lazy way</p><div class="names">' + out.map(function (t) { return '<button data-a="dohk" data-v="' + b.id + '" data-t="' + esc(t) + '" style="font:700 16px/20px \'Hanken Grotesk\',sans-serif">' + esc(t) + '</button>'; }).join('') + '</div></div>');
+}
+// The Wall of Shame, for the stats page.
+function shame(F, B) {
+  var A = [], done = B.filter(function (b) { return b.st !== 'open'; }), nm = {}; F.forEach(function (p) { nm[p.id] = p.name; });
+  if (done.length < 5) return '';
+  var L = F.map(function (p) {
+    var m = done.filter(function (b) { return b.p === p.id; }), lw = 0, ll = 0, lost = 0, miss = 0;
+    m.forEach(function (b) { if (b.st === 'L') lost += b.w; b.legs.forEach(function (l) { if (l.r === 'W') lw++; if (l.r === 'L') ll++; }); if (b.st === 'L' && b.legs.length > 1 && b.legs.filter(function (l) { return l.r === 'L'; }).length === 1) miss++; });
+    return { p: p.id, lw: lw, ll: ll, lost: lost, miss: miss, late: m.filter(function (b) { return b.legs.length && b.legs.some(function (l) { return l.tm && b.ts > l.tm && !b.by; }); }).length };
+  }).filter(function (x) { return x.lw + x.ll > 4; });
+  var by = function (f) { return L.slice().sort(function (a, b) { return f(b) - f(a); })[0]; }, x;
+  if ((x = by(function (a) { return a.ll / (a.ll + a.lw); })) && x.ll > x.lw) A.push(['The human fade', nm[x.p], x.ll + '-' + x.lw, 'What you\'d be if you bet against every leg he picked.']);
+  if ((x = by(function (a) { return a.lost; })) && x.lost) A.push(['Top donor', nm[x.p], '-' + x.lost, 'Points handed over on losing bets. The pot thanks him.']);
+  if ((x = by(function (a) { return a.miss; })) && x.miss > 1) A.push(['So close, so often', nm[x.p], x.miss + ' times', 'Parlays he lost by exactly one leg.']);
+  var ug = null; done.forEach(function (b) { b.legs.forEach(function (l) { if (l.r === 'L' && l.m != null && (!ug || l.m < ug.l.m)) ug = { b: b, l: l }; }); });
+  if (ug) A.push(['Worst pick on file', nm[ug.b.p], 'by ' + Math.abs(ug.l.m), legFull(ug.l) + ', ' + md(ug.b.day) + '. It was never close.']);
+  if ((x = by(function (a) { return a.late; })) && x.late) A.push(['Bets after tip-off', nm[x.p], x.late + (x.late === 1 ? ' time' : ' times'), 'Going by the timestamps. Can\'t happen anymore, but we saw it.']);
+  return '<div class="sec"><h2 style="margin-bottom:8px">Wall of shame</h2>' + A.map(function (a) { return '<div class="li row top"><span><b>' + a[0] + '</b><br>' + esc(a[1]) + '<br><span class="sm mute">' + esc(a[3]) + '</span></span><b class="d bulb r" style="font-size:25px;white-space:nowrap">' + a[2] + '</b></div>'; }).join('') + '</div>';
+}
+'use strict';
+var E = makeEngine(), S = null, H = null, app = document.getElementById('app'), pops = document.getElementById('pops');
+var U = { tab: 'board', day: null, sort: 'time', q: '', open: false, card: null, view: null, busy: false, printed: null, adm: 'fix', aq: '' };
+var mem = {}, LS = {
+  get: function (k) { try { var v = localStorage.getItem('vao_' + k); return v == null ? (mem[k] === undefined ? null : mem[k]) : JSON.parse(v); } catch (e) { return mem[k] === undefined ? null : mem[k]; } },
+  set: function (k, v) { mem[k] = v; try { if (v == null) localStorage.removeItem('vao_' + k); else localStorage.setItem('vao_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+var token = LS.get('token'), slates = {}, vers = {}, G = {}, timer = null, lastEvents = null, boot = null, loadErr = false;
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+// Keeps B-Hamm and -4.5 from splitting across two lines.
+function nb(s) { return String(s).replace(/-/g, '\u2060-\u2060'); }
+function sg(n) { return (n > 0 ? '+' : '') + n; }
+function call(fn) {
+  var a = [].slice.call(arguments, 1);
+  return new Promise(function (ok, no) {
+    if (typeof API === 'string') {
+      // Leaving the browser's Google sign-in out of the request is what keeps two-account phones working.
+      var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); no(new Error('slow')); }, 45000);
+      fetch(API, { method: 'POST', body: JSON.stringify({ f: fn, a: a }), credentials: 'omit', redirect: 'follow', signal: c ? c.signal : undefined }).then(function (x) { return x.json(); }).then(function (x) { clearTimeout(t); if (x.x) no(new Error('server')); else ok(x.r); }).catch(function (e) { clearTimeout(t); no(e); });
+      return;
+    }
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { no(e); });
+    r[fn].apply(r, a);
+  });
+}
+var DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dow(d) { return DN[new Date(d + 'T12:00:00Z').getUTCDay()]; }
+function md(d) { var p = d.split('-'); return MN[p[1] - 1] + ' ' + (+p[2]); }
+function clock(t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+function P(id) { return (S && S.players.filter(function (p) { return p.id === id; })[0]) || (H && H.players.filter(function (p) { return p.id === id; })[0]) || { id: id, name: id }; }
+function kind(n) { return n === 1 ? 'Straight bet' : n + ' Gamer'; }
+function legPick(l) { return l.k === 't' ? (l.side === 'a' ? 'Over ' : 'Under ') + l.ln : l.t + ' ' + (l.ln === 0 ? 'PK' : sg(l.ln)); }
+function legVs(l) { return l.k === 't' ? l.ab + ' at ' + l.o : l.at + ' ' + l.o; }
+function legFull(l) { return l.k === 't' ? l.ab + '/' + l.o + ' ' + legPick(l).toLowerCase() : legPick(l); }
+function and(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+var FL = '<svg class="flame" width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1c1 5 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 3-9 1 2 2 3 3 3 1-3 1-6 2-10z" fill="#1b0b00"/><path d="M11 15c1 2 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z" fill="#ffc83d"/></svg>';
+var CONE = '<svg width="54" height="24" viewBox="0 0 54 24" role="img" aria-label="Ice cold">' + [3, 21, 39].map(function (x) { return '<g stroke="#14245a" stroke-width="1.6" stroke-linejoin="round"><path d="M' + x + ' 10l5.5 13 5.5-13z" fill="#d99a4e"/><circle cx="' + (x + 5.5) + '" cy="7" r="5.6" fill="#fff"/></g>'; }).join('') + '</svg>';
+
+// ---------- data ----------
+function cur() { return S.season.cur || S.season.key; }
+function betsOf(s) { if (s === '2026') return H ? H.bets : []; var o = S.bets.filter(function (b) { return b.s === s; }); o.x = (S.extras || []).filter(function (x) { return x.s === s; }); return o; }
+function folks(s) { return s === '2026' ? (H ? H.players : []) : S.players; }
+function indexGames() { G = {}; Object.keys(slates).forEach(function (d) { slates[d].forEach(function (g) { G[g.id] = g; }); }); (S.extra || []).forEach(function (g) { G[g.id] = g; }); }
+function take(r) {
+  if (r.out) { signOut(true); return false; }
+  Object.keys(r.slates).forEach(function (d) { slates[d] = r.slates[d]; });
+  Object.keys(slates).forEach(function (d) { if (!r.ver[d]) delete slates[d]; });
+  vers = r.ver; r.slates = {}; S = r; S.got = Date.now();
+  indexGames();
+  LS.set('last', { S: S, slates: slates, who: S.me.id });
+  loadErr = false;
+  return true;
+}
+function refresh(quiet) {
+  clearTimeout(timer);
+  if (!token) return Promise.resolve();
+  var had = !!S && !S.stale;
+  return call('apiState', token, S && !S.stale ? vers : {}).then(function (r) {
+    if (!take(r)) return;
+    events(had); 
+    if (!H) loadHistory();
+    render(true);
+  }, function () { loadErr = true; if (!quiet || !S) render(true); }).then(plan);
+}
+function plan() {
+  clearTimeout(timer);
+  if (!token || document.hidden) return;
+  var live = S && S.bets.some(function (b) { return b.legs.some(function (l) { var g = G[l.g]; return !l.r && g && (g.st === 'in' || (g.st === 'pre' && g.t < Date.now() + 6e4)); }); });
+  timer = setTimeout(refresh, loadErr ? 15000 : live ? 25000 : U.tab === 'bet' ? 60000 : 120000, true);
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else refresh(true); });
+function loadHistory() {
+  var h = LS.get('hist');
+  if (h && h.v === 1) { H = h.H; return; }
+  call('apiHistory', token).then(function (r) { if (r.bets) { H = r; LS.set('hist', { v: 1, H: r }); render(true); } }, function () { });
+}
+
+// ---------- moments: a leg hits, a parlay cashes, somebody catches fire, the lead changes ----------
+function snap() {
+  var o = { legs: {}, bets: {}, lead: '' }, st = E.standings(S.players, betsOf(cur()));
+  S.bets.forEach(function (b) { o.bets[b.id] = b.st; b.legs.forEach(function (l, i) { o.legs[b.id + i] = l.r || ''; }); });
+  if (st.length && st[0].n && st[0].pts !== (st[1] || {}).pts) o.lead = st[0].id;
+  return o;
+}
+function events(had) {
+  var now = snap(), was = lastEvents, out = [];
+  lastEvents = now;
+  if (!had || !was) return;
+  S.bets.forEach(function (b) {
+    if (!(b.id in was.bets)) return;
+    var n = P(b.p).name, bt = b.legs.length;
+    if (was.bets[b.id] === 'open' && b.st === 'W') {
+      var k = E.streakInto(betsOf(b.s), b.p, E.addDays(b.day, 1));
+      out.push({ p: bt * 10 + b.pts, big: bt > 1 ? 'Parlay cashes' : n + ' wins', rain: bt > 1 ? 'cash' : '', txt: n + ' takes ' + sg(b.pts) + '. ' + pickLine(bt > 1 ? FUN.cash : FUN.win1, b.id) });
+      if (k.n === 3) out.push({ p: 60, fire: 1, big: n + ' is On Fire', txt: 'Three straight. He can bet up to ' + E.maxWager(betsOf(b.s), b.p, E.addDays(b.day, 1)) + ' next time out.' });
+    } else if (was.bets[b.id] === 'open' && b.st === 'L') {
+      out.push({ p: b.hot ? 50 : 5, big: b.hot ? 'The fire is out' : n + ' is done', txt: b.hot ? n + ' put ' + b.w + ' on it and lost. ' + pickLine(FUN.fireout, b.id) : 'Down ' + b.w + '. ' + pickLine(FUN.lose, b.id) });
+    } else if (b.st === 'open') b.legs.forEach(function (l, i) {
+      if (l.r === 'W' && !was.legs[b.id + i]) { var left = b.legs.filter(function (x) { return !x.r; }).length; out.push({ p: 20 - left, big: legPick(l) + ' hits', txt: n + ' needs ' + (left === 1 ? 'one more leg' : left + ' more legs') + ' for ' + sg(E.toWin(b.w, bt)) + '.' }); }
+    });
+  });
+  if (now.lead && was.lead && now.lead !== was.lead) out.push({ p: 70, big: P(now.lead).name + ' takes the lead', txt: 'Sorry, ' + P(was.lead).name + '.' });
+  out.sort(function (a, b) { return b.p - a.p; });
+  out.slice(0, 3).forEach(function (e, i) { setTimeout(function () { toast(e.big, e.txt, e.fire); if (e.rain || e.fire) rain(e.fire ? 'fire' : e.rain); }, i * 4500); });
+}
+function toast(big, txt, fire, ms) {
+  [].forEach.call(document.querySelectorAll('.toast'), function (x) { x.remove(); });
+  var d = document.createElement('div');
+  d.className = 'toast' + (fire ? ' f' : ''); d.setAttribute('role', 'status');
+  d.innerHTML = '<div class="d">' + esc(big) + '</div>' + (txt ? '<div>' + esc(txt) + '</div>' : '');
+  document.body.appendChild(d);
+  d.onclick = function () { d.remove(); };
+  setTimeout(function () { d.remove(); }, ms || 4200);
+}
+
+// ---------- slip ----------
+function slip() {
+  var k = 'slip_' + U.day, s = mem[k] || LS.get(k) || { legs: [], w: 2, sm: '', n: '' };
+  mem[k] = s; return s;
+}
+function saveSlip(s) { LS.set('slip_' + U.day, s); }
+function lineNow(l) { var g = G[l.g]; return g ? E.lineOf(g, l.k, l.side) : null; }
+function canBet(g, k) { return g && g.st === 'pre' && g.t > Date.now() && !(k === 's' ? g.xs || g.sp == null : g.xt || g.ou == null); }
+function slipLeg(l) {
+  var g = G[l.g]; if (!g) return { g: l.g, k: l.k, side: l.side, ln: l.ln, t: '?', ab: '?', o: '?', at: 'vs' };
+  var us = l.side === 'a' ? g.a : g.h, them = l.side === 'a' ? g.h : g.a;
+  return { g: l.g, k: l.k, side: l.side, ln: l.ln, t: us.n, ab: l.k === 't' ? g.a.ab : us.ab, o: l.k === 't' ? g.h.ab : them.ab, at: l.side === 'a' ? 'at' : 'vs', tm: g.t };
+}
+function myBet(day) { return S.bets.filter(function (b) { return b.p === S.me.id && b.day === day; })[0]; }
+function myMax(day) { var s = S.season; return E.maxWager(betsOf(day < s.start ? 'practice' : s.key), S.me.id, day); }
+
+function openD() { return Object.keys(slates).sort(); }
+function dayWord(d) { return d === S.today ? 'Today' : d === E.addDays(S.today, 1) ? 'Tomorrow' : dow(d) + ', ' + md(d); }
+function renderBet(keep) {
+  if (!U.day || !(U.day in slates)) U.day = openD().filter(function (d) { return slates[d].some(function (g) { return canBet(g, 's') || canBet(g, 't'); }); })[0] || openD()[0];
+  if (!U.day) return '<div class="head"><h1 style="font-size:38px;line-height:38px">No betting today</h1><p style="margin-top:8px">' + (S.today < S.season.start ? 'The pool tips off ' + dow(S.season.start) + ', ' + md(S.season.start) + '.' : 'The season is over.') + '</p></div>';
+  var tom = E.addDays(S.today, 1), b = myBet(U.day), s = slip(), list = slates[U.day], q = U.q.trim().toLowerCase(), now = Date.now();
+  var h = '<div class="head"><div class="row end"><h1 style="font-size:38px;line-height:36px">' + dow(U.day) + '\'s card</h1>' + potBit() + '</div>';
+  if (openD().length > 1) h += '<div class="seg" style="margin-top:12px">' + openD().map(function (d) { return [d, dayWord(d)]; }).map(function (d) { return '<button data-a="day" data-v="' + d[0] + '" aria-pressed="' + (U.day === d[0]) + '">' + d[1] + (myBet(d[0]) ? ', bet in' : '') + '</button>'; }).join('') + '</div>';
+  if (b) return h + '</div>' + ticketPage(b);
+  h += '<label class="find" style="margin-top:8px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#14245a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M12 12l4 4"/></svg><input id="q" aria-label="Find a team" placeholder="Find a team" autocomplete="off" autocorrect="off" value="' + esc(U.q) + '"></label>'
+    + '<div class="seg" style="margin-top:8px">' + [['time', 'Tip time'], ['ranked', 'Ranked'], ['close', 'Closest']].map(function (x) { return '<button data-a="sort" data-v="' + x[0] + '" aria-pressed="' + (U.sort === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+  return practice() + notes() + h + '<div id="games" style="padding:0 16px ' + (s.legs.length && U.open ? 420 : 110) + 'px">' + gamesHtml() + '</div><div class="slip" id="slip">' + slipHtml() + '</div>';
+}
+function gamesHtml() {
+  var q = U.q.trim().toLowerCase(), now = Date.now(), s = slip();
+  var all = (slates[U.day] || []).filter(function (g) { return g.st === 'pre' && g.t > now; });
+  var list = all.filter(function (g) { return !q || [g.a.n, g.a.f, g.a.ab, g.h.n, g.h.f, g.h.ab].join(' ').toLowerCase().indexOf(q) >= 0; });
+  var has = function (g) { return canBet(g, 's') || canBet(g, 't'); }, rk = function (g) { return Math.min(g.a.r || 99, g.h.r || 99); };
+  if (U.sort === 'ranked') list = list.slice().sort(function (a, b) { return rk(a) - rk(b) || a.t - b.t; });
+  if (U.sort === 'close') list = list.slice().sort(function (a, b) { return Math.abs(a.sp == null ? 99 : a.sp) - Math.abs(b.sp == null ? 99 : b.sp) || a.t - b.t; });
+  var up = list.filter(has), none = list.filter(function (g) { return !has(g); });
+  if (!all.length) return '<p style="padding:24px 0">' + ((slates[U.day] || []).length ? 'Every game has tipped. ' + (U.day === S.today ? 'Try tomorrow.' : '') : 'No games loaded yet. Check back in a few minutes.') + '</p>';
+  var on = function (g, k, side) { return s.legs.some(function (l) { return l.g === g.id && l.k === k && l.side === side; }); };
+  var cell = function (g, k, side) {
+    var t = side === 'a' ? g.a : g.h, ln = E.lineOf(g, k, side), ok = canBet(g, k), op = k === 't' ? g.oo : g.os == null ? null : side === 'h' ? g.os : -g.os;
+    if (!ok) return '<button class="cell off" disabled aria-label="No line yet">' + (ln == null ? '-' : 'Off') + '</button>';
+    var lab = k === 't' ? (side === 'a' ? 'Over ' : 'Under ') + ln + ', ' + g.a.n + ' at ' + g.h.n : t.n + ' ' + (ln === 0 ? 'pick em' : sg(ln));
+    if (op != null && op !== ln) lab += ', opened at ' + (k === 't' ? op : sg(op));
+    return '<button class="cell" data-a="leg" data-g="' + g.id + '" data-k="' + k + '" data-s="' + side + '" aria-pressed="' + on(g, k, side) + '" aria-label="' + esc(lab) + '">' + (k === 't' ? (side === 'a' ? 'O ' : 'U ') + ln : ln === 0 ? 'PK' : sg(ln)) + '</button>';
+  };
+  var open = function (g) {
+    var x = [];
+    if (canBet(g, 's') && g.os != null && g.os !== g.sp) x.push((g.os <= 0 ? g.h.ab + ' ' + (g.os === 0 ? 'PK' : g.os) : g.a.ab + ' ' + -g.os));
+    if (canBet(g, 't') && g.oo != null && g.oo !== g.ou) x.push('total ' + g.oo);
+    return x.length ? '. Opened ' + x.join(', ') : '';
+  };
+  var one = function (g) {
+    return '<div class="game"><div class="xs mute" style="margin-bottom:6px">' + clock(g.t) + esc(open(g)) + '</div>' + ['a', 'h'].map(function (sd) {
+      var t = g[sd];
+      return '<div class="gcols"' + (sd === 'h' ? ' style="margin-top:6px"' : '') + '><div class="team">' + esc(t.n) + (t.r ? '<span class="rk">No. ' + t.r + '</span>' : '') + '</div>' + cell(g, 's', sd) + cell(g, 't', sd) + '</div>';
+    }).join('') + '</div>';
+  };
+  var h = '<div class="gcols xs b mute" style="padding:12px 0 4px"><span>' + up.length + (up.length === 1 ? ' game' : ' games') + '</span><span class="c">Spread</span><span class="c">Total</span></div>' + up.map(one).join('');
+  if (!list.length) h = '<p style="padding:20px 0">Nobody by that name plays ' + (U.day === S.today ? 'the rest of today' : dow(U.day)) + '. Try the school or its nickname.</p>';
+  else if (none.length) h += '<div class="game"><b>' + (up.length ? 'No line yet' : 'No lines are up yet') + '</b><p class="sm mute" style="margin-top:4px">' + (up.length ? '' : 'They usually post the night before or that morning. ') + none.slice(0, 40).map(function (g) { return esc(g.a.n + ' at ' + g.h.n); }).join(', ') + (none.length > 40 ? ' and ' + (none.length - 40) + ' more' : '') + '</p></div>';
+  return h;
+}
+function slipHtml() {
+  var s = slip(), n = s.legs.length, mx = myMax(U.day), X = '<svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>';
+  if (s.w > mx) s.w = mx;
+  if (!n) return '<div class="paper"><div class="d" style="font-size:25px;line-height:28px;font-weight:800">Tap a line to start your slip</div><div class="sm">' + (mx > 2 ? 'You\'re On Fire. Bet up to ' + mx + '.' : 'One bet a day. Up to 4 legs.') + '</div></div>';
+  var win = E.toWin(s.w, n);
+  if (!U.open) return '<div class="paper"><div class="row"><div><div class="d" style="font-size:27px;line-height:29px">' + kind(n) + '</div><div class="sm b">' + s.w + ' to win ' + win + '</div></div><button class="btn" style="width:132px" data-a="open">Open slip</button></div></div>';
+  var moved = [], dead = [];
+  s.legs.forEach(function (l) { var g = G[l.g]; if (!canBet(g, l.k)) dead.push(l); else if (lineNow(l) !== l.ln) moved.push(l); });
+  var h = '<div class="paper"><div class="row base"><span class="d" style="font-size:27px;line-height:30px">' + kind(n) + '</span><span class="row sm b">pays ' + E.PAY[n] + ' to 1<button class="btn2 o" style="min-height:40px" data-a="fold">' + (n < 4 ? 'Add a leg' : 'Back') + '</button></span></div><div style="margin:4px 0 8px">'
+    + s.legs.map(function (l, i) { var x = slipLeg(l); return '<div class="row dash"><span><b>' + esc(legPick(x)) + '</b> <span class="sm">' + esc(legVs(x)) + '</span></span><button class="x" data-a="drop" data-v="' + i + '" aria-label="Remove ' + esc(legPick(x)) + '">' + X + '</button></div>'; }).join('') + '</div>';
+  if (U.msg) h += '<div class="alert" role="alert" style="margin-bottom:8px">' + esc(U.msg) + '</div>';
+  if (dead.length) return h + '<div class="alert" role="alert">' + esc(and(dead.map(function (l) { return legPick(slipLeg(l)); }))) + (dead.length > 1 ? ' are' : ' is') + ' off the board. <button class="btn2 y" style="width:100%;margin-top:10px" data-a="dropdead">Take ' + (dead.length > 1 ? 'them' : 'it') + ' off my slip</button></div></div>';
+  if (moved.length) return h + '<div class="alert" role="alert">' + moved.map(function (l) { var a = slipLeg(l), b = {}; for (var k in a) b[k] = a[k]; b.ln = lineNow(l); return '<div><b>' + esc(l.k === 't' ? a.ab + ' at ' + a.o + ' total' : a.t) + ' moved.</b> It was ' + (l.k === 't' ? a.ln : sg(a.ln)) + ', now it\'s <b class="bulb">' + (l.k === 't' ? b.ln : b.ln === 0 ? 'PK' : sg(b.ln)) + '</b>.</div>'; }).join('')
+    + '<div class="names" style="margin-top:10px"><button class="btn2 o" style="font:700 16px/20px \'Hanken Grotesk\',sans-serif;background:none" data-a="dropmoved">Change my slip</button><button class="btn2 y" style="font:700 16px/20px \'Hanken Grotesk\',sans-serif;background:var(--bulb)" data-a="accept">Take the new ' + (moved.length > 1 ? 'numbers' : 'number') + '</button></div></div></div>';
+  var ws = ''; for (var i = 1; i <= mx; i++) ws += '<button data-a="w" data-v="' + i + '" aria-pressed="' + (s.w === i) + '" aria-label="Risk ' + i + '">' + i + '</button>';
+  h += mx > 2 ? '<div class="sm b" style="margin-bottom:4px">You\'re On Fire. Up to ' + mx + '.</div><div class="w">' + ws + '</div><input id="sm" class="in" style="margin-top:8px" aria-label="Smack talk" placeholder="Talk some smack" maxlength="140" value="' + esc(s.sm) + '">'
+    : '<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px"><div class="w">' + ws + '</div><input id="sm" class="in" aria-label="Smack talk" placeholder="Talk some smack" maxlength="140" value="' + esc(s.sm) + '"></div>';
+  var sl = slipLine(s.legs, s.w, mx);
+  h += '<div class="row" style="margin-top:6px"><span class="sm">' + esc(sl) + '</span><button class="btn2 o" style="min-height:40px;flex:none" data-a="smack">Write it for me</button></div>';
+  return h + '<button class="btn" style="margin-top:8px" data-a="place"' + (U.busy ? ' disabled' : '') + '>' + (U.busy ? 'Printing your ticket' : 'Put in ' + s.w + ' to win ' + win) + '</button></div>';
+}
+function drawSlip() { var e = document.getElementById('slip'); if (e) { e.innerHTML = slipHtml(); var g = document.getElementById('games'); if (g) g.style.paddingBottom = (slip().legs.length && U.open ? 420 : 110) + 'px'; } }
+function place() {
+  var s = slip(), day = U.day;
+  if (U.busy) return;
+  if (!s.n) { s.n = Math.random().toString(36).slice(2) + Date.now().toString(36); saveSlip(s); }
+  U.busy = true; U.msg = ''; drawSlip();
+  call('apiBet', token, { day: day, w: s.w, sm: s.sm, n: s.n, legs: s.legs }).then(function (r) {
+    if (r.out) { U.busy = false; return signOut(true); }
+    if (r.ok) { LS.set('slip_' + day, null); delete mem['slip_' + day]; U.open = false; U.printed = r.id; }
+    else if (r.err) U.msg = r.err;
+    // Lines moved or games came off: the refresh below brings the new numbers, and the slip asks about them.
+    return refresh(true).then(function () {
+      U.busy = false;
+      if (r.moved) r.moved.forEach(function (m) { var g = G[m.g]; if (!g) return; if (m.k === 't') g.ou = m.now; else g.sp = m.side === 'h' ? m.now : m.now === 0 ? 0 : -m.now; delete g.xs; delete g.xt; });
+      if (r.bad) r.bad.forEach(function (m) { var g = G[m.g]; if (g) { if (m.k === 's') g.xs = 1; else g.xt = 1; } });
+      render(); if (r.ok) window.scrollTo(0, 0);
+    });
+  }, function () { U.busy = false; U.msg = 'Could not reach the pool. Tap again. If your bet already went in, it won\'t go in twice.'; drawSlip(); });
+}
+function ticketPage(b) {
+  var pr = U.printed === b.id; if (pr) setTimeout(function () { U.printed = null; }, 1200);
+  return '<div style="padding:18px 16px 10px;position:relative;z-index:2;background:var(--head);box-shadow:0 6px 0 var(--deep)"><h2 style="font-size:42px;line-height:40px">You\'re in, ' + esc(S.me.name) + '</h2><p style="margin-top:6px" class="mute">Final. No take backs. Everyone\'s bets for ' + (b.day === S.today ? 'today' : dow(b.day)) + ' are open to you now.</p></div>'
+    + '<div style="overflow:hidden;padding:0 24px"><div class="tk' + (pr ? ' print' : '') + '">' + ticketInner(b) + '</div></div><div style="padding:0 16px">' + heckles(b) + '</div>'
+    + '<div class="names" style="padding:20px 16px"><button class="btn o" style="background:none" data-a="share" data-v="' + b.id + '">Share ticket</button><button class="btn y" data-a="tab" data-v="board">See the board</button></div>';
+}
+function ticketInner(b) {
+  var d = new Date(b.ts);
+  return '<div class="row top"><div class="d" style="font-size:30px;line-height:28px">VAO1BC<br>' + kind(b.legs.length) + '</div><div class="r sm">' + (b.s === 'practice' ? '<b>Practice</b><br>' : '') + md(b.day) + '<br>' + d.toLocaleDateString([], { weekday: 'short' }) + ' ' + clock(b.ts) + '</div></div><div style="margin-top:14px">'
+    + b.legs.map(function (l) { return '<div class="dash row base" style="padding:9px 0"><span class="d" style="font-size:25px;line-height:28px;font-weight:800">' + esc(legPick(l)) + '</span><span class="sm r">' + esc(legVs(l)) + '<br>' + esc(legState(l, G[l.g]).t) + '</span></div>'; }).join('')
+    + '</div><div class="row top" style="border-top:3px solid var(--ink);padding-top:12px;position:relative">' + (b.st === 'open' ? '' : '<div class="stamp ' + b.st + '" aria-hidden="true">' + pickLine(FUN.stamp[b.st], b.id) + '</div>') + '<div><b class="sm">Risking</b><div class="d" style="font-size:58px;line-height:54px">' + b.w + '</div></div><div class="r"><b class="sm">' + (b.st === 'W' ? 'Won' : b.st === 'L' ? 'Lost' : 'To win') + '</b><div class="d" style="font-size:58px;line-height:54px">' + (b.st === 'L' ? b.w : b.st === 'W' ? b.pts : E.toWin(b.w, b.legs.length)) + '</div></div></div>'
+    + (b.sm ? '<p class="dash b" style="margin-top:10px;padding-top:12px;font-size:18px;line-height:24px;overflow-wrap:anywhere">"' + esc(b.sm) + '"</p>' : '');
+}
+
+// ---------- board ----------
+function legState(l, g) {
+  if (l.fix && l.r) return { s: l.r === 'W' ? 'yes' : l.r === 'L' ? 'no' : 'wait', t: l.r === 'P' ? 'No action' : l.r === 'W' ? 'Won' : 'Lost', done: 1 };
+  if (l.r === 'P') return { s: 'wait', t: l.m === 0 ? 'Push' : 'Called off', done: 1 };
+  if (l.r) return { s: l.r === 'W' ? 'yes' : 'no', t: (l.r === 'W' ? 'Won by ' : 'Lost by ') + Math.abs(l.m == null ? 0 : l.m), done: 1 };
+  if (!g || g.st === 'pre') return { s: 'wait', t: clock(g ? g.t : l.tm) };
+  if (g.st === 'void') return { s: 'wait', t: 'Called off', done: 1 };
+  var m = E.legMargin(l, g), tot = g.a.s + g.h.s, need = Math.floor(-m) + 1;
+  if (l.k === 't') return l.side === 'a' ? (m > 0 ? { s: 'yes', t: 'Over by ' + m } : { s: E.legChance(l, g) >= .5 ? 'yes' : 'no', t: 'needs ' + need + ' more' }) : (m > 0 ? { s: E.legChance(l, g) >= .5 ? 'yes' : 'no', t: tot + ' so far' } : { s: 'no', t: 'Busted' });
+  return m > 0 ? { s: 'yes', t: m + ' to spare' } : m === 0 ? { s: 'wait', t: 'dead even' } : { s: 'no', t: need === 1 ? 'needs a point' : 'needs ' + need };
+}
+function lamp(s, hot) {
+  var ink = hot ? '#1b0b00' : '#fff', on = hot ? '#1b0b00' : '#ffc83d';
+  return '<svg width="18" height="18" viewBox="0 0 18 18" role="img" aria-label="' + (s === 'yes' ? 'Covering' : s === 'no' ? 'Not covering' : 'Waiting') + '"><circle cx="9" cy="9" r="7.5" fill="' + (s === 'yes' ? on : 'none') + '" stroke="' + (s === 'yes' ? on : ink) + '" stroke-width="2"' + (s === 'wait' ? ' stroke-dasharray="3 3"' : '') + '/>'
+    + (s === 'wait' ? '' : '<path d="' + (s === 'yes' ? 'M5.5 9.3l2.4 2.4 4.6-5' : 'M6.3 6.3l5.4 5.4M11.7 6.3l-5.4 5.4') + '" fill="none" stroke="' + (s === 'yes' ? (hot ? '#ffc83d' : '#14245a') : ink) + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>') + '</svg>';
+}
+function potBit() { var n = S.players.length * S.season.entry; return '<div class="r xs mute"><b class="d bulb" style="font-size:22px;line-height:22px">$' + n + '</b><br>' + leftText() + '</div>'; }
+function leftText() { var a = S.today < S.season.start ? E.dayDiff(S.today, S.season.start) : 0; if (a) return a + (a === 1 ? ' day' : ' days') + ' to tip-off'; var d = E.dayDiff(S.today, S.season.end) + 1; return d > 0 ? 'Vegas in ' + d + (d === 1 ? ' day' : ' days') : 'Vegas is next'; }
+function practice() { return S.today < S.season.start ? '<div class="note"><b class="bulb">Practice run.</b> Real games, real lines, no real points. Everyone starts at zero on ' + dow(S.season.start) + ', ' + md(S.season.start) + '.</div>' : ''; }
+function rafters() { var y = S ? S.banners : boot ? boot.banners : []; return '<div class="raf" role="list" aria-label="Past champions">' + y.map(function (b, i) { return '<div role="listitem" style="flex:none"><button class="ban' + (i ? '' : ' new') + '" data-a="lore" data-v="' + esc(b.y) + '" aria-label="' + esc(b.y + ' champion, ' + b.n) + '"><b>\'' + String(b.y).slice(-2) + '</b><span style="font-size:' + (b.n.length > 8 ? 17 : 19) + 'px">' + esc(b.n.replace(' and ', ' & ')) + '</span></button></div>'; }).join('') + '</div>'; }
+function champion() {
+  if (S.today <= S.season.end || S.bets.some(function (b) { return b.st === 'open' && b.s === S.season.key; })) return '';
+  var st = E.standings(S.players, betsOf(S.season.key)).filter(function (r) { return r.rank === 1 && r.n; });
+  if (!st.length) return '';
+  var two = st.length > 1;
+  return '<div style="background:var(--bulb);color:var(--ink);padding:22px 16px 24px" class="paper"><p class="b" style="font-size:18px">' + S.season.key + (two ? ' co-champions' : ' champion') + '</p><h1 class="huge" style="font-size:' + (two ? 60 : 96) + 'px">' + esc(and(st.map(function (r) { return r.name; }))) + '</h1><p style="margin-top:12px;font-size:18px;line-height:24px" class="b">' + st[0].pts + ' points. $' + S.players.length * S.season.entry + ' on one game in Vegas. ' + (two ? 'Split it like 2024.' : 'Pick it well.') + '</p></div>';
+}
+function board() {
+  var c = cur(), bets = betsOf(c), st = E.standings(S.players, bets), today = S.bets.filter(function (b) { return b.day === S.today; }), seen = !!myBet(S.today) || S.closed[S.today] || S.today > S.season.end;
+  var h = rafters() + champion();
+  h += '<div class="head"><div class="row end"><div><button class="d bulb" style="display:block;font-size:64px;line-height:54px;background:none" data-a="pot">$' + S.players.length * S.season.entry + '</button><div class="sm" style="margin-top:4px">on one game in Vegas</div></div>' + (S.today > S.season.end ? '<div class="r d" style="font-size:32px;line-height:32px">Vegas<br>is next</div>' : '<div class="r"><div class="d" style="font-size:40px;line-height:36px">' + (S.today < S.season.start ? E.dayDiff(S.today, S.season.start) : Math.max(0, E.dayDiff(S.today, S.season.end) + 1)) + ' days</div><div class="sm" style="margin-top:4px">' + (S.today < S.season.start ? 'to tip-off' : 'of betting left') + '</div></div>') + '</div></div>' + practice() + notes() + stale();
+  h += liveGames(today);
+  h += '<div class="row base" style="margin:24px 16px 6px"><h2 style="font-size:36px;line-height:36px">The board</h2><button class="btn2" data-a="shareday">Share</button></div>';
+  if (!seen) h += '<div class="paper" style="padding:14px 16px"><b style="font-size:18px">Get your bet in to see everybody else\'s.</b><div class="sm">Points below are through ' + dow(E.addDays(S.today, -1)) + '.</div><button class="btn" style="margin-top:10px" data-a="tab" data-v="bet">Make my bet</button></div>';
+  var inn = S.inn[S.today] || [], wait = [], orc = S.today >= S.season.start && S.today <= S.season.end ? odds(bets) : null;
+  st.forEach(function (r) {
+    var b = today.filter(function (x) { return x.p === r.id; })[0], k = E.streakInto(bets, r.id, S.today), hot = b ? b.hot && b.st !== 'L' : k.hot;
+    r.say = c === 'practice' && r.n < 3 ? '' : roast(r, st, bets, hot, !!b, inn.indexOf(r.id) >= 0, orc ? orc[r.id] : null);
+    if (!b && !hot) { wait.push(r); return; }
+    h += playerRow(r, b, hot, k, inn.indexOf(r.id) >= 0);
+  });
+  if (wait.length) {
+    var out = function (r) {
+      var rn = E.runs(bets, r.id), cold = rn.coldNow >= 5;
+      return '<button class="pl ' + (cold ? 'cold' : '') + '" style="padding:4px 16px;min-height:48px" data-a="card" data-v="' + r.id + '"><span class="plg" style="grid-template-columns:24px minmax(0,1fr) 58px"><b>' + r.rank + '</b><span><span class="row" style="justify-content:flex-start"><span class="nm">' + esc(r.name) + '</span>' + (cold ? CONE : '') + '</span>' + (r.say ? '<span class="sm say">' + esc(r.say) + '</span>' : '') + '</span><span class="num r">' + r.pts + '</span></span></button>';
+    };
+    var a = wait.filter(function (r) { return inn.indexOf(r.id) >= 0; }), z = wait.filter(function (r) { return inn.indexOf(r.id) < 0; });
+    if (a.length) h += '<div class="b" style="border-top:2px solid var(--line);padding:12px 16px 4px">Bet is in, sealed</div>' + a.map(out).join('');
+    if (z.length) h += '<div class="b" style="border-top:2px solid var(--line);padding:12px 16px 4px">' + (S.today > S.season.end ? 'Final' : S.closed[S.today] ? 'No bet today' : 'Still no bet today') + '</div>' + z.map(out).join('');
+  }
+  h += tomorrow(bets) + recap(bets) + wall(bets);
+  if (S.today <= S.season.end) h += race(bets);
+  return h;
+}
+function notes() {
+  return (S.paused ? '<div class="note" role="status"><b class="bulb">Betting is stopped.</b> ' + esc(S.paused) + '</div>' : '') + (S.note ? '<div class="paper" style="padding:12px 16px"><b>From the commish:</b> ' + esc(S.note) + '</div>' : '');
+}
+function stale() {
+  var old = S.stale ? Date.now() - S.stale : Date.now() - S.got;
+  if (loadErr) return '<div class="note">No connection. Showing the board from ' + clock(S.stale || S.got) + '. Trying again.</div>';
+  if (S.beat && S.now - S.beat > 6e5 && S.today <= S.season.end) return '<div class="note">The timer is stuck, so scores only move while somebody\'s looking. Jay\'s been told.</div>';
+  var live = Object.keys(G).some(function (k) { return G[k].st === 'in'; });
+  if (live && S.fed && S.now - S.fed > 6e5) return '<div class="note">ESPN has gone quiet. Scores are from ' + clock(S.fed) + '.</div>';
+  return '';
+}
+function playerRow(r, b, hot, k, isIn) {
+  var live = b && b.st === 'open', ch = b ? E.betChance(b, G) : 0, pend = b ? b.legs.filter(function (l) { return !l.r; }) : [], last = live && b.legs.length > 1 && pend.length === 1 && b.legs.every(function (l) { return !l.r || l.r !== 'L'; });
+  var now = b && live ? (function () { var ok = b.legs.every(function (l) { return legState(l, G[l.g]).s === 'yes'; }), any = b.legs.some(function (l) { var g = G[l.g]; return g && g.st !== 'pre' || l.r; }); return !any ? r.pts : E.round2(r.pts + (ok ? E.toWin(b.w, b.legs.length) : -b.w)); })() : r.pts;
+  var h = '<div class="pl ' + (hot ? 'fire' : '') + (last ? ' last' : '') + '"><button class="plg" style="width:100%;text-align:left;background:none" data-a="card" data-v="' + r.id + '"><b>' + r.rank + '</b><span class="row" style="justify-content:flex-start;gap:6px"><span class="nm">' + esc(r.name) + '</span>' + (hot ? FL : '') + '</span><span class="r xs">Points<b class="num">' + r.pts + '</b></span><span class="r xs">' + (live ? 'Now' : 'Today') + '<b class="num bulb">' + (live ? now : b && b.st !== 'open' ? sg(b.pts) : '') + '</b></span></button>';
+  if (r.say) h += '<div class="sm say" style="margin:0 0 6px 24px">' + esc(r.say) + '</div>';
+  if (hot) h += '<div class="b" style="margin:2px 0 6px 24px">On Fire. ' + (b ? (k.n ? k.n + ' straight wins, ' : '') + (b.w === b.mx ? 'so he put all ' + b.w + ' on it.' : 'and he only bet ' + b.w + '.') : k.n + ' straight wins. He can bet up to ' + E.maxWager(betsOf(cur()), r.id, S.today) + '.') + '</div>';
+  if (last) h += '<div class="b bulb" style="margin:2px 0 4px 24px">Last leg alive. ' + esc(legPick(pend[0])) + ' is worth ' + sg(E.toWin(b.w, b.legs.length)) + '.</div>';
+  if (!b) return h + '<div style="margin-left:24px" class="sm">' + (isIn ? 'Bet is in, sealed.' : 'No bet in yet.') + '</div></div>';
+  h += '<div style="margin-left:24px">' + b.legs.map(function (l) { var s = legState(l, G[l.g]); return '<div class="leg">' + lamp(s.s, hot) + '<span style="font-weight:600">' + esc(legFull(l)) + '</span><span class="sm r" style="font-weight:' + (s.s === 'yes' ? 700 : 500) + '">' + esc(s.t) + '</span></div>'; }).join('');
+  if (live) h += '<div class="row base sm" style="margin-top:4px"><span>' + b.w + ' to win ' + E.toWin(b.w, b.legs.length) + '</span><span><b style="font-size:18px">' + Math.round(ch * 100) + '%</b> ' + E.american(ch) + '</span></div><div class="meter" aria-hidden="true"><i style="width:' + Math.round(ch * 100) + '%"></i></div>';
+  else h += '<div class="b" style="margin-top:4px">' + (b.st === 'W' ? 'Cashed ' + sg(b.pts) : b.st === 'L' ? 'Lost ' + b.w : 'Push. Streak resets.') + '</div>';
+  if (b.by || b.ed) h += '<div class="xs" style="margin-top:4px">' + (b.by ? 'Put in' : 'Changed') + ' by the commissioner</div>';
+  if (b.sm) h += '<div style="margin-top:6px;overflow-wrap:anywhere">"' + esc(b.sm) + '"</div>';
+  return h + heckles(b) + '</div></div>';
+}
+function liveGames(today) {
+  var ride = {}; S.bets.forEach(function (b) { if (b.day <= S.today && b.st === 'open') b.legs.forEach(function (l) { var g = G[l.g]; if (g && !l.r && g.st === 'in') (ride[l.g] = ride[l.g] || []).push({ b: b, l: l }); }); });
+  var ids = Object.keys(ride).sort(function (a, b) { return ride[b].length - ride[a].length || G[a].t - G[b].t; });
+  if (!ids.length) return '';
+  var g = G[ids[0]], R = ride[ids[0]], ppl = {}, by = {};
+  R.forEach(function (x) { ppl[x.b.p] = 1; var k = x.l.k + x.l.side; (by[k] = by[k] || []).push(P(x.b.p).name); });
+  var n = Object.keys(ppl).length, tot = Object.keys(today.reduce(function (o, b) { if (b.st === 'open') o[b.p] = 1; return o; }, {})).length;
+  var say = [];
+  var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
+  ['sa', 'sh', 'ta', 'th'].forEach(function (k) { if (!by[k]) return; var w = uniq(by[k]), v = w.length > 1 ? ' want ' : ' wants '; say.push(and(w) + v + (k === 'sa' ? g.a.n : k === 'sh' ? g.h.n : k === 'ta' ? 'points' : 'bricks') + '.'); });
+  var h = '<div class="big"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center"><div class="c"><div class="team">' + esc(g.a.n) + '</div><div class="led">' + g.a.s + '</div></div><div class="d c" style="font-size:20px;line-height:24px;padding:0 6px;max-width:86px;font-weight:800">' + esc(g.d) + '</div><div class="c"><div class="team">' + esc(g.h.n) + '</div><div class="led">' + g.h.s + '</div></div></div><div style="margin-top:8px;padding-top:10px;border-top:2px solid var(--line)"><b>' + (tot > 1 && n === tot ? 'Everybody is riding on this.' : n + (tot > n ? ' of ' + tot : '') + (n === 1 && tot <= 1 ? ' bet is' : ' live bets are') + ' riding on this.') + '</b> ' + esc(nb(say.join(' '))) + '</div></div>';
+  if (ids.length > 1) h += '<div style="margin:8px 16px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + ids.slice(1, 9).map(function (i) { var x = G[i]; return '<div class="mini"><div class="row"><span>' + esc(x.a.ab) + '<br>' + esc(x.h.ab) + '</span><span class="bulb r">' + x.a.s + '<br>' + x.h.s + '</span></div><div class="xs mute" style="font-family:\'Hanken Grotesk\',sans-serif;font-weight:500">' + esc(x.d) + '. ' + esc(and(ride[i].map(function (y) { return P(y.b.p).name; }).filter(function (v, j, a) { return a.indexOf(v) === j; }))) + '</div></div>'; }).join('') + '</div>';
+  return h;
+}
+function tomorrow(bets) {
+  return openD().filter(function (t) { return t > S.today; }).map(function (t) { var L = S.bets.filter(function (b) { return b.day === t; }), inn = S.inn[t] || [];
+  if (!inn.length) return '';
+  return '<div style="border-top:2px solid var(--line);padding:16px"><h2>Already in for ' + dow(t) + '</h2>' + (L.length ? '' : '<p class="sm" style="margin-top:4px">' + esc(nb(and(inn.map(function (p) { return P(p).name; })))) + '. Get yours in to see.</p>') + L.map(function (b) { return '<div class="li"><b style="font-size:18px">' + esc(P(b.p).name) + '</b>, ' + b.w + ' to win ' + E.toWin(b.w, b.legs.length) + (b.hot ? ', On Fire' : '') + '<br>' + esc(b.legs.map(legFull).join(', ')) + (b.sm ? '<br>"' + esc(b.sm) + '"' : '') + heckles(b) + '</div>'; }).join('') + '</div>'; }).join('');
+}
+function recap(bets) {
+  var d = null; bets.forEach(function (b) { if (b.day < S.today && b.st !== 'open' && (!d || b.day > d)) d = b.day; });
+  if (!d) return '';
+  var L = bets.filter(function (b) { return b.day === d && b.st !== 'open'; }).sort(function (a, b) { return b.pts - a.pts; }), W = L.filter(function (b) { return b.st === 'W'; }), n = function (b) { return P(b.p).name; }, t = [];
+  if (!W.length) t.push('Nobody won. ' + L.length + ' bets, ' + L.length + ' losers.');
+  else { t.push(n(W[0]) + (W[0].legs.length > 1 ? ' hit a ' + kind(W[0].legs.length) + ' for ' : ' won on ' + legFull(W[0].legs[0]) + ' for ') + sg(W[0].pts) + '.'); if (W.length === 1 && L.length > 3) t.push('He was the only one who did.'); else if (W.length > 1) t.push(and(W.slice(1).map(n)) + ' won too.'); }
+  var burn = L.filter(function (b) { return b.hot && b.st === 'L'; })[0]; if (burn) t.push(n(burn) + ' was On Fire, put ' + burn.w + ' on it, and went up in smoke.');
+  L.some(function (b) { var x = b.legs.filter(function (l) { return l.r === 'L'; }); if (b.st === 'L' && b.legs.length > 2 && x.length === 1 && x[0].m != null) { t.push(n(b) + ' missed ' + sg(E.toWin(b.w, b.legs.length)) + ' by one leg: ' + legFull(x[0]) + ' lost by ' + Math.abs(x[0].m) + '.'); return true; } });
+  return '<div style="background:var(--head);padding:18px 16px 20px;margin-top:0;border-top:2px solid var(--line)"><h2>What happened ' + (d === E.addDays(S.today, -1) ? 'yesterday' : dow(d)) + '</h2><p style="margin-top:6px">' + esc(nb(t.join(' '))) + '</p></div>';
+}
+function wall(bets) {
+  var L = bets.filter(function (b) { return b.sm; }).sort(function (a, b) { return b.ts - a.ts; }), old = false;
+  if (L.length < 3 && H) { old = true; L = H.bets.filter(function (b) { return b.sm && b.st === 'L'; }).sort(function (a, b) { return (a.ts * 7919 + E.dayDiff('2026-01-01', S.today) * 104729) % 9973 - (b.ts * 7919 + E.dayDiff('2026-01-01', S.today) * 104729) % 9973; }); }
+  if (!L.length) return '';
+  return '<div class="paper" style="padding:18px 16px 20px"><h2>' + (old ? 'Smack that aged badly' : 'The smack wall') + '</h2>' + L.slice(0, old ? 3 : 6).map(quote).join('') + '</div>';
+}
+function quote(b) {
+  var r = b.st === 'open' ? 'Still live' : b.st === 'W' ? 'Won ' + sg(b.pts) : b.st === 'L' ? 'Lost ' + b.w : 'Pushed';
+  return '<div class="dash" style="padding:9px 0"><div class="b" style="font-size:18px;line-height:23px;overflow-wrap:anywhere">"' + esc(b.sm) + '"</div><div class="sm">' + esc(P(b.p).name) + ', ' + md(b.day) + (b.s === '2026' ? ', 2026' : '') + ' on ' + esc(b.legs.length ? legFull(b.legs[0]) + (b.legs.length > 1 ? ' and ' + (b.legs.length - 1) + ' more' : '') : 'nothing at all') + '. ' + r + '.</div></div>';
+}
+var raceMemo = { k: '', v: null };
+function odds(bets) {
+  var from = S.today < S.season.start ? S.season.start : S.today, use = S.today < S.season.start ? [] : bets;
+  var k = from + use.map(function (b) { return b.id + b.st + b.legs.map(function (l) { var g = G[l.g]; return g && g.st === 'in' && !l.r ? g.a.s + '.' + g.h.s + '.' + g.left : l.r; }).join(); }).join('|');
+  if (raceMemo.k !== k) raceMemo = { k: k, v: E.poolOdds(S.players, use, G, from, S.season.end, 3000) };
+  return raceMemo.v;
+}
+function race(bets) {
+  if (S.today < S.season.start) return '';
+  var o = odds(bets), L = S.players.slice().sort(function (a, b) { return o[b.id] - o[a.id]; });
+  return '<div style="background:var(--head);padding:16px 16px 20px"><h2>Who\'s taking it to Vegas</h2><p class="sm mute" style="margin:4px 0 8px">The rest of the season, played out 3,000 times.</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px">' + L.map(function (p) { var v = o[p.id]; return '<div class="row base li" style="padding:6px 0"><span>' + esc(p.name) + '</span><span><b>' + (v > 0 && v < .01 ? 'under 1' : Math.round(v * 100)) + '%</b> <span class="xs mute">' + E.american(v) + '</span></span></div>'; }).join('') + '</div></div>';
+}
+
+// ---------- players ----------
+function seasons() { var a = []; if (S.season.cur && S.season.cur !== '2026') a.push([S.season.cur, S.season.cur === 'practice' ? 'Practice' : S.season.cur]); else if (S.today > S.season.end) a.push([S.season.key, S.season.key]); if (H) a.push(['2026', '2026']); return a; }
+function view() { var a = seasons(); if (!U.view || !a.some(function (x) { return x[0] === U.view; })) { var c = a[0] && betsOf(a[0][0]).filter(function (b) { return b.st !== 'open'; }).length; U.view = a.length > 1 && !c ? a[1][0] : (a[0] || [cur()])[0]; } return U.view; }
+function seg() { var v = view(), a = seasons(); return a.length < 2 ? '' : '<div class="seg" style="margin-top:12px">' + a.map(function (x) { return '<button data-a="view" data-v="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+// A win streak is only alive if he didn't skip a day since.
+function wonNow(v, id, ru) { if (v === '2026') return ru.now; var B = betsOf(v), t = B.filter(function (b) { return b.p === id && b.day === S.today; })[0], n = E.streakInto(B, id, S.today).n; return !t || t.st === 'open' ? n : t.st === 'W' ? n + 1 : 0; }
+function players() {
+  var v = view(), st = E.standings(folks(v), betsOf(v));
+  var h = '<div class="head"><h1 style="font-size:38px;line-height:38px">Players</h1>' + seg() + '</div>';
+  h += st.map(function (r) { var ru = E.runs(betsOf(v), r.id); return '<button class="pl" data-a="card" data-v="' + r.id + '"><span class="plg"><b>' + r.rank + '</b><span><span class="nm">' + esc(r.name) + '</span><br><span class="sm mute">' + r.w + '-' + r.l + (r.p ? '-' + r.p : '') + (wonNow(v, r.id, ru) > 1 ? ', won ' + wonNow(v, r.id, ru) + ' straight' : ru.coldNow > 2 ? ', lost ' + ru.coldNow + ' straight' : '') + '</span></span><span></span><span class="num r">' + r.pts + '</span></span></button>'; }).join('');
+  h += '<div style="border-top:2px solid var(--line);padding:16px;display:grid;gap:8px"><button class="btn2" data-a="rules">The rules</button><button class="btn2" data-a="rename">Change my name</button>' + (S.me.admin ? '<button class="btn2 y" data-a="admin">Commissioner page</button>' : '') + '<button class="btn2 o" data-a="out">Sign out</button></div>';
+  return h;
+}
+function banned(p) { var n = [p.name, P(p.id).name].concat((S.aka || {})[p.id] || []); return S.banners.filter(function (b) { return b.n.split(/ and |, | & /).some(function (x) { return n.indexOf(x.trim()) >= 0; }); }); }
+function card(id) {
+  var v = view(), all = betsOf(v), p = P(id), st = E.standings(folks(v), all), r = st.filter(function (x) { return x.id === id; })[0] || { pts: 0, w: 0, l: 0, p: 0, rank: '-' }, mine = all.filter(function (b) { return b.p === id && b.st !== 'open'; }).sort(function (a, b) { return a.day < b.day ? -1 : 1; });
+  var past = v === '2026' || S.today > S.season.end, td = past ? null : S.bets.filter(function (b) { return b.p === id && b.day === S.today; })[0], k = E.streakInto(all, id, S.today), hot = !past && (td ? td.hot && td.st !== 'L' : k.hot), ru = E.runs(all, id), champ = past && r.rank === 1 && r.n, cold = !past && ru.coldNow >= 5, bn = banned(p);
+  var bg = hot ? 'var(--fire)' : champ ? 'var(--bulb)' : cold ? 'var(--cold)' : 'var(--head)', ink = hot ? 'var(--fireink)' : champ || cold ? 'var(--ink)' : '#fff', len = p.name.length, fs = Math.min(132, Math.floor(730 / Math.max(5, len)));
+  var lead = hot ? 'On Fire. Won ' + (td && td.st === 'W' ? k.n + 1 : k.n) + ' straight.' : champ ? v + ' champion.' + (ru.last.length && startCold(mine) > 3 ? ' Started 0 and ' + startCold(mine) + '.' : '') : cold ? 'Ice cold. Lost ' + ru.coldNow + ' straight.' : !mine.length ? 'No bets graded yet.' : past ? 'Finished ' + ord(r.rank) + '.' : wonNow(v, id, ru) > 1 ? 'Won ' + wonNow(v, id, ru) + ' straight.' : ru.coldNow > 1 ? 'Lost ' + ru.coldNow + ' straight.' : 'In ' + ord(r.rank) + ' place.';
+  var h = '<div style="background:' + bg + ';color:' + ink + ';padding:0 16px 18px"' + (hot || champ || cold ? ' class="fire" ' : '') + '><div class="row top" style="min-height:92px"><button style="height:52px;font-weight:700;background:none" data-a="back">Back</button><div style="display:flex;gap:6px" role="list" aria-label="Banners won">' + bn.map(function (b) { return '<div class="ban" role="listitem" style="flex-basis:46px;width:46px;height:74px;padding-top:14px"><b>\'' + String(b.y).slice(-2) + '</b></div>'; }).join('') + '</div></div><h1 class="huge" style="font-size:' + fs + 'px">' + esc(p.name) + '</h1><p class="b" style="margin-top:10px;font-size:18px;line-height:24px">' + lead + '</p>';
+  if (!past && mine.length) { var rr = roast(r, st, all, hot, !!td, true, null); if (rr) h += '<p style="margin-top:4px">' + esc(rr) + '</p>'; }
+  if (hot) { var mx = td ? td.mx : E.maxWager(all, id, S.today); h += '<div style="margin-top:14px"><div style="display:flex;align-items:flex-end;gap:4px;height:74px" role="img" aria-label="Wager limit is ' + mx + ' out of a possible 10">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { var on = n <= mx; return '<div class="d" style="flex:1;height:' + (21 + n * 5) + 'px;border:2px solid var(--fireink);background:' + (on ? 'var(--fireink)' : 'none') + ';color:' + (on ? 'var(--bulb)' : 'var(--fireink)') + ';display:flex;align-items:flex-end;justify-content:center;font-size:19px;line-height:22px;font-weight:800">' + n + '</div>'; }).join('') + '</div><div style="margin-top:8px">He can bet up to <b>' + mx + '</b> today' + (mx < 10 ? ', everything he won on the streak' : ', the most anyone can') + '. Miss one leg and it goes out.</div></div>'; }
+  h += '</div>';
+  var big = mine.filter(function (b) { return b.st === 'W'; }).sort(function (a, b) { return b.pts - a.pts; })[0], o3 = v === S.season.cur && v !== 'practice' ? [Math.round(odds(all)[id] * 100) + '%', 'to win it all'] : [big ? sg(big.pts) : '-', 'best day'];
+  h += '<div class="stat">' + [[r.pts, 'points, ' + ord(r.rank)], [r.w + '-' + r.l + (r.p ? '-' + r.p : ''), 'record'], o3].map(function (x) { return '<div><b>' + x[0] + '</b><span class="sm">' + x[1] + '</span></div>'; }).join('') + '</div>';
+  h += '<div style="padding:0 16px">' + seg() + '</div>';
+  if (!mine.length) return h + '<div class="sec"><p>Nothing to show yet. His card fills in as bets get graded.</p></div>';
+  h += chart(mine, hot) + style(mine, id);
+  var q = all.concat(v === '2026' ? [] : H ? H.bets : []).filter(function (b) { return b.p === id && b.sm && b.st !== 'open'; }).sort(function (a, b) { return b.ts - a.ts; });
+  if (q.length) h += '<div class="paper" style="margin-top:22px;padding:18px 16px 14px"><h2>In his own words</h2>' + q.slice(0, 5).map(quote).join('') + '</div>';
+  var adj = (all.x || []).filter(function (x) { return x.p === id; });
+  if (adj.length) h += '<div class="sec"><h2 style="margin-bottom:8px">From the commish</h2>' + adj.map(function (x) { return '<div class="li row"><span><b>' + md(x.day) + '</b> ' + (x.k === 'pts' ? 'points' : 'missed day excused') + '<br><span class="sm mute">' + esc(x.why) + '</span></span><b class="d" style="font-size:25px">' + (x.k === 'pts' ? sg(x.pts) : '') + '</b></div>'; }).join('') + '</div>';
+  h += '<div class="sec" style="padding-bottom:20px"><h2 style="margin-bottom:8px">Every bet</h2>' + all.filter(function (b) { return b.p === id; }).sort(function (a, b) { return a.day < b.day ? 1 : -1; }).map(function (b) { return '<div class="li row top"><span><b>' + md(b.day) + '</b>, ' + b.w + ' on a ' + kind(b.legs.length || 1).toLowerCase() + (b.hot ? ', On Fire' : '') + '<br><span class="sm">' + b.legs.map(function (l) { return '<span' + (l.r === 'L' ? ' style="text-decoration:line-through"' : '') + '>' + esc(legFull(l)) + '</span>'; }).join(', ') + '</span></span><b class="d" style="font-size:25px">' + (b.st === 'open' ? 'Live' : b.st === 'P' ? 'Push' : sg(b.pts)) + '</b></div>'; }).join('') + '</div>';
+  return h;
+}
+function startCold(m) { var n = 0; while (m[n] && m[n].st === 'L') n++; return n; }
+function ord(n) { return n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'); }
+function chart(m, hot) {
+  var c = 0, y = m.map(function (b) { return c = E.round2(c + b.pts); }), hi = Math.max.apply(null, y.concat(0)), lo = Math.min.apply(null, y.concat(0)), n = y.length, col = hot ? '#ff9a5c' : '#ffc83d';
+  var X = function (i) { return n === 1 ? 179 : 6 + i * 340 / (n - 1); }, Y = function (v) { return 24 + (hi - v) / ((hi - lo) || 1) * 118; };
+  var a = y.lastIndexOf(lo), b = y.indexOf(hi), pts = {}; pts[n - 1] = 1; if (lo < 0) pts[a] = 1; if (hi > 0) pts[b] = 1;
+  var t = lo < -5 && c > 0 ? 'Down ' + -lo + ' to up ' + c : c > 0 && c === hi ? 'As high as he\'s been' : lo < 0 && c === lo ? (view() === '2026' ? 'Straight down' : 'Rock bottom, so far') : c > lo && lo < 0 && c < 0 ? 'Climbing out of it' : 'The ride';
+  return '<div class="sec"><h2>' + t + '</h2><svg viewBox="0 0 358 176" role="img" aria-label="Points after each bet: low ' + lo + ', high ' + hi + ', now ' + c + '" style="display:block;width:100%;margin-top:8px;overflow:visible"><line x1="0" x2="352" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#8ea6e6" stroke-width="2" stroke-dasharray="2 5"/><path d="' + y.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('') + '" fill="none" stroke="' + col + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'
+    + Object.keys(pts).map(function (i) { i = +i; var up = y[i] !== lo || lo === hi, x = Math.max(14, Math.min(340, X(i))); return '<circle cx="' + X(i) + '" cy="' + Y(y[i]) + '" r="6" fill="#12348c" stroke="' + col + '" stroke-width="4"/><text x="' + x + '" y="' + (Y(y[i]) + (up ? -13 : 24)) + '" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">' + y[i] + '</text>'; }).join('')
+    + '</svg><div class="form" aria-label="Every bet in order" style="font-size:' + (n > 20 ? 11 : 15) + 'px">' + m.map(function (b) { return '<span class="' + b.st + '">' + b.st + '</span>'; }).join('') + '</div></div>';
+}
+function splBar(k, r, note) { var t = r.w + r.l; return '<div class="spl"><span class="b">' + k + '</span><span class="bar" aria-hidden="true"><i style="width:' + (t ? Math.round(100 * r.w / t) : 0) + '%"></i></span><b class="r">' + r.w + '-' + r.l + (r.p ? '-' + r.p : '') + '</b></div>'; }
+function style(m, id) {
+  var s = E.splits(m), n = m.length, legs = m.reduce(function (a, b) { return a + b.legs.length; }, 0);
+  var h = '<div class="sec"><h2 style="margin-bottom:8px">What he bets</h2>' + [['Favorites', s.fav], ['Underdogs', s.dog], ['Overs', s.over], ['Unders', s.under]].map(function (x) { return splBar(x[0], x[1]); }).join('') + '<p class="sm" style="margin-top:6px">Leg by leg. ' + say(s) + '</p></div>';
+  var mx = Math.max(1, Math.max.apply(null, [1, 2, 3, 4].map(function (k) { return Math.abs(s.size[k].pts); })));
+  h += '<div class="sec"><h2 style="margin-bottom:8px">Where the points came from</h2>' + [1, 2, 3, 4].map(function (k) { var z = s.size[k]; return '<div class="spl"><span class="b">' + (k === 1 ? 'Straights' : k + ' Gamers') + '<br><span class="xs mute" style="font-weight:500">' + z.w + '-' + z.l + '</span></span><span class="bar" aria-hidden="true"><i style="width:' + Math.round(Math.max(0, z.pts) / mx * 100) + '%"></i></span><b class="r">' + sg(z.pts) + '</b></div>'; }).join('') + ([1, 2, 3, 4].every(function (k) { return s.size[k].w; }) ? '<p style="margin-top:6px">Won one at every size. That is the cycle.</p>' : '') + '</div>';
+  var T = Object.keys(s.team).map(function (t) { var x = s.team[t]; return { t: t, w: x.w, l: x.l, d: x.w - x.l }; }).filter(function (x) { return x.w + x.l > 1; }).sort(function (a, b) { return b.d - a.d; });
+  if (T.length && T[0].d > 0 || T.length && T[T.length - 1].d < 0) { var g = T.filter(function (x) { return x.d > 0; }).slice(0, 3), b = T.filter(function (x) { return x.d < 0; }).slice(-3).reverse(), f = function (L) { return L.map(function (x) { return esc(nb(x.t + ' ' + x.w + '-' + x.l)); }).join(', '); }; h += '<div class="sec"><h2 style="margin-bottom:6px">Friends and enemies</h2>' + (g.length ? '<p><b>Money:</b> ' + f(g) + '</p>' : '') + (b.length ? '<p><b>Poison:</b> ' + f(b) + '</p>' : '') + '</div>'; }
+  return h;
+}
+function say(s) { var o = s.over.w + s.over.l, u = s.under.w + s.under.l, f = s.fav.w + s.fav.l, d = s.dog.w + s.dog.l; if (o > 4 && u <= 1) return 'Life\'s too short to bet the under.'; if (u > o && u > 4) return 'He roots for bricks.'; if (f > 3 * d && f > 6) return 'Loves a favorite.'; if (d > f && d > 5) return 'Always has a dog in the fight.'; return ''; }
+
+// ---------- stats ----------
+function stats() {
+  var v = view(), B = betsOf(v), F = folks(v), done = B.filter(function (b) { return b.st !== 'open'; });
+  var h = '<div class="head"><h1 style="font-size:38px;line-height:38px">Stats</h1>' + seg() + '</div>';
+  var live = S.bets.filter(function (b) { return b.st === 'open' && b.day <= S.today; });
+  if (v !== '2026' && live.length) h += '<div class="sec"><h2 style="margin-bottom:8px">Live odds</h2>' + live.map(function (b) { return { b: b, c: E.betChance(b, G) }; }).sort(function (a, b) { return b.c - a.c; }).map(function (x) { return '<div class="li"><div class="row base"><b>' + esc(P(x.b.p).name) + ', ' + x.b.w + ' to win ' + E.toWin(x.b.w, x.b.legs.length) + '</b><span><b style="font-size:20px">' + Math.round(x.c * 100) + '%</b> ' + E.american(x.c) + '</span></div><div class="sm mute">' + x.b.legs.map(function (l) { return esc(legFull(l)) + ' ' + Math.round(E.legChance(l, G[l.g]) * 100) + '%'; }).join(', ') + '</div><div class="meter" aria-hidden="true"><i style="width:' + Math.round(x.c * 100) + '%"></i></div></div>'; }).join('') + '</div>';
+  if (v === S.season.cur && v !== 'practice') h += '<div style="height:20px"></div>' + race(B);
+  if (!done.length) return h + '<div class="sec"><p>No graded bets yet. Look at 2026 while you wait.</p></div>' + commLog();
+  h += '<div class="sec"><h2 style="margin-bottom:8px">Trophy case</h2>' + E.awards(F, B).map(function (a) {
+    var x = a.bet ? md(a.bet.day) + ', ' + a.bet.legs.map(legFull).join(', ') : ''; if (a.leg) x = md(a.bet.day) + '. ' + legFull(a.leg) + ' missed by ' + Math.abs(a.leg.m) + ' and cost him ' + sg(E.toWin(a.bet.w, a.bet.legs.length)) + '.';
+    var y = { clv: 'Average points better than the closing number.', wolf: 'Won on a day nobody else did.', day: 'Top score of the day, ties count.', fire: 'Total points on hot bets.', house: 'Hot hands: wins, losses and total points.', cycle: 'Won a straight, a 2, a 3 and a 4 Gamer.' }[a.k] || x;
+    return '<div class="li row top"><span><b>' + a.t + '</b><br>' + esc(a.who) + (y ? '<br><span class="sm mute">' + esc(y) + '</span>' : '') + '</span><b class="d bulb r" style="font-size:25px;white-space:nowrap">' + a.v + '</b></div>';
+  }).join('') + '</div>';
+  h += shame(F, B);
+  var s = E.splits(done), mx = Math.max.apply(null, [1, 2, 3, 4].map(function (k) { return Math.abs(s.size[k].pts); })) || 1;
+  h += '<div class="sec"><h2 style="margin-bottom:8px">Does it pay?</h2>' + [1, 2, 3, 4].map(function (k) { var z = s.size[k]; return '<div class="li row"><b>' + (k === 1 ? 'Straights' : k + ' Gamers') + '</b><span>' + z.w + '-' + z.l + (z.w + z.l ? ' <span class="mute sm">(' + Math.round(100 * z.w / (z.w + z.l)) + '%)</span>' : '') + '</span><b class="d r" style="font-size:25px;min-width:64px">' + sg(z.pts) + '</b></div>'; }).join('') + '<p class="sm mute" style="margin-top:6px">Everybody\'s bets added up.</p></div>';
+  h += '<div class="sec"><h2 style="margin-bottom:8px">As a group</h2>' + [['Favorites', s.fav], ['Underdogs', s.dog], ['Overs', s.over], ['Unders', s.under]].map(function (x) { return splBar(x[0], x[1]); }).join('') + '</div>';
+  var q = B.filter(function (b) { return b.sm; }).sort(function (a, b) { return b.ts - a.ts; });
+  if (q.length) h += '<div class="paper" style="margin-top:22px;padding:18px 16px"><h2>The smack wall</h2>' + q.slice(0, U.more ? 200 : 8).map(quote).join('') + (q.length > 8 && !U.more ? '<button class="btn2 o" style="width:100%;margin-top:6px" data-a="more">All ' + q.length + '</button>' : '') + '</div>';
+  return h + commLog();
+}
+function commLog() { return S.log.length ? '<div class="sec" style="padding-bottom:20px"><h2 style="margin-bottom:4px">Commissioner log</h2><p class="sm mute" style="margin-bottom:8px">Everything ' + 'the commish touches shows up here, so nobody can say he cheats.</p>' + S.log.slice(0, 15).map(function (l) { return '<div class="li sm"><span class="mute">' + esc(l[0]) + '</span> ' + esc(l[1]) + ' ' + esc(l[2]) + '</div>'; }).join('') + '</div>' : ''; }
+function rules() {
+  var L = ['$' + S.season.entry + ' each, winner included. The winner puts the whole pot on one game in Vegas.', md(S.season.start) + ' to ' + md(S.season.end) + '. One bet a day. The day is the day the game is played, so you can bet tomorrow\'s games tonight.', 'Spreads and totals. A straight bet or a parlay of up to 4 legs. A spread and a total from the same game count as 2 legs.', 'Risk 1 or 2 points. A straight pays 1 to 1, a 2 Gamer 2.5, a 3 Gamer 6, a 4 Gamer 11. A loss costs what you bet.', 'You get the line showing when you put the bet in. It never changes after that, and neither does your bet. Games lock at tip.', 'On Fire: win 3 days in a row and from day 4 you can bet up to what you won on the streak, 10 at most, until you lose. One lost leg puts it out.', 'Miss a day and you don\'t lose points, but your streak is over. A push does the same.', 'If a game is called off or a leg pushes, that leg drops out and the parlay pays at the next size down.', 'You can see everyone else\'s bet for the day once yours is in.', 'If two guys tie for first, they split it.'];
+  over('<div class="head row"><h1 style="font-size:38px;line-height:38px">The rules</h1><button class="btn2" data-a="close">Close</button></div><ol style="padding:16px 16px 24px 38px;margin:0">' + L.map(function (x) { return '<li style="margin-bottom:12px">' + esc(x) + '</li>'; }).join('') + '</ol>');
+}
+
+// ---------- sign in ----------
+function signOut(expired) {
+  if (!expired && token) call('apiLogout', token).catch(function () { });
+  token = null; S = null; H = null; slates = {}; vers = {}; lastEvents = null; mem = {};
+  ['token', 'last', 'hist'].forEach(function (k) { LS.set(k, null); });
+  clearTimeout(timer); closeOver(); gate();
+}
+function gate(err) {
+  if (!boot) { app.innerHTML = '<div style="padding:60px 16px" class="c"><h1 style="font-size:64px;line-height:60px">VAO1BC</h1><p style="margin-top:12px">' + (err ? 'Could not reach the pool.' : FUN.load[Math.floor(Math.random() * FUN.load.length)]) + '</p>' + (err ? '<button class="btn y" style="margin-top:16px" data-a="retry">Try again</button>' : '') + '</div>'; if (!err) call('apiBoot').then(function (b) { boot = b; gate(); }, function () { gate(1); }); return; }
+  document.querySelector('nav').hidden = true;
+  var jp = START.c && boot.players.filter(function (p) { return p.id === START.p; })[0];
+  var top = rafters() + '<div class="head" style="padding-top:20px"><h1 style="font-size:88px;line-height:76px">VAO1BC</h1><p style="margin-top:6px">' + MNF(boot.start) + ' to ' + MNF(boot.end) + '. One bet a day. One trip to Vegas.</p></div>';
+  if (jp && !U.known) {
+    app.innerHTML = top + '<form id="join" class="paper" style="padding:18px 16px 24px"><h2>You\'re invited, ' + esc(jp.name) + '</h2><p style="margin:4px 0 14px">Pick the name everyone will see and a PIN only you know.</p><label class="field">Name on the board<input class="in" name="n" maxlength="14" required value="' + esc(jp.name) + '" autocomplete="off"></label><label class="field">PIN, at least 4 numbers<input class="in" name="p" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="new-password"></label><label class="field">PIN again<input class="in" name="p2" type="password" inputmode="numeric" maxlength="8" required autocomplete="new-password"></label><div id="gerr" role="alert" class="b" style="min-height:22px;margin-bottom:8px"></div><button class="btn">I\'m in</button></form><div style="padding:16px"><button class="btn2 o" style="width:100%" data-a="known">I already set up my PIN</button></div>';
+  } else {
+    var me = U.who || LS.get('who') || (boot.players.some(function (p) { return p.id === START.p; }) ? START.p : null);
+    app.innerHTML = top + '<form id="login" style="padding:18px 16px 24px"><h2 style="margin-bottom:10px">Who are you?</h2><div class="names">' + boot.players.map(function (p) { return '<button type="button" data-a="who" data-v="' + p.id + '" aria-pressed="' + (me === p.id) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>' + (me ? '<label class="field" style="margin-top:16px">Your PIN<input class="in" id="pin" name="p" type="password" inputmode="numeric" maxlength="8" required autocomplete="current-password"></label><div id="gerr" role="alert" class="b bulb" style="min-height:22px;margin-bottom:8px"></div><button class="btn y">Let me in</button>' : '') + '</form>';
+  }
+}
+function MNF(d) { return dow(d) + ', ' + md(d); }
+// iPhones can forget a sign-in inside Google's frame. Keeping the name in the address means a saved bookmark only asks for the PIN.
+function tag(id) { try { if (typeof API === 'string') history.replaceState(null, '', location.pathname + '?p=' + id); else google.script.history.replace(null, { p: id }); } catch (e) { } }
+function entered(r, id) { tag(id); token = r.token; LS.set('token', token); LS.set('who', id); boot = null; U.tab = 'board'; app.innerHTML = '<div class="c" style="padding:80px 16px"><h1 style="font-size:46px;line-height:46px">' + FUN.load[Math.floor(Math.random() * FUN.load.length)] + '</h1></div>'; refresh(); }
+document.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var f = ev.target, e = document.getElementById('gerr'), bt = f.querySelector('.btn'), id = f.id === 'join' ? START.p : (U.who || LS.get('who') || START.p);
+  if (f.id === 'join' && f.p.value !== f.p2.value) { e.textContent = 'Those PINs don\'t match.'; return; }
+  if (f.id !== 'join' && f.id !== 'login') return;
+  bt.disabled = true; e.textContent = '';
+  (f.id === 'join' ? call('apiJoin', id, START.c, f.n.value, f.p.value) : call('apiLogin', id, f.p.value)).then(function (r) { if (r.err) { bt.disabled = false; e.textContent = r.err === 'Wrong PIN.' ? FUN.pin[Math.floor(Math.random() * FUN.pin.length)] : r.err; } else entered(r, id); }, function () { bt.disabled = false; e.textContent = 'Could not reach the pool. Try again.'; });
+});
+
+// ---------- commissioner ----------
+function over(h) { pops.innerHTML = '<div class="over" role="dialog" aria-modal="true"><div>' + h + '</div></div>'; document.body.style.overflow = 'hidden'; var b = pops.querySelector('button'); if (b) b.focus(); }
+function closeOver() { pops.innerHTML = ''; document.body.style.overflow = ''; }
+var F = {};      // what the commissioner is in the middle of fixing
+function opt(v, t, on) { return '<option value="' + esc(v) + '"' + (on ? ' selected' : '') + '>' + esc(t) + '</option>'; }
+function pickP(id, v, blank) { return '<select class="in" id="' + id + '">' + (blank ? opt('', blank, !v) : '') + S.players.map(function (p) { return opt(p.id, p.name, p.id === v); }).join('') + '</select>'; }
+function pickD(id, v, from) { var o = '', d = from === 1 ? openD()[openD().length - 1] || S.today : from === -1 ? E.addDays(S.today, -1) : S.today; for (var i = 0; i < 40; i++, d = E.addDays(d, -1)) { if (S.today >= S.season.start && d < S.season.start) break; o += opt(d, (d === S.today ? 'Today, ' + md(d) : d === E.addDays(S.today, 1) ? 'Tomorrow, ' + md(d) : dow(d) + ', ' + md(d)), d === v); } return '<select class="in" id="' + id + '">' + o + '</select>'; }
+function fld(t, h) { return '<label class="field">' + t + h + '</label>'; }
+function whyBox(need) { return fld('Why' + (need ? '' : ' (if you want)') + '. Everyone can read it.', '<input class="in" id="why" maxlength="100" value="' + esc(F.why || '') + '" autocomplete="off">'); }
+var JOBS = [['redo', 'Wrong bet, game hasn\'t tipped', 'Give it back so he can bet again. Works even if you haven\'t bet yet.'], ['pick', 'Wrong bet, already tipped', 'Change the team, number or wager, move it to the right guy, or delete it.'], ['enter', 'He couldn\'t get his bet in', 'Put it in for him, even after tip.'], ['game', 'A game was called off or graded wrong', 'Void it, type the real score, or ask ESPN again. Fixes everybody\'s bets on it.'], ['excuse', 'Save a streak', 'Excuse a missed day that wasn\'t his fault.'], ['points', 'Give or take points', 'For anything else.'], ['stop', S0('Stop betting', 'Open betting again'), 'Nobody can bet until you open it back up.'], ['undo', 'Undo something', 'Back out any fix made here.']];
+function S0(a, b) { return function () { return S.paused ? b : a; }; }
+function fixPage() {
+  var j = F.job, back = '<button class="btn2" data-a="job" data-v="" style="margin-bottom:14px">Back</button>', T = JOBS.filter(function (x) { return x[0] === j; })[0], ttl = T ? '<h2 style="margin-bottom:10px">' + esc(typeof T[1] === 'function' ? T[1]() : T[1]) + '</h2>' : '', go = function (t, f, sure) { return '<button class="btn y" data-a="run" data-f="' + f + '"' + (sure ? ' data-sure="1"' : '') + '>' + t + '</button>'; };
+  if (!j) return '<h2 style="margin-bottom:8px">What went wrong?</h2>' + JOBS.map(function (x) { return '<button class="pl" style="margin:0 -16px;width:calc(100% + 32px)" data-a="job" data-v="' + x[0] + '"><b style="font-size:18px">' + esc(typeof x[1] === 'function' ? x[1]() : x[1]) + '</b><br><span class="sm mute">' + esc(x[2]) + '</span></button>'; }).join('') + '<p class="sm mute" style="padding:12px 0">Every fix goes in the log on the Stats page, so nobody can say you cheat.</p>';
+  if (j === 'redo') {
+    var L = []; openD().forEach(function (d) { (S.inn[d] || []).forEach(function (p) { L.push([p, d]); }); });
+    return back + ttl + (L.length ? fld('Whose bet?', '<select class="in" id="who">' + L.map(function (x) { return opt(x[0] + '|' + x[1], P(x[0]).name + ', ' + dayWord(x[1])); }).join('') + '</select>') + whyBox() + go('Give it back', 'redo', 1) : '<p>Nobody has a bet in right now.</p>');
+  }
+  if (j === 'pick') {
+    var B = S.bets.filter(function (b) { return !F.p || b.p === F.p; }).sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : b.ts - a.ts; }).slice(0, 40), sealed = openD().some(function (d) { return (S.inn[d] || []).some(function (p) { return !S.bets.some(function (b) { return b.p === p && b.day === d; }); }); });
+    return back + ttl + fld('Show', pickP('fp', F.p, 'Everybody')) + (sealed ? '<p class="sm" style="margin-bottom:8px">Some bets are still sealed. You\'ll see them once yours is in, same as everybody.</p>' : '') + (B.length ? '' : '<p>No bets to show.</p>') + B.map(function (b) { return '<button class="pl" style="margin:0 -16px;width:calc(100% + 32px)" data-a="editb" data-v="' + b.id + '"><span class="row base"><b>' + esc(P(b.p).name) + ', ' + md(b.day) + '</b><b>' + (b.st === 'open' ? 'Live' : b.st === 'P' ? 'Push' : sg(b.pts)) + '</b></span><span class="sm mute">' + b.w + ' on ' + esc(b.legs.map(legFull).join(', ')) + '</span></button>'; }).join('');
+  }
+  if (j === 'edit' || j === 'enter') return back + (j === 'edit' ? '<h2 style="margin-bottom:10px">Change a bet</h2>' : ttl) + betForm();
+  if (j === 'game') {
+    var gs = (F.games || []).filter(function (g) { return !F.q || (g.a.n + ' ' + g.a.f + ' ' + g.h.n + ' ' + g.h.f + ' ' + g.a.ab + ' ' + g.h.ab).toLowerCase().indexOf(F.q.toLowerCase()) >= 0; }), g = F.g && (F.games || []).filter(function (x) { return x.id === F.g; })[0];
+    if (g) return back + ttl + '<p style="margin-bottom:10px"><b style="font-size:18px">' + esc(g.a.n + ' at ' + g.h.n) + '</b><br>' + md(F.day) + '. ' + esc(gameWord(g)) + '</p>' + whyBox() + '<div style="display:grid;gap:10px"><button class="btn y" data-a="run" data-f="gauto">Ask ESPN again</button><button class="btn y" data-a="run" data-f="gvoid" data-sure="1">Call it off</button></div><p class="sm" style="margin:6px 0 16px">Called off: every leg on it drops out, and parlays pay at the next size down.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' + fld(esc(g.a.n), '<input class="in" id="as" inputmode="numeric" maxlength="3" value="' + (g.st === 'pre' ? '' : g.a.s) + '">') + fld(esc(g.h.n), '<input class="in" id="hs" inputmode="numeric" maxlength="3" value="' + (g.st === 'pre' ? '' : g.h.s) + '">') + '</div>' + go('Make that the final', 'gscore', 1);
+    return back + ttl + fld('Day', pickD('gd', F.day)) + gameFind(gs, 'pickg');
+  }
+  if (j === 'excuse') return back + ttl + '<p style="margin-bottom:10px">The day won\'t count for or against his streak. No points either way.</p>' + fld('Who', pickP('who', F.p)) + fld('Day he missed', pickD('day', F.day, -1)) + whyBox(1) + go('Excuse that day', 'excuse');
+  if (j === 'points') return back + ttl + fld('Who', pickP('who', F.p)) + fld('Points, like 2 or -2', '<input class="in" id="pts" inputmode="text" maxlength="5" autocomplete="off">') + whyBox(1) + go('Do it', 'points', 1);
+  if (j === 'stop') return back + ttl + (S.paused ? '<p style="margin-bottom:12px">Betting is stopped: ' + esc(S.paused) + '</p>' + go('Open betting', 'open') : fld('What should the guys see?', '<input class="in" id="why" maxlength="120" value="Something\'s off with the lines. Back soon.">') + go('Stop betting', 'pause', 1));
+  if (j === 'undo') return back + ttl + (S.undo.length ? '' : '<p>Nothing to undo.</p>') + S.undo.map(function (u) { return '<div class="li row"><span><b>' + esc(u.what) + '</b><br><span class="sm mute">' + esc(u.at) + (u.done ? ', undone' : '') + '</span></span>' + (u.done ? '' : '<button class="btn2 o" data-a="sure" data-f="undo" data-u="' + u.id + '">Undo</button>') + '</div>'; }).join('');
+  return back;
+}
+function gameWord(g) { return g.st === 'post' ? 'Final, ' + g.a.s + ' to ' + g.h.s + (g.man ? ', set by you.' : '.') : g.st === 'void' ? 'Called off' + (g.man ? ' by you.' : '.') : g.st === 'in' ? g.d + ', ' + g.a.s + ' to ' + g.h.s + '.' : 'Tips ' + clock(g.t) + '.'; }
+function gameFind(gs, act) { return '<label class="find" style="margin-bottom:8px"><input id="fq" aria-label="Find a team" placeholder="Find a team" value="' + esc(F.q || '') + '" autocomplete="off"></label><div id="fgs">' + gameRows(gs, act) + '</div>'; }
+function gameRows(gs, act) { return !F.games ? '<p>Getting the games.</p>' : (gs.length ? '' : '<p>No game by that name that day.</p>') + gs.slice(0, 30).map(function (g) { return '<button class="pl" style="margin:0 -16px;width:calc(100% + 32px)" data-a="' + act + '" data-v="' + g.id + '"><b>' + esc(g.a.n + ' at ' + g.h.n) + '</b><br><span class="sm mute">' + esc(gameWord(g)) + '</span></button>'; }).join(''); }
+// One form for changing a bet and for putting one in.
+function betForm() {
+  var ed = F.job === 'edit', by = {}, h = ''; (F.games || []).forEach(function (g) { by[g.id] = g; });
+  h += fld(ed ? 'Whose bet is it?' : 'Whose bet?', pickP('who', F.p)) + (ed ? '<p class="b" style="margin-bottom:12px">For ' + dow(F.day) + ', ' + md(F.day) + '</p>' : fld('Which day are the games?', pickD('gd', F.day, 1)));
+  h += '<div class="b">Legs</div>' + F.legs.map(function (l, i) {
+    var g = by[l.g]; if (!g) return F.games ? '<div class="li row"><span>That game isn\'t on the schedule anymore.</span><button class="btn2 o" data-a="fdrop" data-v="' + i + '">Remove</button></div>' : '';
+    var seg = function (o) { return '<div class="seg" style="margin-top:6px">' + o.map(function (x) { return '<button data-a="fside" data-i="' + i + '" data-k="' + x[0] + '" data-v="' + x[1] + '" aria-pressed="' + (l.k === x[0] && l.side === x[1]) + '">' + esc(x[2]) + '</button>'; }).join('') + '</div>'; };
+    return '<div class="li"><div class="row"><b>' + esc(g.a.n + ' at ' + g.h.n) + '</b><button class="btn2 o" data-a="fdrop" data-v="' + i + '">Remove</button></div>' + seg([['s', 'a', g.a.ab], ['s', 'h', g.h.ab], ['t', 'a', 'Over'], ['t', 'h', 'Under']]) + '<label class="field" style="margin:8px 0 0">' + (l.k === 't' ? 'Total' : esc((l.side === 'a' ? g.a : g.h).n) + ' spread, with the + or -') + '<input class="in fl" data-i="' + i + '" inputmode="text" maxlength="6" value="' + esc(l.k === 's' && l.ln > 0 ? '+' + l.ln : l.ln == null ? '' : l.ln) + '"></label></div>';
+  }).join('');
+  if (F.legs.length < 4) { var gs = (F.games || []).filter(function (g) { return F.q && (g.a.n + ' ' + g.a.f + ' ' + g.h.n + ' ' + g.h.f + ' ' + g.a.ab + ' ' + g.h.ab).toLowerCase().indexOf(F.q.toLowerCase()) >= 0; }); h += '<div class="li"><div class="b" style="margin-bottom:6px">Add a leg</div><label class="find"><input id="fq" aria-label="Find a team" placeholder="Find a team" value="' + esc(F.q || '') + '" autocomplete="off"></label><div id="fgs">' + (F.q ? gameRows(gs, 'fadd') : '') + '</div></div>'; }
+  h += fld('Points risked', '<input class="in" id="fw" inputmode="numeric" maxlength="2" value="' + esc(F.w) + '">') + (ed ? '' : fld('His smack talk', '<input class="in" id="fsm" maxlength="140" value="' + esc(F.sm || '') + '" autocomplete="off">')) + whyBox(!ed);
+  h += '<button class="btn y" data-a="run" data-f="' + (ed ? 'edit' : 'enter') + '">' + (ed ? 'Save the change' : 'Put it in') + '</button>';
+  if (ed) { var b = S.bets.filter(function (x) { return x.id === F.bet; })[0]; if (b) h += '<div class="b" style="margin-top:20px">Or just rule on a leg</div>' + b.legs.map(function (l, i) { return '<div style="margin-top:8px"><span class="sm">' + esc(legFull(l)) + ', ' + esc(legState(l, G[l.g]).t) + '</span><div class="seg" style="margin-top:4px">' + [['W', 'Won'], ['L', 'Lost'], ['P', 'Void'], ['', 'Auto']].map(function (x) { return '<button data-a="fix" data-b="' + b.id + '" data-i="' + i + '" data-v="' + x[0] + '" aria-pressed="' + ((l.fix || '') === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('') + '<div class="row" style="justify-content:flex-start;margin-top:14px">' + (b.sm || b.hide ? '<button class="btn2" data-a="do" data-f="hide" data-b="' + b.id + '" data-on="' + (b.hide ? '' : 1) + '">' + (b.hide ? 'Show smack' : 'Hide smack') + '</button>' : '') + '<button class="btn2 o" data-a="sure" data-f="delete" data-b="' + b.id + '">Delete bet</button></div>'; }
+  return h;
+}
+function keepForm() { var v = function (i) { var e = document.getElementById(i); return e ? e.value : undefined; }, x; if ((x = v('why')) !== undefined) F.why = x; if (F.job === 'edit' || F.job === 'enter') { if ((x = v('fw')) !== undefined) F.w = x; if ((x = v('fsm')) !== undefined) F.sm = x; if ((x = v('who')) !== undefined) F.p = x; [].forEach.call(document.querySelectorAll('.fl'), function (e) { F.legs[+e.dataset.i].ln = e.value.trim().replace(/^\+/, '').replace(/^pk$/i, '0'); }); } }
+function getGames(day) { F.day = day; F.games = null; admin(); call('apiAdmin', token, 'slate', { day: day }).then(function (r) { if (r.out) return signOut(true); if (F.day !== day) return; F.games = r.games || []; keepForm(); admin(r.err ? esc(r.err) : ''); }, function () { admin('Could not reach the pool. Try again.'); }); }
+function runFix(f, b) {
+  keepForm();
+  var v = function (i) { var e = document.getElementById(i); return e ? e.value : ''; }, w = v('who').split('|'), legs = (F.legs || []).map(function (l) { return { g: l.g, k: l.k, side: l.side, ln: l.ln }; }), y = F.why || '';
+  if (b.dataset.sure && !b.dataset.y) { b.dataset.y = 1; b.textContent = 'Tap again to be sure'; return; }
+  if (f === 'redo') adminDo('redo', { p: w[0], day: w[1], why: y }, b);
+  if (f === 'edit') adminDo('edit', { bet: F.bet, p: F.p, w: F.w, legs: legs, why: y }, b);
+  if (f === 'enter') adminDo('enter', { p: F.p, day: F.day, w: F.w, legs: legs, sm: F.sm, why: y }, b);
+  if (f === 'gauto' || f === 'gvoid') adminDo('game', { g: F.g, day: F.day, how: f.slice(1), why: y }, b);
+  if (f === 'gscore') adminDo('game', { g: F.g, day: F.day, how: 'score', as: v('as'), hs: v('hs'), why: y }, b);
+  if (f === 'excuse') adminDo('excuse', { p: w[0], day: v('day'), why: y }, b);
+  if (f === 'points') adminDo('points', { p: w[0], pts: v('pts').replace(/^\+/, ''), why: y }, b);
+  if (f === 'pause') adminDo('setting', { k: 'paused', v: v('why') || 'Back soon.' }, b);
+  if (f === 'open') adminDo('setting', { k: 'paused', v: '' }, b);
+}
+function admin(msg) {
+  var t = U.adm, box = pops.querySelector('.over'), y = box ? box.scrollTop : 0, h = '<div class="head"><div class="row"><h1 style="font-size:38px;line-height:38px">Commissioner</h1><button class="btn2" data-a="close">Close</button></div><div class="seg" style="margin-top:12px">' + [['fix', 'Fix it'], ['players', 'Players'], ['lines', 'Lines'], ['banners', 'Banners'], ['more', 'More']].map(function (x) { return '<button data-a="adm" data-v="' + x[0] + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div><div style="padding:16px">';
+  if (msg) h += '<div class="alert" role="alert" style="margin-bottom:12px;background:var(--score)">' + msg + '</div>';
+  if (t === 'fix') h += fixPage();
+  if (t === 'players') {
+    h += '<p class="sm" style="margin-bottom:10px">' + S.players.filter(function (p) { return p.paid; }).length + ' of ' + S.players.length + ' have paid.</p>';
+    h += S.players.map(function (p) { return '<div class="li"><div class="row"><span class="nm">' + esc(p.name) + '</span><button class="btn2 ' + (p.paid ? 'y' : 'o') + '" data-a="do" data-f="paid" data-v="' + p.id + '" data-on="' + (p.paid ? '' : 1) + '">' + (p.paid ? 'Paid' : 'Not paid') + '</button></div><div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn2" data-a="do" data-f="invite" data-v="' + p.id + '">New invite or PIN reset</button>' + (p.id === S.me.id ? '' : '<button class="btn2 o" data-a="sure" data-f="active" data-v="' + p.id + '">Remove</button>') + '</div></div>'; }).join('');
+    h += (S.off || []).map(function (p) { return '<div class="li row"><span class="mute">' + esc(p.name) + ', out of the pool</span><button class="btn2 o" data-a="do" data-f="active" data-v="' + p.id + '" data-on="1">Bring back</button></div>'; }).join('');
+    h += '<div class="li" style="padding-top:16px"><label class="field">Add a player<input class="in" id="newp" maxlength="14" autocomplete="off"></label><button class="btn y" data-a="addp">Add him</button></div>';
+  }
+  if (t === 'banners') h += '<p class="sm" style="margin-bottom:10px">Newest hangs first. Use "and" for co-champions. Clear the name to take one down.</p><div id="bans">' + S.banners.concat([{ y: '', n: '' }]).map(function (b) { return '<div style="display:grid;grid-template-columns:84px 1fr;gap:8px;margin-bottom:8px"><input class="in" inputmode="numeric" maxlength="4" aria-label="Year" placeholder="Year" value="' + esc(b.y) + '"><input class="in" maxlength="40" aria-label="Champion" placeholder="Champion" value="' + esc(b.n) + '"></div>'; }).join('') + '</div><button class="btn y" data-a="saveb">Hang the banners</button>';
+  if (t === 'lines') {
+    var L = []; Object.keys(slates).sort().forEach(function (d) { slates[d].forEach(function (g) { if (g.st === 'pre' && (!U.aq ? !canBet(g, 's') || g.ov : (g.a.n + ' ' + g.a.f + ' ' + g.h.n + ' ' + g.h.f).toLowerCase().indexOf(U.aq.toLowerCase()) >= 0)) L.push({ d: d, g: g }); }); });
+    h += '<p class="sm" style="margin-bottom:10px">Only for when ESPN is missing a line or has it wrong. Bets already in keep their number.</p><label class="find"><input id="aq" aria-label="Find a game" placeholder="Find a game" value="' + esc(U.aq) + '"></label>' + L.slice(0, 25).map(function (x) { var g = x.g; return '<div class="li" data-g="' + g.id + '" data-d="' + x.d + '"><b>' + esc(g.a.n + ' at ' + g.h.n) + '</b> <span class="sm mute">' + dow(x.d) + ' ' + clock(g.t) + (g.ov ? ', set by hand' : '') + '</span><div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:6px;align-items:end"><label class="xs b">' + esc(g.h.n) + ' spread<input class="in ls" inputmode="text" value="' + (g.sp == null ? '' : g.sp) + '"></label><label class="xs b">Total<input class="in lt" inputmode="decimal" value="' + (g.ou == null ? '' : g.ou) + '"></label><button class="btn2 y" style="height:46px" data-a="setl">Set</button></div>' + (g.ov ? '<button class="btn2 o" style="margin-top:6px" data-a="unsetl">Go back to ESPN\'s line</button>' : '') + '</div>'; }).join('') + (L.length ? '' : '<p style="margin-top:12px">' + (U.aq ? 'No upcoming game matches that.' : 'Every upcoming game has a line. Search for a team to change one.') + '</p>');
+  }
+  if (t === 'more') h += '<p class="sm" style="margin-bottom:14px">Scores last came in at ' + (S.fed ? clock(S.fed) : 'never') + '. The clock last ran at ' + (S.beat ? clock(S.beat) : 'never') + '.</p>'
+    + fld('Message at the top of the board', '<input class="in" id="s_note" maxlength="160" value="' + esc(S.note || '') + '">') + '<button class="btn2 y" data-a="set" data-v="note" style="margin-bottom:22px">Post it</button>'
+    + fld('Last day of betting', '<input class="in" id="s_end" type="date" value="' + S.season.end + '">') + '<button class="btn2 y" data-a="set" data-v="end" style="margin-bottom:22px">Save the last day</button>'
+    + fld('Entry, in dollars', '<input class="in" id="s_entry" inputmode="numeric" maxlength="4" value="' + S.season.entry + '">') + '<button class="btn2 y" data-a="set" data-v="entry">Save the entry</button>';
+  over(h + '</div>');
+  if (!msg) { box = pops.querySelector('.over'); if (box) box.scrollTop = y; }
+}
+// Only send a number he actually changed, or already set by hand. The other one keeps following ESPN.
+function keepNum(e, k) { var g = G[e.closest('.li').dataset.g]; return e.value.trim() !== e.defaultValue || (g && g[k]) ? e.value.trim().replace(/^\+/, '') : ''; }
+function adminDo(f, a, el) {
+  if (U.adm === 'fix') keepForm();
+  if (el) el.disabled = true;
+  call('apiAdmin', token, f, a).then(function (r) {
+    if (r.out) return signOut(true);
+    var m = r.err ? esc(r.err) : esc(r.msg || ''); if (r.warn && r.warn.length) m += '<div style="margin-top:8px"><b class="bulb">Heads up.</b> ' + r.warn.map(esc).join('<br>') + '</div>';
+    if (r.err) { if (el) { el.disabled = false; } return admin(m); }
+    if (r.ok && U.adm === 'fix') F = {};
+    if (r.code) {
+      var u = (r.link || BASE) + '?p=' + r.id + '&invite=' + r.code, t = r.name + ', you\'re in the VAO1BC pool. Open this, pick your name and set a PIN: ' + u;
+      m = '<b>Send this to ' + esc(r.name) + '.</b> It works once, and only for him.<textarea id="inv" readonly class="in" style="height:130px;padding:10px;margin-top:8px">' + esc(t) + '</textarea><button class="btn2 y" style="width:100%;margin-top:8px" data-a="copy">Copy it</button>';
+    }
+    return refresh(true).then(function () { admin(m); });
+  }, function () { admin('Could not reach the pool. Try again.'); });
+}
+
+// ---------- share pictures ----------
+function picture(title, right, lines, foot) {
+  return Promise.all(['900 60px "Big Shoulders"', '800 60px "Big Shoulders"', '600 30px "Hanken Grotesk"'].map(function (f) { return document.fonts.load(f).catch(function () { }); })).then(function () {
+    var W = 1080, c = document.createElement('canvas'), x = c.getContext('2d'), wrap = function (t, f, w) { x.font = f; var o = [], l = ''; String(t).split(' ').forEach(function (s) { var n = l ? l + ' ' + s : s; if (x.measureText(n).width > w && l) { o.push(l); l = s; } else l = n; }); o.push(l); return o; };
+    var B = '900 84px "Big Shoulders",Impact', M = '800 58px "Big Shoulders",Impact', T = '600 34px "Hanken Grotesk",sans-serif', ft = foot ? wrap(foot, '700 42px "Hanken Grotesk",sans-serif', 820) : [];
+    var H0 = 300 + lines.length * 124 + ft.length * 54 + (ft.length ? 50 : 0) + 110; c.width = W; c.height = H0;
+    x.fillStyle = '#12348c'; x.fillRect(0, 0, W, H0); x.fillStyle = '#ffe37a'; x.beginPath(); x.moveTo(70, 0); x.lineTo(1010, 0); x.lineTo(1010, H0 - 70); for (var i = 0; i < 20; i++) x.lineTo(1010 - (i + 1) * 47, H0 - (i % 2 ? 70 : 46)); x.closePath(); x.fill();
+    x.fillStyle = '#14245a'; x.textBaseline = 'alphabetic'; x.font = B; x.fillText('VAO1BC', 130, 120); x.font = M; x.fillText(title, 130, 196, 560); x.textAlign = 'right'; x.font = T; right.forEach(function (r, k) { x.fillText(r, 950, 96 + k * 46, 380); }); x.textAlign = 'left';
+    var y = 240; lines.forEach(function (l) { x.setLineDash([10, 8]); x.strokeStyle = '#a08a2a'; x.lineWidth = 3; x.beginPath(); x.moveTo(130, y); x.lineTo(950, y); x.stroke(); x.setLineDash([]); x.font = M; x.fillText(l[0], 130, y + 62, l[2] ? 620 : 820); if (l[2]) { x.textAlign = 'right'; x.fillText(l[2], 950, y + 62, 190); x.textAlign = 'left'; } x.font = T; x.fillText(l[1], 130, y + 106, 820); y += 124; });
+    x.fillRect(130, y, 820, 6); y += 66; x.font = '700 42px "Hanken Grotesk",sans-serif'; ft.forEach(function (l) { x.fillText(l, 130, y, 820); y += 54; });
+    return c;
+  });
+}
+function share(p, name) {
+  p.then(function (c) {
+    var url = c.toDataURL('image/png');
+    var show = function () { over('<div class="head row"><b>Press and hold the picture to save or send it</b><button class="btn2" data-a="close">Close</button></div><img alt="' + esc(name) + '" style="display:block;width:100%" src="' + url + '">'); };
+    c.toBlob(function (b) {
+      try { var f = new File([b], 'vao1bc.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function (e) { if (e.name !== 'AbortError') show(); }); return; } } catch (e) { }
+      show();
+    });
+  });
+}
+function shareBet(b) { share(picture(P(b.p).name, [kind(b.legs.length), dow(b.day) + ' ' + md(b.day), b.st === 'W' ? 'Cashed ' + sg(b.pts) : b.st === 'L' ? 'Lost ' + b.w : b.w + ' to win ' + E.toWin(b.w, b.legs.length)], b.legs.map(function (l) { return [legPick(l), legVs(l) + ', ' + legState(l, G[l.g]).t, l.r === 'W' ? 'Hit' : l.r === 'L' ? 'Miss' : '']; }), b.sm ? '"' + b.sm + '"' : ''), 'Ticket'); }
+function shareDay() {
+  var B = betsOf(cur()), st = E.standings(S.players, B);
+  share(picture('The board', [dow(S.today) + ' ' + md(S.today), '$' + S.players.length * S.season.entry + ' pot', leftText()], st.map(function (r) { var b = B.filter(function (x) { return x.p === r.id && x.day === S.today; })[0]; return [r.rank + '. ' + r.name, b ? (b.st === 'open' ? b.w + ' to win ' + E.toWin(b.w, b.legs.length) + ' on ' : b.st === 'W' ? 'Cashed ' + sg(b.pts) + ' on ' : 'Lost ' + b.w + ' on ') + b.legs.map(legFull).join(', ') : r.w + '-' + r.l, String(r.pts)]; }), ''), 'The board');
+}
+
+// ---------- drawing and taps ----------
+function render(keep) {
+  if (!token) return gate();
+  if (!S) return;
+  document.querySelector('nav').hidden = false;
+  [].forEach.call(document.querySelectorAll('nav button'), function (b) { if (b.dataset.v === U.tab && !U.card) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  // Don't yank the page out from under someone who is typing: just update around him.
+  var a = document.activeElement;
+  if (keep && a && (a.id === 'sm' || a.id === 'q') && U.tab === 'bet' && !U.card && !myBet(U.day)) { var g = document.getElementById('games'); if (g) g.innerHTML = gamesHtml(); if (a.id === 'q') drawSlip(); return; }
+  var y = window.scrollY, rf = document.querySelector('.raf'), rx = rf ? rf.scrollLeft : 0;
+  app.innerHTML = U.card ? card(U.card) : U.tab === 'bet' ? renderBet() : U.tab === 'players' ? players() : U.tab === 'stats' ? stats() : board();
+  rf = document.querySelector('.raf'); if (rf) rf.scrollLeft = rx;
+  if (keep) window.scrollTo(0, y);
+}
+function go() { [].forEach.call(document.querySelectorAll('.toast'), function (x) { x.remove(); }); render(); window.scrollTo(0, 0); }
+document.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.id === 'q') { U.q = t.value; document.getElementById('games').innerHTML = gamesHtml(); }
+  if (t.id === 'sm') { var s = slip(); s.sm = t.value; saveSlip(s); }
+  if (t.id === 'fq') { F.q = t.value.trim(); var fg = (F.games || []).filter(function (g) { return F.q ? (g.a.n + ' ' + g.a.f + ' ' + g.h.n + ' ' + g.h.f + ' ' + g.a.ab + ' ' + g.h.ab).toLowerCase().indexOf(F.q.toLowerCase()) >= 0 : F.job === 'game'; }); document.getElementById('fgs').innerHTML = F.q || F.job === 'game' ? gameRows(fg, F.job === 'game' ? 'pickg' : 'fadd') : ''; }
+  if (t.id === 'aq') { U.aq = t.value; clearTimeout(U.at); U.at = setTimeout(function () { admin(); var i = document.getElementById('aq'); i.focus(); i.setSelectionRange(99, 99); }, 350); }
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id === 'gd') { keepForm(); if (F.job === 'enter') F.legs = []; F.q = ''; getGames(e.target.value); }
+  if (e.target.id === 'fp') { F.p = e.target.value; admin(); }
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pops.innerHTML) closeOver(); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  var v = b.dataset.v, s, i;
+  switch (b.dataset.a) {
+    case 'tab': U.tab = v; U.card = null; U.msg = ''; go(); plan(); if (S && Date.now() - S.got > 20000) refresh(true); break;
+    case 'day': U.day = v; U.open = false; U.msg = ''; go(); break;
+    case 'sort': U.sort = v; go(); break;
+    case 'leg':
+      s = slip(); var L = { g: b.dataset.g, k: b.dataset.k, side: b.dataset.s }; L.ln = lineNow(L);
+      i = s.legs.findIndex(function (x) { return x.g === L.g && x.k === L.k; }); var same = i >= 0 && s.legs[i].side === L.side;
+      if (i >= 0) s.legs.splice(i, 1);
+      if (!same) { if (s.legs.length >= 4) { toast('Four legs, max', 'Take one off first.'); break; } s.legs.push(L); }
+      s.n = ''; U.msg = ''; saveSlip(s); document.getElementById('games').innerHTML = gamesHtml(); drawSlip(); break;
+    case 'open': U.open = true; U.msg = ''; drawSlip(); break;
+    case 'fold': U.open = false; U.msg = ''; drawSlip(); break;
+    case 'drop': s = slip(); s.legs.splice(+v, 1); s.n = ''; U.msg = ''; if (!s.legs.length) U.open = false; saveSlip(s); render(true); break;
+    case 'dropdead': s = slip(); s.legs = s.legs.filter(function (l) { return canBet(G[l.g], l.k); }); s.n = ''; U.msg = ''; if (!s.legs.length) U.open = false; saveSlip(s); render(true); break;
+    case 'dropmoved': U.open = false; s = slip(); s.legs = s.legs.filter(function (l) { return lineNow(l) === l.ln; }); s.n = ''; saveSlip(s); render(true); break;
+    case 'accept': s = slip(); s.legs.forEach(function (l) { l.ln = lineNow(l); }); s.n = ''; U.msg = ''; saveSlip(s); render(true); break;
+    case 'w': s = slip(); s.w = +v; saveSlip(s); drawSlip(); break;
+    case 'place': place(); break;
+    case 'share': shareBet(S.bets.filter(function (x) { return x.id === v; })[0]); break;
+    case 'shareday': shareDay(); break;
+    case 'card': U.back = window.scrollY; U.card = v; go(); if (view() === cur()) { i = E.runs(betsOf(cur()), v); if (i.coldNow >= 5) rain('cone', 18); else if (document.querySelector('#app .fire .d')) rain('fire', 14); } break;
+    case 'back': U.card = null; render(); window.scrollTo(0, U.back || 0); break;
+    case 'view': U.view = v; render(true); break;
+    case 'more': U.more = 1; render(true); break;
+    case 'rules': rules(); break;
+    case 'close': closeOver(); render(true); break;
+    case 'out': signOut(); break;
+    case 'who': U.who = v; gate(); i = document.getElementById('pin'); if (i) i.focus(); break;
+    case 'known': U.known = 1; U.who = START.p; gate(); break;
+    case 'retry': gate(); break;
+    case 'rename': over('<div class="head row"><h1 style="font-size:38px;line-height:38px">Your name</h1><button class="btn2" data-a="close">Close</button></div><div style="padding:16px"><label class="field">Name on the board<input class="in" id="nn" maxlength="14" value="' + esc(S.me.name) + '"></label><div id="nerr" class="b bulb" role="alert" style="min-height:22px"></div><button class="btn y" data-a="dorename">Save</button></div>'); break;
+    case 'dorename': b.disabled = true; call('apiRename', token, document.getElementById('nn').value).then(function (r) { if (r.out) return signOut(true); if (r.err) { b.disabled = false; document.getElementById('nerr').textContent = r.err; } else { closeOver(); LS.set('hist', null); H = null; refresh(); } }, function () { b.disabled = false; document.getElementById('nerr').textContent = 'Could not reach the pool. Try again.'; }); break;
+    case 'admin': admin(); break;
+    case 'smack': s = slip(); s.sm = writeSmack(); saveSlip(s); drawSlip(); break;
+    case 'pot': U.pot = (U.pot || 0) + 1; toast(FUN.pot[Math.min(U.pot, FUN.pot.length) - 1]); if (U.pot >= FUN.pot.length) { U.pot = 0; rain('cash', 40); } break;
+    case 'lore': toast(v, (S && S.lore || {})[v] || (S ? 'No story on file. Ask the commish.' : 'Sign in and I\'ll tell you the story.'), 0, 9000); break;
+    case 'heck': heckleBox(S.bets.filter(function (x) { return x.id === v; })[0]); break;
+    case 'dohk': i = b.dataset.t || document.getElementById('ht').value; if (!i.trim()) { document.getElementById('herr').textContent = 'Say something.'; break; } b.disabled = true; call('apiHeckle', token, v, i).then(function (r) { if (r.out) return signOut(true); if (r.err) { b.disabled = false; document.getElementById('herr').textContent = r.err; return; } return refresh(true).then(function () { closeOver(); render(true); }); }, function () { b.disabled = false; document.getElementById('herr').textContent = 'Could not reach the pool. Try again.'; }); break;
+    case 'unheck': b.disabled = true; call('apiUnheckle', token, v).then(function () { refresh(true); }, function () { b.disabled = false; }); break;
+    case 'adm': U.adm = v; F = {}; admin(); break;
+    case 'job': F = v ? { job: v, legs: [], w: 2, day: S.today } : {}; if (v === 'game' || v === 'enter') getGames(v === 'enter' && !(S.today in slates) ? openD()[0] || S.today : S.today); else admin(); break;
+    case 'editb': s = S.bets.filter(function (x) { return x.id === v; })[0]; F = { job: 'edit', bet: v, p: s.p, w: s.w, legs: s.legs.map(function (l) { return { g: l.g, k: l.k, side: l.side, ln: l.ln }; }) }; getGames(s.day); break;
+    case 'pickg': F.g = v; admin(); break;
+    case 'fadd': keepForm(); i = F.games.filter(function (x) { return x.id === v; })[0]; F.legs.push({ g: v, k: 's', side: 'a', ln: E.lineOf(i, 's', 'a') }); F.q = ''; admin(); break;
+    case 'fdrop': keepForm(); F.legs.splice(+v, 1); admin(); break;
+    case 'fside': keepForm(); s = F.legs[+b.dataset.i]; i = F.games.filter(function (x) { return x.id === s.g; })[0]; if (s.k === b.dataset.k && s.k === 's' && s.side !== v && s.ln !== '' && s.ln != null) s.ln = -Number(s.ln) || 0; else if (s.k !== b.dataset.k) s.ln = E.lineOf(i, b.dataset.k, v); s.k = b.dataset.k; s.side = v; admin(); break;
+    case 'run': runFix(b.dataset.f, b); break;
+    case 'set': adminDo('setting', { k: v, v: document.getElementById('s_' + v).value }, b); break;
+    case 'do': adminDo(b.dataset.f, { id: v, bet: b.dataset.b, on: !!b.dataset.on }, b); break;
+    case 'sure': if (b.dataset.y) adminDo(b.dataset.f, { id: v, bet: b.dataset.b, u: b.dataset.u, why: F.why, on: false }, b); else { b.dataset.y = 1; b.textContent = 'Tap again to be sure'; } break;
+    case 'addp': adminDo('add', { name: document.getElementById('newp').value }, b); break;
+    case 'saveb': adminDo('banners', { list: [].map.call(document.querySelectorAll('#bans>div'), function (d) { var x = d.querySelectorAll('input'); return { y: x[0].value, n: x[1].value }; }) }, b); break;
+    case 'setl': case 'unsetl': var d = b.closest('.li'), un = b.dataset.a === 'unsetl'; adminDo('line', { g: d.dataset.g, day: d.dataset.d, sp: un ? '' : keepNum(d.querySelector('.ls'), 'ovs'), ou: un ? '' : keepNum(d.querySelector('.lt'), 'ovt') }, b); break;
+    case 'fix': adminDo('leg', { bet: b.dataset.b, i: +b.dataset.i, r: v }, b); break;
+    case 'copy': i = document.getElementById('inv'); i.select(); try { document.execCommand('copy'); b.textContent = 'Copied'; } catch (x) { } break;
+  }
+});
+
+// Show the last board at once, then freshen it.
+if (START.c && START.p && token && token.split('.')[0] !== START.p) token = null;
+if (token) {
+  var last = LS.get('last');
+  if (last && last.S && last.who === token.split('.')[0]) { S = last.S; slates = last.slates || {}; S.stale = S.got; indexGames(); render(); }
+  else app.innerHTML = '<div class="c" style="padding:80px 16px"><h1 style="font-size:46px;line-height:46px">' + FUN.load[Math.floor(Math.random() * FUN.load.length)] + '</h1></div>';
+  refresh();
+} else gate();
+</script></body></html>
