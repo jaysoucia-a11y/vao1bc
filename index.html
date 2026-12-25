@@ -85,8 +85,8 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:34px;background-
 .stat b{display:block;font-family:var(--disp);font-weight:900;font-size:44px;line-height:42px}
 .li{border-top:2px solid var(--line);padding:9px 0}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--score);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
-nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:64px}
-nav button{border-radius:0;background:none;font-size:16px;font-weight:700;height:64px}
+nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:64px}
+nav button{position:relative;padding:0;border-radius:0;background:none;font-size:16px;font-weight:700;height:64px}
 nav button[aria-current=page]{background:var(--bulb);color:var(--ink)}
 .toast{position:fixed;left:12px;right:12px;top:12px;z-index:20;max-width:456px;margin:0 auto;background:var(--score);border:4px solid var(--bulb);border-radius:4px;padding:12px 14px;animation:drop .3s ease-out}
 .toast .d{font-size:32px;line-height:32px;color:var(--bulb)}
@@ -113,9 +113,20 @@ nav button[aria-current=page]{background:var(--bulb);color:var(--ink)}
 .vm{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:4px;background:#fff;color:var(--ink)}.paper .vm{background:var(--ink);color:#fff}
 .pay{width:100%;background:none;text-align:left;border-radius:0;color:inherit;font-weight:inherit;min-height:52px}
 .ck{width:30px;height:30px;border:3px solid currentColor;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:20px;line-height:1}.ck.on{background:var(--bulb);border-color:var(--bulb);color:var(--ink)}
+nav i{position:absolute;top:7px;right:6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--bulb);color:var(--ink);font-style:normal;font-size:13px;line-height:22px;font-weight:800}nav i[hidden]{display:none}
+.ms{max-width:86%;width:fit-content;margin:8px 0;padding:9px 12px 6px;background:var(--score);border-radius:4px}.ms.me{margin-left:auto;background:var(--raise)}.ms.paper{background:var(--paper)}
+.mh{margin-bottom:2px}.mt{font-size:18px;line-height:24px;overflow-wrap:anywhere}
+.mf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:2px;min-height:32px}
+.tx{background:none;font-weight:700;text-decoration:underline;padding:0 4px;min-height:36px;color:inherit}
+.fc{background:none;border:2px solid currentColor;border-radius:4px;color:inherit;font-weight:700;padding:0 8px;min-height:32px}.fc.on{background:var(--bulb);border-color:var(--bulb);color:var(--ink)}
+.fcs{display:flex;gap:2px;margin:2px -6px}.fcs button{font-size:25px;width:44px;height:44px;background:none}
+.hs{margin:10px 0;padding:8px 0 8px 12px;border-left:4px solid var(--bulb);font-size:16px;line-height:22px}
+.cmp{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:6;background:var(--head);padding:10px 16px;border-top:2px solid var(--line)}.cmp>div{max-width:448px;margin:0 auto}.cmp .in{flex:1;min-width:0;width:auto;margin:0}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:10px 16px;background:var(--score);color:#fff;border-radius:0;text-align:left;font-weight:400}.tbt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tb>b{white-space:nowrap}
+textarea{font-family:inherit}
 </style></head><body>
 <main id="app"></main>
-<nav hidden aria-label="Main"><div><button data-a="tab" data-v="bet">Bet</button><button data-a="tab" data-v="board">Board</button><button data-a="tab" data-v="players">Players</button><button data-a="tab" data-v="stats">Stats</button></div></nav>
+<nav hidden aria-label="Main"><div><button data-a="tab" data-v="bet">Bet</button><button data-a="tab" data-v="board">Board</button><button data-a="tab" data-v="talk">Talk<i id="un" hidden></i></button><button data-a="tab" data-v="players">Players</button><button data-a="tab" data-v="stats">Stats</button></div></nav>
 <div id="pops"></div>
 <script>
 function makeEngine() {
@@ -423,6 +434,12 @@ var FUN = {
   pos: ['In the money, on the couch.', 'Up, and somehow humble. Check on him.', 'Doing fine, which is suspicious.'],
   dead: ['Under 1%. Playing for pride, and there isn\'t much.', 'Mathematically alive. Spiritually gone.', 'Needs a miracle and a new personality.'],
   nobet: ['Still no bet. Scared money.', 'No bet yet. Probably still reading box scores.', 'Hasn\'t bet. The games are on TV, buddy.', 'No bet. Somebody text him.', 'Overthinking it.'],
+  // the house, when a guy keeps losing
+  pile: ['Discuss.', 'The floor is open.', 'Go ahead, let him have it.', 'He can still read this, so make it count.', 'Somebody check on his wallet.', 'Fade accordingly.'],
+  // in the talk box, a new one each day
+  ask: ['Say it to his face', 'Go on, start something', 'Lie about your picks', 'Who needs to hear it?', 'Be the problem', 'Excuses go here', 'Keep it classy. Or don\'t.'],
+  // ready-made shots, {n} is the victim
+  shot: ['{n} couldn\'t cover a parking meter.', 'I\'ve seen {n}\'s picks. I\'ve also seen better handwriting on a ransom note.', '{n}, delete the app. All the apps.', 'If {n} likes it, I\'m on the other side.', '{n} picks games like he\'s reading them off a menu.', 'Vegas sends {n} a Christmas card.', '{n}, blink twice if somebody\'s making you bet these.', '{n} did his research. Unfortunately it was on the wrong sport.', 'Great news, {n}. After the first $80, losing is free.', '{n} is why sportsbooks have fountains.', 'Somewhere a coin is beating {n} straight up.', '{n} is going to blame the refs again. Set a timer.', '{n} cheats. I have no proof and I don\'t need any.', '{n}, your bracket called. It\'s embarrassed.', 'I asked a dog and {n} for a pick. Going with the dog.', '{n} thinks the spread goes on toast.', 'Nobody has ever said "let\'s ask {n}."', '{n}, bring your wallet. You know why.'],
   // moments
   win1: ['Even he\'s surprised.', 'Mark the calendar.', 'Broken clock, twice a day.', 'Screenshot it before the next one.'],
   cash: ['Drinks are on him.', 'He will not shut up about this.', 'Save the ticket. Frame the ticket.', 'Somebody is going to have to hear about this all week.'],
@@ -512,6 +529,12 @@ function shame(F, B) {
   var ug = null; done.forEach(function (b) { b.legs.forEach(function (l) { if (l.r === 'L' && l.m != null && (!ug || l.m < ug.l.m)) ug = { b: b, l: l }; }); });
   if (ug) A.push(['Worst pick on file', nm[ug.b.p], 'by ' + Math.abs(ug.l.m), legFull(ug.l) + ', ' + md(ug.b.day) + '. It was never close.']);
   if ((x = by(function (a) { return a.late; })) && x.late) A.push(['Bets after tip-off', nm[x.p], x.late + (x.late === 1 ? ' time' : ' times'), 'Going by the timestamps. Can\'t happen anymore, but we saw it.']);
+  if (view() !== '2026' && S.talk.length > 9) {
+    var say = {}, hit = {}, top = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0]; };
+    S.talk.forEach(function (m) { say[m.p] = (say[m.p] || 0) + 1; if (m.at) hit[m.at] = (hit[m.at] || 0) + 1; });
+    A.push(['Biggest mouth', P(top(say)).name, say[top(say)] + ' lately', 'Things said on the Talk page.']);
+    if (top(hit)) A.push(['Punching bag', P(top(hit)).name, hit[top(hit)] + (hit[top(hit)] === 1 ? ' shot' : ' shots'), 'Taken at him lately. He earned them.']);
+  }
   return '<div class="sec"><h2 style="margin-bottom:8px">Wall of shame</h2>' + A.map(function (a) { return '<div class="li row top"><span><b>' + a[0] + '</b><br>' + esc(a[1]) + '<br><span class="sm mute">' + esc(a[3]) + '</span></span><b class="d bulb r" style="font-size:25px;white-space:nowrap">' + a[2] + '</b></div>'; }).join('') + '</div>';
 }
 'use strict';
@@ -532,7 +555,7 @@ function call(fn) {
   return new Promise(function (ok, no) {
     if (typeof API === 'string') {
       // Leaving the browser's Google sign-in out of the request is what keeps two-account phones working.
-      var read = /^api(Boot|State|History)$/.test(fn), done = 0, live = 0, timers = [];
+      var read = /^api(Boot|State|History|Talk)$/.test(fn), done = 0, live = 0, timers = [];
       var end = function (f, v) { if (done) return; done = 1; timers.forEach(clearTimeout); f(v); };
       var go = function () {
         if (done) return; live++;
@@ -569,6 +592,7 @@ function take(r) {
   if (r.out) { signOut(true); return false; }
   Object.keys(r.slates).forEach(function (d) { slates[d] = r.slates[d]; });
   Object.keys(slates).forEach(function (d) { if (!r.ver[d]) delete slates[d]; });
+  if (!r.talk) r.talk = S && S.talk || [];
   vers = r.ver; r.slates = {}; S = r; S.got = Date.now();
   indexGames();
   LS.set('last', { S: S, slates: slates, who: S.me.id });
@@ -609,6 +633,7 @@ function snap() {
 function events(had) {
   var now = snap(), was = lastEvents, out = [];
   lastEvents = now;
+  shotAtMe();
   if (!had || !was) return;
   S.bets.forEach(function (b) {
     if (!(b.id in was.bets)) return;
@@ -781,6 +806,122 @@ function champion() {
   var two = st.length > 1;
   return '<div style="background:var(--bulb);color:var(--ink);padding:22px 16px 24px" class="paper"><p class="b" style="font-size:18px">' + S.season.key + (two ? ' co-champions' : ' champion') + '</p><h1 class="huge" style="font-size:' + (two ? 60 : 96) + 'px">' + esc(and(st.map(function (r) { return r.name; }))) + '</h1><p style="margin-top:12px;font-size:18px;line-height:24px" class="b">' + st[0].pts + ' points. $' + S.players.length * S.season.entry + ' on one game in Vegas. ' + (two ? 'Split it like 2024.' : 'Pick it well.') + '</p></div>';
 }
+// ---------- talk ----------
+var talkTimer = null, idle = 0;
+function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+// The house speaks up on its own, but only about bets you're already allowed to see.
+function house() {
+  var o = [], run = {};
+  S.bets.filter(function (b) { return b.legs.length && b.st !== 'open'; }).sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : 0; }).forEach(function (b) {
+    var n = P(b.p).name, z = b.legs.length, k = b.id, t = Math.min(S.now, Math.max.apply(null, b.legs.map(function (l) { return l.tm || b.ts; })) + 78e5), x = '', bad = b.legs.filter(function (l) { return l.r === 'L'; });
+    run[b.p] = b.st === 'L' ? (run[b.p] || 0) + 1 : 0;
+    if (b.st === 'W' && z > 1) x = n + ' hit a ' + z + ' Gamer for ' + sg(b.pts) + '. ' + pickLine(FUN.cash, k);
+    else if (b.st === 'L' && b.hot) x = n + ' was On Fire. Was. ' + pickLine(FUN.fireout, k);
+    else if (b.st === 'L' && z > 2 && bad.length === 1) x = n + ' lost a ' + z + ' Gamer by one leg. ' + legFull(bad[0]) + '. Pour one out, then laugh.';
+    else if (run[b.p] >= 3) x = n + ' has lost ' + run[b.p] + ' straight. ' + pickLine(FUN.pile, k);
+    else if (bad.length && bad[0].m != null && bad[0].m <= -20) x = n + ' had ' + legFull(bad[0]) + '. Missed by ' + Math.abs(bad[0].m) + '. ' + pickLine(FUN.lose, k);
+    if (x) o.push({ id: 'h' + k, ts: t, k: 'house', t: x });
+  });
+  return o;
+}
+function feed() {
+  var from = S.now - 10 * 864e5, bets = {}, L = S.talk.map(function (m) { return { id: m.id, ts: m.ts, p: m.p, at: m.at, t: m.t, r: m.r, k: 'say' }; });
+  S.bets.forEach(function (b) { bets[b.id] = b; if (b.sm && b.ts > from) L.push({ id: 'b' + b.id, ts: b.ts, p: b.p, t: b.sm, k: 'bet', on: b.legs.length ? 'with ' + legFull(b.legs[0]) + (b.legs.length > 1 ? ' and ' + (b.legs.length - 1) + ' more' : '') : 'with no bet' }); });
+  (S.heckles || []).forEach(function (h) { var b = bets[h.b], t = parseInt(h.id.slice(1, 9), 36); if (b && t > from) L.push({ id: h.id, ts: t, p: h.p, at: b.p === h.p ? '' : b.p, t: h.t, k: 'heck', on: b.p === h.p ? 'on his own bet' : 'on ' + P(b.p).name + '\'s bet' }); });
+  house().forEach(function (x) { if (x.ts > from) L.push(x); });
+  return L.sort(function (a, b) { return a.ts - b.ts; }).slice(-150);
+}
+function dayOf(t) { var d = new Date(t), n = new Date(S.now), k = function (x) { return x.getFullYear() * 400 + x.getMonth() * 32 + x.getDate(); }; return k(d) === k(n) ? 'Today' : k(d) === k(new Date(S.now - 864e5)) ? 'Yesterday' : DN[d.getDay()] + ', ' + MN[d.getMonth()] + ' ' + d.getDate(); }
+function feedHtml() {
+  var L = feed(), last = '';
+  if (!L.length) return '<div class="c" style="padding:44px 16px"><h2>Nobody\'s said a word</h2><p style="margin-top:6px">Somebody has to start it. Might as well be you.</p></div>';
+  return L.map(function (m) {
+    var d = dayOf(m.ts), h = d === last ? '' : '<div class="c sm mute" style="padding:14px 0 4px">' + d + '</div>', me = m.p === S.me.id, shot = m.at === S.me.id && !me;
+    last = d;
+    if (m.k === 'house') return h + '<div class="hs"><b class="bulb">The house</b> ' + esc(m.t) + '</div>';
+    var who = me ? 'You' : esc(P(m.p).name), hd = m.on ? who + ' ' + esc(nb(m.on)) : m.at ? who + (shot ? ' took a shot at you' : ' to ' + esc(P(m.at).name)) : me ? '' : who;
+    h += '<div class="ms' + (me ? ' me' : '') + (shot ? ' paper' : '') + '">' + (hd ? '<div class="xs b mh">' + hd + '</div>' : '') + '<div class="mt">' + esc(m.t) + '</div>';
+    var r = m.r || {}, ks = Object.keys(r), open = U.rx === m.id;
+    h += '<div class="mf xs"><span>' + clock(m.ts) + '</span>' + ks.map(function (f) { return '<button class="fc' + (r[f].indexOf(S.me.id) >= 0 ? ' on' : '') + '" data-a="face" data-id="' + m.id + '" data-v="' + f + '" aria-label="' + f + ' from ' + esc(and(r[f].map(function (p) { return P(p).name; }))) + '">' + f + ' ' + r[f].length + '</button>'; }).join('')
+      + (m.k === 'say' ? '<button class="tx" data-a="rx" data-v="' + m.id + '" aria-expanded="' + open + '">' + (open ? 'Close' : 'React') + '</button>' : '') + (shot ? '<button class="tx" data-a="shot" data-v="' + m.p + '">Fire back</button>' : '') + '</div>';
+    if (open) h += '<div class="fcs">' + FACES.map(function (f) { return '<button data-a="face" data-id="' + m.id + '" data-v="' + f + '">' + f + '</button>'; }).join('') + '</div>' + (me || S.me.admin ? '<button class="tx xs" data-a="unsay" data-v="' + m.id + '">' + (me ? 'Take it back' : 'Take it down') + '</button>' : '');
+    return h + '</div>';
+  }).join('');
+}
+var FACES = ['\ud83d\ude02', '\ud83d\udd25', '\ud83d\udc80', '\ud83e\uddca', '\ud83e\udd21', '\ud83d\udc14'];
+function talkPage() {
+  return '<div class="head row" style="position:sticky;top:0;z-index:5"><h1 style="font-size:38px;line-height:38px">Talk</h1><button class="btn2 y" data-a="shot" data-v="">Take a shot</button></div><div id="feed" style="padding:0 16px 104px">' + feedHtml() + '</div><div class="cmp" id="cmp"><div id="cerr" role="alert" class="sm b bulb"></div><div class="row" style="gap:8px"><input class="in" id="ct" maxlength="280" autocomplete="off" enterkeyhint="send" aria-label="Say something" placeholder="' + esc(FUN.ask[E.dayDiff('2026-12-01', S.today) % FUN.ask.length]) + '" value="' + esc(U.draft || '') + '"><button class="btn2 y" data-a="say" style="min-height:48px">Send</button></div></div>';
+}
+function atEnd() { return window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 140; }
+function toEnd() { window.scrollTo(0, document.documentElement.scrollHeight); }
+function drawFeed() { var f = document.getElementById('feed'); if (!f) return; var e = atEnd(), h = feedHtml(); if (f._h !== h) { f.innerHTML = f._h = h; if (e) toEnd(); } badge(); }
+function unread() { var n = LS.get('talkSeen') || 0; return S.talk.filter(function (m) { return m.p !== S.me.id && m.ts > n; }).length; }
+function badge() {
+  if (U.tab === 'talk' && !U.card && S.talk.length) LS.set('talkSeen', S.talk[S.talk.length - 1].ts);
+  var e = document.getElementById('un'), n = unread(); if (e) { e.hidden = !n; e.textContent = n > 99 ? '99' : n; }
+}
+function gotTalk(r) { if (r.out) { signOut(true); return false; } if (!S) return false; if (r.list) { S.talk = r.list; S.now = Date.now(); idle = 0; } if (r.v) vers.talk = r.v; return true; }
+function talkCall(a) { return call.apply(null, a).then(function (r) { if (r.err) toast(r.err); if (gotTalk(r)) drawFeed(); }, function () { toast('Could not reach the pool. Try again.'); drawFeed(); }); }
+// While the page is open it checks often, and slows down when nobody's talking.
+function talkSoon(ms) {
+  clearTimeout(talkTimer);
+  talkTimer = setTimeout(function () {
+    if (!token || !S || document.hidden || U.tab !== 'talk' || U.card) return;
+    idle++;
+    call('apiTalk', token, vers.talk || '').then(function (r) { if (gotTalk(r) && r.list) drawFeed(); }, function () { }).then(function () { talkSoon(); });
+  }, ms || (idle > 20 ? 25000 : 7000));
+}
+function speak(text, at, b, err, done) {
+  var e = document.getElementById(err); e.textContent = '';
+  if (!text.trim()) { e.textContent = 'Say something.'; return; }
+  b.disabled = true;
+  call('apiSay', token, text, at).then(function (r) { b.disabled = false; if (r.err) { e.textContent = r.err; return; } if (gotTalk(r)) done(); }, function () { b.disabled = false; e.textContent = 'Could not reach the pool. Try again.'; });
+}
+function shotAtMe() {
+  var was = LS.get('shot') || 0, m = S.talk.filter(function (x) { return x.at === S.me.id && x.p !== S.me.id && x.ts > was; }).pop();
+  if (!m) return;
+  LS.set('shot', m.ts);
+  if (U.tab !== 'talk') toast(P(m.p).name + ' took a shot at you', m.t, 0, 7000);
+}
+function talkBit() {
+  var m = S.talk[S.talk.length - 1], n = unread();
+  return '<button class="tb" data-a="tab" data-v="talk"><span class="tbt">' + (m ? '<b>' + esc(m.p === S.me.id ? 'You' : P(m.p).name) + (m.at ? ' to ' + esc(m.at === S.me.id ? 'you' : P(m.at).name) : '') + '</b> ' + esc(m.t) : '<b>It\'s too quiet.</b> Go start something.') + '</span><b class="bulb">' + (n ? n + ' new' : 'Talk') + '</b></button>';
+}
+// Lines about one guy, built from what he's actually done.
+function ammo(id) {
+  var p = P(id), n = p.name, L = FUN.shot.slice(), A = [], B = betsOf(cur()), st = E.standings(S.players, B), r = st.filter(function (x) { return x.id === id; })[0], ru = E.runs(B, id);
+  if (!p.paid) A.push('{n}, that\'s a lot of talk for a guy who still owes $' + S.season.entry + '.');
+  if (!banned(p).length) A.push('Zero banners, {n}. The rafters have never heard of you.');
+  if (ru.coldNow >= 3) A.push(ru.coldNow + ' straight losses, {n}. A coin would have quit out of pity.', 'I bet against {n} ' + ru.coldNow + ' times in a row and bought a boat.');
+  if (r && r.n > 3 && r.rank === st[st.length - 1].rank) A.push('How\'s the view from last place, {n}?', '{n} is carrying the whole pool. On the bottom.');
+  if (r && r.n > 3 && r.rank === 1) A.push('Enjoy first place, {n}. You\'re renting.', '{n} is in first, so the system is broken.');
+  if (r && r.pts < 0 && r.n > 3) A.push('{n} is at ' + r.pts + '. That\'s not a score, that\'s a temperature.');
+  if (H) {
+    var o = E.standings(H.players, H.bets).filter(function (x) { return x.id === id; })[0], M = H.bets.filter(function (b) { return b.p === id && b.legs.length; }), four = M.filter(function (b) { return b.legs.length === 4; }), ug = null;
+    M.forEach(function (b) { b.legs.forEach(function (l) { if (l.r === 'L' && l.m != null && (!ug || l.m < ug.l.m)) ug = { b: b, l: l }; }); });
+    if (o && o.pts < 0) A.push('{n} finished at ' + o.pts + ' last year and came back for more.', o.w + ' and ' + o.l + ' last year, {n}. Have you tried bowling?');
+    if (four.length > 1 && !four.some(function (b) { return b.st === 'W'; })) A.push('{n} went 0 for ' + four.length + ' on 4 Gamers last year. Never forget.');
+    if (ug) A.push('Remember when {n} took ' + legFull(ug.l) + ' and missed by ' + Math.abs(ug.l.m) + '? I do.');
+  }
+  // Mix: the ones about him come up more often than the stock ones.
+  var out = []; while (A.length || L.length) { var q = A.length && (out.length % 3 !== 2 || !L.length) ? A : L.length ? L : A; out.push(q.splice(hash(id + S.today + out.length) % q.length, 1)[0]); }
+  return out.map(function (x) { return x.replace(/\{n\}/g, n); });
+}
+function shotBox(id, again) {
+  if (!again) U.shotN = Math.floor(Math.random() * 4);
+  U.shotAt = id || '';
+  var h = '<div class="head row"><h1 style="font-size:38px;line-height:38px">Take a shot</h1><button class="btn2" data-a="close">Close</button></div><div style="padding:16px">';
+  if (!id) h += '<p style="margin-bottom:10px">Who\'s getting it?</p>';
+  h += '<div class="names">' + S.players.filter(function (p) { return p.id !== S.me.id; }).map(function (p) { return '<button data-a="shot" data-v="' + p.id + '" aria-pressed="' + (p.id === id) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>';
+  if (id) { var A = ammo(id); h += '<div class="paper" style="margin-top:16px;padding:14px"><label class="b" for="st">Use this one or write your own</label><textarea class="in" id="st" maxlength="280" style="height:120px;padding:10px;margin:8px 0;font-size:18px;line-height:24px">' + esc(A[U.shotN % A.length]) + '</textarea><div id="serr" role="alert" class="b"></div><button class="btn" data-a="fire">Fire at ' + esc(P(id).name) + '</button><button class="btn2" style="width:100%;margin-top:8px" data-a="reshot">Give me another one</button></div>'; }
+  over(h + '</div>');
+  if (id) { var s = document.querySelector('.over'), e = document.getElementById('st'); s.scrollTop = e.getBoundingClientRect().top + s.scrollTop - 90; }
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'ct') { e.preventDefault(); document.querySelector('[data-a=say]').click(); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden && U.tab === 'talk') { idle = 0; talkSoon(300); } });
+// Keep the box you're typing in above the phone's keyboard.
+if (window.visualViewport) ['resize', 'scroll'].forEach(function (k) { visualViewport.addEventListener(k, function () { var c = document.getElementById('cmp'); if (!c) return; var g = window.innerHeight - visualViewport.height - visualViewport.offsetTop; c.style.bottom = g > 90 ? g + 'px' : ''; }); });
+
 // ---------- the money ----------
 function payBtn() { return S.venmo ? '<a class="btn vm" target="_blank" rel="noopener" href="https://venmo.com/' + encodeURIComponent(S.venmo) + '?txn=pay&amp;amount=' + S.season.entry + '&amp;note=VAO1BC">Venmo $' + S.season.entry + ' to @' + esc(S.venmo) + '</a>' : ''; }
 function owe() {
@@ -799,7 +940,7 @@ function board() {
   var c = cur(), bets = betsOf(c), st = E.standings(S.players, bets), today = S.bets.filter(function (b) { return b.day === S.today; }), seen = !!myBet(S.today) || S.closed[S.today] || S.today > S.season.end;
   var h = rafters() + champion();
   h += '<div class="head"><div class="row end"><div><button class="d bulb" style="display:block;font-size:64px;line-height:54px;background:none" data-a="pot">$' + S.players.length * S.season.entry + '</button><div class="sm" style="margin-top:4px">on one game in Vegas</div></div>' + (S.today > S.season.end ? '<div class="r d" style="font-size:32px;line-height:32px">Vegas<br>is next</div>' : '<div class="r"><div class="d" style="font-size:40px;line-height:36px">' + (S.today < S.season.start ? E.dayDiff(S.today, S.season.start) : Math.max(0, E.dayDiff(S.today, S.season.end) + 1)) + ' days</div><div class="sm" style="margin-top:4px">' + (S.today < S.season.start ? 'to tip-off' : 'of betting left') + '</div></div>') + '</div></div>' + practice() + notes() + stale();
-  h += owe();
+  h += owe() + talkBit();
   h += liveGames(today);
   h += '<div class="row base" style="margin:24px 16px 6px"><h2 style="font-size:36px;line-height:36px">The board</h2><button class="btn2" data-a="shareday">Share</button></div>';
   if (!seen) h += '<div class="paper" style="padding:14px 16px"><b style="font-size:18px">Get your bet in to see everybody else\'s.</b><div class="sm">Points below are through ' + dow(E.addDays(S.today, -1)) + '.</div><button class="btn" style="margin-top:10px" data-a="tab" data-v="bet">Make my bet</button></div>';
@@ -927,6 +1068,7 @@ function card(id) {
   h += '</div>';
   var big = mine.filter(function (b) { return b.st === 'W'; }).sort(function (a, b) { return b.pts - a.pts; })[0], o3 = v === S.season.cur && v !== 'practice' ? [Math.round(odds(all)[id] * 100) + '%', 'to win it all'] : [big ? sg(big.pts) : '-', 'best day'];
   h += '<div class="stat">' + [[r.pts, 'points, ' + ord(r.rank)], [r.w + '-' + r.l + (r.p ? '-' + r.p : ''), 'record'], o3].map(function (x) { return '<div><b>' + x[0] + '</b><span class="sm">' + x[1] + '</span></div>'; }).join('') + '</div>';
+  h += '<div style="padding:16px 16px 4px"><button class="btn y" data-a="shot" data-v="' + (id === S.me.id ? '' : id) + '">' + (id === S.me.id ? 'Take a shot at somebody' : 'Take a shot at ' + esc(p.name)) + '</button></div>';
   h += '<div style="padding:0 16px">' + seg() + '</div>';
   if (!mine.length) return h + '<div class="sec"><p>Nothing to show yet. His card fills in as bets get graded.</p></div>';
   h += chart(mine, hot) + style(mine, id);
@@ -1174,15 +1316,18 @@ function render(keep) {
   // Don't yank the page out from under someone who is typing: just update around him.
   var a = document.activeElement;
   if (keep && a && (a.id === 'sm' || a.id === 'q') && U.tab === 'bet' && !U.card && !myBet(U.day)) { var g = document.getElementById('games'); if (g) g.innerHTML = gamesHtml(); if (a.id === 'q') drawSlip(); return; }
+  badge();
+  if (keep && U.tab === 'talk' && !U.card && document.getElementById('feed')) { drawFeed(); return; }
   var y = window.scrollY, rf = document.querySelector('.raf'), rx = rf ? rf.scrollLeft : 0;
-  app.innerHTML = U.card ? card(U.card) : U.tab === 'bet' ? renderBet() : U.tab === 'players' ? players() : U.tab === 'stats' ? stats() : board();
+  app.innerHTML = U.card ? card(U.card) : U.tab === 'bet' ? renderBet() : U.tab === 'talk' ? talkPage() : U.tab === 'players' ? players() : U.tab === 'stats' ? stats() : board();
   rf = document.querySelector('.raf'); if (rf) rf.scrollLeft = rx;
   if (keep) window.scrollTo(0, y);
 }
-function go() { [].forEach.call(document.querySelectorAll('.toast'), function (x) { x.remove(); }); render(); window.scrollTo(0, 0); }
+function go() { [].forEach.call(document.querySelectorAll('.toast'), function (x) { x.remove(); }); render(); window.scrollTo(0, 0); if (U.tab === 'talk' && !U.card) { toEnd(); talkSoon(900); } }
 document.addEventListener('input', function (e) {
   var t = e.target;
   if (t.id === 'q') { U.q = t.value; document.getElementById('games').innerHTML = gamesHtml(); }
+  if (t.id === 'ct') U.draft = t.value;
   if (t.id === 'sm') { var s = slip(); s.sm = t.value; saveSlip(s); }
   if (t.id === 'fq') { F.q = t.value.trim(); var fg = (F.games || []).filter(function (g) { return F.q ? (g.a.n + ' ' + g.a.f + ' ' + g.h.n + ' ' + g.h.f + ' ' + g.a.ab + ' ' + g.h.ab).toLowerCase().indexOf(F.q.toLowerCase()) >= 0 : F.job === 'game'; }); document.getElementById('fgs').innerHTML = F.q || F.job === 'game' ? gameRows(fg, F.job === 'game' ? 'pickg' : 'fadd') : ''; }
   if (t.id === 'aq') { U.aq = t.value; clearTimeout(U.at); U.at = setTimeout(function () { admin(); var i = document.getElementById('aq'); i.focus(); i.setSelectionRange(99, 99); }, 350); }
@@ -1247,6 +1392,13 @@ document.addEventListener('click', function (e) {
     case 'do': adminDo(b.dataset.f, { id: v, bet: b.dataset.b, on: !!b.dataset.on }, b); break;
     case 'sure': if (b.dataset.y) adminDo(b.dataset.f, { id: v, bet: b.dataset.b, u: b.dataset.u, why: F.why, on: false }, b); else { b.dataset.y = 1; b.textContent = 'Tap again to be sure'; } break;
     case 'payq': b.disabled = true; call('apiAdmin', token, 'paid', { id: v, on: !!b.dataset.on }).then(function (r) { if (r.out) return signOut(true); if (r.err) { b.disabled = false; toast(r.err); return; } return refresh(true).then(function () { render(true); }); }, function () { b.disabled = false; toast('Could not reach the pool. Try again.'); }); break;
+    case 'shot': shotBox(v); break;
+    case 'reshot': U.shotN = (U.shotN || 0) + 1; shotBox(U.shotAt, true); break;
+    case 'fire': i = document.getElementById('st'); speak(i.value, U.shotAt, b, 'serr', function () { closeOver(); U.card = null; U.tab = 'talk'; go(); }); break;
+    case 'say': i = document.getElementById('ct'); speak(i.value, '', b, 'cerr', function () { U.draft = ''; i.value = ''; drawFeed(); toEnd(); }); break;
+    case 'rx': U.rx = U.rx === v ? '' : v; drawFeed(); break;
+    case 'face': U.rx = ''; b.disabled = true; talkCall(['apiReact', token, b.dataset.id, v]); break;
+    case 'unsay': if (!b.dataset.y) { b.dataset.y = 1; b.textContent = 'Tap again to be sure'; break; } U.rx = ''; b.disabled = true; talkCall(['apiUnsay', token, v]); break;
     case 'addp': adminDo('add', { name: document.getElementById('newp').value }, b); break;
     case 'saveb': adminDo('banners', { list: [].map.call(document.querySelectorAll('#bans>div'), function (d) { var x = d.querySelectorAll('input'); return { y: x[0].value, n: x[1].value }; }) }, b); break;
     case 'setl': case 'unsetl': var d = b.closest('.li'), un = b.dataset.a === 'unsetl'; adminDo('line', { g: d.dataset.g, day: d.dataset.d, sp: un ? '' : keepNum(d.querySelector('.ls'), 'ovs'), ou: un ? '' : keepNum(d.querySelector('.lt'), 'ovt') }, b); break;
