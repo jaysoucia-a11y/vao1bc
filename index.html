@@ -526,8 +526,15 @@ function call(fn) {
   return new Promise(function (ok, no) {
     if (typeof API === 'string') {
       // Leaving the browser's Google sign-in out of the request is what keeps two-account phones working.
-      var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); no(new Error('slow')); }, 45000);
-      fetch(API, { method: 'POST', body: JSON.stringify({ f: fn, a: a }), credentials: 'omit', redirect: 'follow', signal: c ? c.signal : undefined }).then(function (x) { return x.json(); }).then(function (x) { clearTimeout(t); if (x.x) no(new Error('server')); else ok(x.r); }).catch(function (e) { clearTimeout(t); no(e); });
+      var read = /^api(Boot|State|History)$/.test(fn), done = 0, live = 0, timers = [];
+      var end = function (f, v) { if (done) return; done = 1; timers.forEach(clearTimeout); f(v); };
+      var go = function () {
+        if (done) return; live++;
+        fetch(API, { method: 'POST', body: JSON.stringify({ f: fn, a: a }), credentials: 'omit', redirect: 'follow' }).then(function (x) { return x.json(); }).then(function (x) { if (x.x) throw new Error('server'); end(ok, x.r); }).catch(function (e) { if (!--live) end(no, e); });
+      };
+      go(); timers.push(setTimeout(function () { end(no, new Error('slow')); }, 45000));
+      // Google sometimes sits on a request for ten seconds. Loads can safely be asked twice; bets never are.
+      if (read) timers.push(setTimeout(go, 3000), setTimeout(go, 9000));
       return;
     }
     var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { no(e); });
